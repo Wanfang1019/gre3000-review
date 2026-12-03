@@ -19,6 +19,10 @@ button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;flex-w
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.actions button,.filebtn{font-size:13px;padding:9px 12px}
 .hidden{display:none!important}.progress{height:8px;background:#e9edf6;border-radius:10px;overflow:hidden;margin:16px 0}.progress span{display:block;height:100%;background:#5876bd;width:0}
 .note{font-size:13px;color:#748097;line-height:1.7}.center{text-align:center}.status{font-weight:400;font-size:13px;color:#8791a5;margin:8px 0 0}
+#audioStatus{display:block;max-width:520px;min-height:48px;margin:14px auto 8px;padding:12px 16px;border:1px solid #dce4f3;border-radius:12px;background:#f5f8ff;color:#33466f;font-size:15px;font-weight:650;line-height:1.55;text-align:center}
+#audioStatus.audio-loading{background:#fff8e8;border-color:#f0d79b;color:#79520b}
+#audioStatus.audio-loading:before{content:"";display:inline-block;width:13px;height:13px;margin:0 9px -2px 0;border:2px solid #e8d6ad;border-top-color:#9b6b15;border-radius:50%;animation:audioSpin .8s linear infinite}
+@keyframes audioSpin{to{transform:rotate(360deg)}}
 input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef1f8;color:#5d6981;font-size:12px}
 #toast{min-height:20px;color:#52658e;font-size:13px;margin-top:8px}
 @media(max-width:560px){body{padding:12px}.panel{padding:16px}.word{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}}
@@ -72,7 +76,7 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 <button type="button" id="ukSlow">慢速播放</button>
 </div>
 <audio id="dictAudio" preload="none"></audio>
-<div class="note center" id="audioStatus" aria-live="polite">优先使用英式词典音频；缺失时使用设备英式语音。</div>
+<div class="note center" id="audioStatus" role="status" aria-live="polite">优先使用英式词典音频；缺失时使用设备英式语音。</div>
 <div class="note center" style="margin-top:8px">
 <label style="cursor:pointer"><input type="checkbox" id="autoSpeak"> 新单词出现时自动播放发音</label>
 <span style="margin-left:12px;color:#8791a5">｜点击单词也可随时重播</span>
@@ -127,7 +131,7 @@ let localAudioManifest=null;
 async function loadLocalAudioZip(){
   if(!localAudioZipPromise){
     localAudioZipPromise=(async()=>{
-      $('audioStatus').textContent='首次加载本地英式音频库（约 17 MB），请稍候…';
+      setAudioStatus('正在首次准备英式发音库（约 17 MB）：下载并解压中，请稍候。完成后页面会提示你再次点击播放。',true);
       const res=await fetch(LOCAL_AUDIO_ZIP);
       if(!res.ok)throw new Error('本地音频包加载失败：HTTP '+res.status);
       const buffer=await res.arrayBuffer();
@@ -160,9 +164,14 @@ async function getLocalAudioUrl(word){
 }
 let localAudioLoadFailed=false;
 let localAudioPlaybackFailed=false;
+function setAudioStatus(message,loading=false){
+  const el=$('audioStatus');
+  el.textContent=message;
+  el.classList.toggle('audio-loading',loading);
+}
 function fallbackBritishSpeech(word){
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
-    $('audioStatus').textContent='当前浏览器暂不支持语音播放。';
+    setAudioStatus('当前浏览器暂不支持语音播放。');
     return;
   }
   window.speechSynthesis.cancel();
@@ -171,14 +180,14 @@ function fallbackBritishSpeech(word){
   utterance.rate=0.88;
   const voice=getBritishVoice();
   if(voice)utterance.voice=voice;
-  utterance.onstart=()=>$('audioStatus').textContent='正在播放设备语音。';
-  utterance.onend=()=>$('audioStatus').textContent='设备语音播放完成。';
+  utterance.onstart=()=>setAudioStatus('正在播放设备语音。');
+  utterance.onend=()=>setAudioStatus('设备语音播放完成。');
   utterance.onerror=e=>{
     console.warn('设备语音播放失败：',e);
-    $('audioStatus').textContent='设备语音播放失败。请检查 iPad 音量、静音和声音输出设置。';
+    setAudioStatus('设备语音播放失败。请检查 iPad 音量、静音和声音输出设置。');
   };
   window.speechSynthesis.speak(utterance);
-  $('audioStatus').textContent='已请求设备语音…';
+  setAudioStatus('已请求设备语音…');
 }
 function playLocalAudioNow(url,mode){
   const audio=$('dictAudio');
@@ -192,11 +201,11 @@ function playLocalAudioNow(url,mode){
   if(playPromise&&typeof playPromise.then==='function'){
     playPromise.then(()=>{
       localAudioPlaybackFailed=false;
-      $('audioStatus').textContent='正在播放 Kokoro 英式发音 · Emma'+(mode==='slow'?' · 慢速':'');
+      setAudioStatus('正在播放 Kokoro 英式发音 · Emma'+(mode==='slow'?' · 慢速':''));
     }).catch(e=>{
       console.warn('Safari 本地音频播放失败：',e);
       localAudioPlaybackFailed=true;
-      $('audioStatus').textContent='Safari 没有启动本地音频。请再点一次发音按钮，改用设备语音。';
+      setAudioStatus('Safari 没有启动本地音频。请再点一次发音按钮，改用设备语音。');
     });
   }
 }
@@ -217,19 +226,19 @@ function speakWord(mode='normal'){
     return;
   }
   // 首次点击只负责异步准备音频；准备好后请用户再点一次，第二次点击才真正播放。
-  $('audioStatus').textContent='正在读取本地英式发音…';
+  setAudioStatus('正在准备这个单词的英式音频，请稍候。首次加载时还需要下载并解压音频库（约 17 MB）；完成后会提示你再次点击播放。',true);
   getLocalAudioUrl(word).then(url=>{
     if(lastAudioWord!==word)return;
     if(url){
-      $('audioStatus').textContent='音频已准备好，请再点一次“英式词典发音”播放。';
+      setAudioStatus('音频已准备好，请再点一次“英式词典发音”播放。');
     }else{
-      $('audioStatus').textContent='本地音频没有找到这个词，请再点一次按钮使用设备语音。';
+      setAudioStatus('本地音频没有找到这个词，请再点一次按钮使用设备语音。');
     }
   }).catch(e=>{
     if(lastAudioWord!==word)return;
     localAudioLoadFailed=true;
     console.warn('本地音频读取失败：',e);
-    $('audioStatus').textContent='本地音频加载失败，请再点一次按钮尝试设备语音。';
+    setAudioStatus('本地音频加载失败，请再点一次按钮尝试设备语音。');
   });
 }
 function setAutoSpeak(value){
