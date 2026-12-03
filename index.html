@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRE 3000 间隔复习器</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202638;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;padding:22px}.app{max-width:780px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;margin:8px 0}.muted{color:#68738a;font-size:14px}
+.panel{background:white;border:1px solid #e5e9f2;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 5px 22px #24345b0a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:#f6f8fc;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px}
+.word{font-size:40px;font-weight:750;text-align:center;margin:32px 0 8px;overflow-wrap:anywhere;cursor:pointer;display:inline-block;max-width:100%;border-radius:10px;padding:0 10px}.word:hover{background:#f3f6fc}.word:focus-visible{outline:2px solid #5876bd;outline-offset:4px}.phonetic{text-align:center;color:#7b8498}
+.meaning{background:#f6f8fc;padding:18px;border-radius:12px;margin:20px 0;text-align:left;line-height:1.8;white-space:pre-wrap}
+.meaning .en{color:#66728a;font-size:14px;border-top:1px solid #e2e7f0;margin-top:12px;padding-top:10px}
+button,.filebtn{border:0;border-radius:10px;padding:12px 16px;font-size:15px;cursor:pointer;background:#e9edf6;color:#26324a}
+button.primary{background:#304f9b;color:white}button.good{background:#e4f4e9;color:#17663b}button.mid{background:#fff2d9;color:#855400}button.bad{background:#fde8e8;color:#9b2828}
+button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.row button{flex:1;min-width:110px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.actions button,.filebtn{font-size:13px;padding:9px 12px}
+.hidden{display:none!important}.progress{height:8px;background:#e9edf6;border-radius:10px;overflow:hidden;margin:16px 0}.progress span{display:block;height:100%;background:#5876bd;width:0}
+.note{font-size:13px;color:#748097;line-height:1.7}.center{text-align:center}.status{font-weight:600;margin:8px 0 0}
+input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef1f8;color:#5d6981;font-size:12px}
+#toast{min-height:20px;color:#52658e;font-size:13px;margin-top:8px}
+@media(max-width:560px){body{padding:12px}.panel{padding:16px}.word{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="app">
+<header><div><h1>GRE 3000 词汇复习器</h1><div class="muted">主动回忆 · 双重判断 · 间隔重复</div></div>
+<div class="actions"><button class="primary" id="fetchBtn">一键载入「再要你命3000」</button><button id="importBtn">导入 CSV</button><input id="file" type="file" accept=".csv,.txt"><button id="exportBtn">导出进度</button></div></header>
+<section class="panel">
+<div class="stats">
+<div class="stat"><span class="muted">词库单词</span><b id="total">0</b></div>
+<div class="stat"><span class="muted">今日待复习</span><b id="due">0</b></div>
+<div class="stat"><span class="muted">成熟记忆</span><b id="mastered">0</b></div>
+<div class="stat"><span class="muted">累计答对</span><b id="right">0</b></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="note" id="progressText">首次使用请点击“一键载入”，联网读取公开词表；词库随后保存在本浏览器。也可以导入自己的 CSV。</div>
+<div id="toast"></div>
+</section>
+<section class="panel center" id="study">
+<div class="muted" id="counter">尚未开始</div>
+<div class="word" id="word" title="点击单词播放发音" role="button" tabindex="0" aria-label="点击播放单词发音">准备开始复习</div>
+<div class="phonetic" id="phonetic"></div>
+<div class="note center" style="margin-top:8px">
+<label style="cursor:pointer"><input type="checkbox" id="autoSpeak"> 新单词出现时自动播放发音</label>
+<span style="margin-left:12px;color:#8791a5">｜点击单词也可随时重播</span>
+</div>
+<div id="rateArea"><div class="muted">先在脑中回忆中文含义，再选择熟悉程度</div><div class="row" style="margin-top:14px"><button class="good" data-rate="熟练">熟练</button><button class="mid" data-rate="模糊">模糊</button><button class="bad" data-rate="忘记了">忘记了</button></div></div>
+<div id="accuracyArea" class="hidden"><div class="meaning" id="meaning"></div><div class="muted">对照释义：你刚才回忆得准确吗？</div><div class="row" style="margin-top:14px"><button class="good" data-correct="yes">记对了</button><button class="bad" data-correct="no">记错了</button></div></div>
+<div id="forgotArea" class="hidden"><div class="meaning" id="forgotMeaning"></div><p class="status">已记录为“忘记了”，本轮稍后会再出现一次。</p><button class="primary" id="nextForgot">继续下一词</button></div>
+<div id="doneArea" class="hidden"><h2>本轮完成</h2><p class="muted" id="doneText"></p><button class="primary" id="restart">再复习一轮</button></div>
+<div id="emptyArea" class="hidden"><p>今天没有到期词。可以先休息，或把新词加入今日学习。</p><button class="primary" id="allNew">学习尚未学习的词</button></div>
+</section>
+<section class="panel"><b>复习算法与数据</b>
+<p class="note">熟练且记对：7 → 14 → 30 → 60 → 90 → 120 天；模糊但记对：1 → 3 → 7 → 14 → 30 天。记错或忘记：熟练阶段重置，次日复习；记错词会在本轮后段再出现一次，忘记词也会在本轮稍后重现一次（每个词每轮最多重现一次，避免无限循环）。成熟记忆指连续答对并进入较长间隔的词。</p>
+<p class="note">词表来源：LER0ever/GRE-CN 仓库中的《再要你命3000》CSV。仓库说明该文本文件采用 BSD-3-Clause；词库释义沿用原文件，不代表对出版物版权状态的判断。请以个人学习为目的使用。</p>
+</section>
+</div>
+<script>
+const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF%8D%E6%B1%87/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000%E9%A1%BA%E5%BA%8F%E7%89%88/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000.csv';
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+let cards=[],queue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,roundAgain=new Set();
+const AUTO_SPEAK_KEY='gre3000_auto_speak';
+function speakWord(){
+  if(!current || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+    $('toast').textContent='当前浏览器不支持语音合成，建议使用最新版 Chrome、Edge 或 Safari。';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(current.word);
+  utterance.lang='en-US';
+  utterance.rate=0.88;
+  const voices=window.speechSynthesis.getVoices();
+  const voice=voices.find(v=>/^en-US$/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
+  if(voice) utterance.voice=voice;
+  window.speechSynthesis.speak(utterance);
+}
+function setAutoSpeak(value){
+  $('autoSpeak').checked=value;
+  localStorage.setItem(AUTO_SPEAK_KEY,value?'1':'0');
+}
+function parseCSV(text){let rows=[],row=[],field='',quoted=false;text=text.replace(/^\uFEFF/,'');for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);rows.push(row)}return rows}
+function persist(){localStorage.setItem('gre3000_v2',JSON.stringify(cards))}
+function stats(){let due=cards.filter(c=>!c.due||c.due<=today()).length;let mature=cards.filter(c=>(c.stage||0)>=4).length;let totalRight=cards.reduce((n,c)=>n+(c.right||0),0);$('total').textContent=cards.length;$('due').textContent=due;$('mastered').textContent=mature;$('right').textContent=totalRight;$('bar').style.width=(cards.length?mature/cards.length*100:0)+'%';$('progressText').textContent=cards.length?`已载入 ${cards.length} 个独立词条；${due} 个今天到期或尚未学习。成熟记忆占 ${Math.round(mature/Math.max(1,cards.length)*100)}%。`:'请载入或导入词表。'}
+function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+function displayMeaning(c){$('meaning').innerHTML='';let cn=document.createElement('div');cn.textContent=c.meaning||'暂无中文释义';$('meaning').appendChild(cn);if(c.gloss){let en=document.createElement('div');en.className='en';en.textContent='英文提示：'+c.gloss;$('meaning').appendChild(en)}}
+function begin(includeNew=false){if(!cards.length){alert('请先载入词表。');return}queue=cards.filter(c=>includeNew?(!c.due||c.stage===0):(!c.due||c.due<=today())).sort((a,b)=>(a.stage||0)-(b.stage||0));sessionTotal=queue.length;seen=0;right=0;roundAgain=new Set();if(!queue.length){$('word').textContent='今天的任务已完成';$('counter').textContent='暂无到期词';show('emptyArea');return}next()}
+function next(){if(!queue.length){current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。错词和遗忘词已安排次日复习。`;stats();return}current=queue.shift();rate=null;$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮进度 ${seen+1} 次｜本轮初始词数 ${sessionTotal}`;show('rateArea');if($('autoSpeak').checked){setTimeout(speakWord,120)}}
+function reveal(r){rate=r;displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';if(r==='忘记了'){current.stage=0;current.due=addDays(1);current.lapses=(current.lapses||0)+1;if(!roundAgain.has(current.word)){roundAgain.add(current.word);queue.push(current)}show('forgotArea')}else show('accuracyArea')}
+function judge(ok){seen++;if(ok){right++;current.right=(current.right||0)+1;if(rate==='熟练'){current.stage=Math.min(6,(current.stage||0)+1);let ints=[7,14,30,60,90,120];current.due=addDays(ints[Math.max(0,current.stage-1)])}else{current.stage=Math.min(4,Math.max(0,(current.stage||0)));let ints=[1,3,7,14,30];current.due=addDays(ints[current.stage])}}else{current.stage=0;current.due=addDays(1);current.lapses=(current.lapses||0)+1;if(!roundAgain.has(current.word)){roundAgain.add(current.word);queue.push(current)}}persist();stats();next()}
+$('word').onclick=speakWord;
+$('word').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakWord()}};
+$('autoSpeak').onchange=e=>setAutoSpeak(e.target.checked);
+setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
+document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
+$('nextForgot').onclick=()=>{seen++;persist();stats();next()};
+$('restart').onclick=()=>begin(false);$('allNew').onclick=()=>begin(true);
+$('fetchBtn').onclick=async()=>{let b=$('fetchBtn');b.disabled=true;b.textContent='正在读取词表…';try{let res=await fetch(RAW);if(!res.ok)throw Error('HTTP '+res.status);let raw=await res.text();let rows=parseCSV(raw).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:'',stage:0,due:today(),right:0,lapses:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));for(let c of incoming){let old=map.get(c.word.toLowerCase());if(old){if(!old.meaning)old.meaning=c.meaning;if(!old.gloss)old.gloss=c.gloss}else map.set(c.word.toLowerCase(),c)}cards=[...map.values()];persist();stats();$('toast').textContent=`成功载入 ${incoming.length} 条原始记录，合并后共 ${cards.length} 个词条。`;begin(false)}catch(e){$('toast').textContent='自动载入失败：可能是网络或浏览器跨域限制。请点击“导入 CSV”，先从 GitHub 文件页下载 CSV 再导入。';console.error(e)}finally{b.disabled=false;b.textContent='一键载入「再要你命3000」'}};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let rows=parseCSV(await f.text()).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:r[3]||'',stage:0,due:today(),right:0,lapses:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));incoming.forEach(c=>{let old=map.get(c.word.toLowerCase());if(old){old.meaning=c.meaning||old.meaning;old.gloss=c.gloss||old.gloss}else map.set(c.word.toLowerCase(),c)});cards=[...map.values()];persist();stats();$('toast').textContent=`导入 ${incoming.length} 条记录，当前共 ${cards.length} 个词条。`;begin(false)}catch(err){alert('CSV 读取失败，请确认文件为 UTF-8 CSV。')}e.target.value=''};
+$('exportBtn').onclick=()=>{let cols=['word','meaning','gloss','phonetic','stage','due','right','lapses'];let esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let csv='\uFEFF'+cols.join(',')+'\n'+cards.map(c=>cols.map(k=>esc(c[k])).join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GRE3000_复习进度.csv';a.click();URL.revokeObjectURL(a.href)};
+try{cards=JSON.parse(localStorage.getItem('gre3000_v2')||'[]')}catch{cards=[]}if(!cards.length){try{let old=JSON.parse(localStorage.getItem('gre3000_cards_v1')||'[]');cards=old.map(c=>({...c,gloss:'',stage:c.level||0,right:0}))}catch{}}stats();$('word').textContent=cards.length?'点击开始复习':'点击上方按钮载入词表';
+</script></body></html>
