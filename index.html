@@ -88,6 +88,7 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 <p class="note">词表来源：LER0ever/GRE-CN 仓库中的《再要你命3000》CSV。仓库说明该文本文件采用 BSD-3-Clause；词库释义沿用原文件，不代表对出版物版权状态的判断。请以个人学习为目的使用。</p>
 </section>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF%8D%E6%B1%87/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000%E9%A1%BA%E5%BA%8F%E7%89%88/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000.csv';
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
@@ -119,29 +120,43 @@ function getBritishVoice(){
   const voices=window.speechSynthesis.getVoices();
   return voices.find(v=>/^en-GB$/i.test(v.lang))||voices.find(v=>/^en_GB$/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||null;
 }
-async function lookupUkAudio(word){
-  const key=word.toLowerCase();
-  if(Object.prototype.hasOwnProperty.call(ukAudioCache,key))return ukAudioCache[key];
-  try{
-    const res=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word));
-    if(!res.ok)throw new Error('dictionary lookup '+res.status);
-    const data=await res.json();
-    let candidates=[];
-    for(const entry of (Array.isArray(data)?data:[])){
-      for(const p of (entry.phonetics||[])){
-        if(!p.audio)continue;
-        const url=p.audio.startsWith('//')?'https:'+p.audio:p.audio;
-        if(/(?:_gb|\bgb\b|uk)/i.test(url))candidates.push({url,phonetic:p.text||entry.phonetic||''});
+const LOCAL_AUDIO_ZIP='GRE3000_audio.zip';
+let localAudioZipPromise=null;
+const localAudioUrls=new Map();
+let localAudioManifest=null;
+async function loadLocalAudioZip(){
+  if(!localAudioZipPromise){
+    localAudioZipPromise=(async()=>{
+      $('audioStatus').textContent='首次加载本地英式音频库（约 17 MB），请稍候…';
+      const res=await fetch(LOCAL_AUDIO_ZIP);
+      if(!res.ok)throw new Error('本地音频包加载失败：HTTP '+res.status);
+      const buffer=await res.arrayBuffer();
+      const zip=await JSZip.loadAsync(buffer);
+      const manifestFile=zip.file('manifest.csv');
+      if(!manifestFile)throw new Error('音频包中缺少 manifest.csv');
+      const rows=parseCSV(await manifestFile.async('text'));
+      const map=new Map();
+      for(const row of rows.slice(1)){
+        if(row[0]&&row[1])map.set(row[0].trim().toLowerCase(),row[1].trim());
       }
-    }
-    const result=candidates[0]||null;
-    ukAudioCache[key]=result;
-    saveUkAudioCache();
-    return result;
-  }catch(e){
-    $('audioStatus').textContent='词典音频暂时无法获取，将尝试设备英式语音。';
-    return null;
+      localAudioManifest=map;
+      return zip;
+    })();
   }
+  return localAudioZipPromise;
+}
+async function getLocalAudioUrl(word){
+  const key=word.toLowerCase();
+  if(localAudioUrls.has(key))return localAudioUrls.get(key);
+  const zip=await loadLocalAudioZip();
+  const filename=localAudioManifest?.get(key);
+  if(!filename)return null;
+  const file=zip.file('audio/'+filename);
+  if(!file)return null;
+  const blob=await file.async('blob');
+  const url=URL.createObjectURL(blob);
+  localAudioUrls.set(key,url);
+  return url;
 }
 function fallbackBritishSpeech(word){
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
@@ -161,23 +176,26 @@ async function speakWord(mode='normal'){
   if(!current)return;
   const word=current.word;
   lastAudioWord=word;
-  $('audioStatus').textContent='正在查找英式词典发音…';
-  const item=await lookupUkAudio(word);
-  if(lastAudioWord!==word)return;
-  const audio=$('dictAudio');
-  if(item&&item.url){
-    try{
+  $('audioStatus').textContent='正在读取本地英式发音…';
+  try{
+    const url=await getLocalAudioUrl(word);
+    if(lastAudioWord!==word)return;
+    if(url){
+      const audio=$('dictAudio');
       window.speechSynthesis?.cancel();
       audio.pause();
-      audio.src=item.url;
+      audio.src=url;
       audio.currentTime=0;
       audio.playbackRate=mode==='slow'?0.82:1;
       await audio.play();
-      $('audioStatus').textContent='英式词典发音'+(mode==='slow'?' · 慢速':'');
+      $('audioStatus').textContent='Kokoro 英式发音 · Emma'+(mode==='slow'?' · 慢速':'');
       return;
-    }catch(e){
-      $('audioStatus').textContent='词典音频播放失败，改用设备语音。';
     }
+    $('audioStatus').textContent='本地音频中没有找到该词，改用设备语音。';
+  }catch(e){
+    if(lastAudioWord!==word)return;
+    console.warn('本地音频读取失败：',e);
+    $('audioStatus').textContent='本地音频暂时无法读取，改用设备语音。';
   }
   fallbackBritishSpeech(word);
 }
