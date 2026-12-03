@@ -158,6 +158,8 @@ async function getLocalAudioUrl(word){
   localAudioUrls.set(key,url);
   return url;
 }
+let localAudioLoadFailed=false;
+let localAudioPlaybackFailed=false;
 function fallbackBritishSpeech(word){
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
     $('audioStatus').textContent='当前浏览器暂不支持语音播放。';
@@ -169,35 +171,66 @@ function fallbackBritishSpeech(word){
   utterance.rate=0.88;
   const voice=getBritishVoice();
   if(voice)utterance.voice=voice;
+  utterance.onstart=()=>$('audioStatus').textContent='正在播放设备语音。';
+  utterance.onend=()=>$('audioStatus').textContent='设备语音播放完成。';
+  utterance.onerror=e=>{
+    console.warn('设备语音播放失败：',e);
+    $('audioStatus').textContent='设备语音播放失败。请检查 iPad 音量、静音和声音输出设置。';
+  };
   window.speechSynthesis.speak(utterance);
-  $('audioStatus').textContent=voice?'正在使用设备的英式语音。':'正在使用系统默认英语语音；设备可能没有安装英式语音。';
+  $('audioStatus').textContent='已请求设备语音…';
 }
-async function speakWord(mode='normal'){
+function playLocalAudioNow(url,mode){
+  const audio=$('dictAudio');
+  window.speechSynthesis?.cancel();
+  audio.pause();
+  audio.src=url;
+  audio.currentTime=0;
+  audio.playbackRate=mode==='slow'?0.82:1;
+  // 必须在点击事件的同步调用栈中启动播放；不要在这里 await。
+  const playPromise=audio.play();
+  if(playPromise&&typeof playPromise.then==='function'){
+    playPromise.then(()=>{
+      localAudioPlaybackFailed=false;
+      $('audioStatus').textContent='正在播放 Kokoro 英式发音 · Emma'+(mode==='slow'?' · 慢速':'');
+    }).catch(e=>{
+      console.warn('Safari 本地音频播放失败：',e);
+      localAudioPlaybackFailed=true;
+      $('audioStatus').textContent='Safari 没有启动本地音频。请再点一次发音按钮，改用设备语音。';
+    });
+  }
+}
+function speakWord(mode='normal'){
   if(!current)return;
   const word=current.word;
+  const key=word.toLowerCase();
   lastAudioWord=word;
+  // 已解压的音频：直接在本次点击中调用 play()，保留 Safari 用户手势权限。
+  const cachedUrl=localAudioUrls.get(key);
+  if(cachedUrl&&!localAudioPlaybackFailed){
+    playLocalAudioNow(cachedUrl,mode);
+    return;
+  }
+  // 音频包已载入但没有该词，或本地播放失败：直接在点击事件中启动系统语音。
+  if((localAudioManifest&&!localAudioManifest.has(key))||localAudioLoadFailed||localAudioPlaybackFailed){
+    fallbackBritishSpeech(word);
+    return;
+  }
+  // 首次点击只负责异步准备音频；准备好后请用户再点一次，第二次点击才真正播放。
   $('audioStatus').textContent='正在读取本地英式发音…';
-  try{
-    const url=await getLocalAudioUrl(word);
+  getLocalAudioUrl(word).then(url=>{
     if(lastAudioWord!==word)return;
     if(url){
-      const audio=$('dictAudio');
-      window.speechSynthesis?.cancel();
-      audio.pause();
-      audio.src=url;
-      audio.currentTime=0;
-      audio.playbackRate=mode==='slow'?0.82:1;
-      await audio.play();
-      $('audioStatus').textContent='Kokoro 英式发音 · Emma'+(mode==='slow'?' · 慢速':'');
-      return;
+      $('audioStatus').textContent='音频已准备好，请再点一次“英式词典发音”播放。';
+    }else{
+      $('audioStatus').textContent='本地音频没有找到这个词，请再点一次按钮使用设备语音。';
     }
-    $('audioStatus').textContent='本地音频中没有找到该词，改用设备语音。';
-  }catch(e){
+  }).catch(e=>{
     if(lastAudioWord!==word)return;
+    localAudioLoadFailed=true;
     console.warn('本地音频读取失败：',e);
-    $('audioStatus').textContent='本地音频暂时无法读取，改用设备语音。';
-  }
-  fallbackBritishSpeech(word);
+    $('audioStatus').textContent='本地音频加载失败，请再点一次按钮尝试设备语音。';
+  });
 }
 function setAutoSpeak(value){
   $('autoSpeak').checked=value;
