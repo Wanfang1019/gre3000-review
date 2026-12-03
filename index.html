@@ -86,7 +86,7 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF%8D%E6%B1%87/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000%E9%A1%BA%E5%BA%8F%E7%89%88/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000.csv';
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-let cards=[],queue=[],retryQueue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,retrySince=0,currentIsRetry=false,responseStarted=0,responseMs=0,currentWasNew=false;
+let cards=[],queue=[],retryQueue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,retrySince=0,currentIsRetry=false,responseStarted=0,responseMs=0;
 const GAME_KEY='gre3000_game_v1', DAILY_NEW=150, DAILY_TOTAL=300;
 let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
