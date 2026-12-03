@@ -157,7 +157,10 @@ async function getLocalAudioUrl(word){
   if(!filename)return null;
   const file=zip.file('audio/'+filename);
   if(!file)return null;
-  const blob=await file.async('blob');
+  // Safari 对 application/octet-stream 类型的 MP3 Blob 可能无法解码；
+  // 显式标记为 audio/mpeg，避免播放阶段因 MIME 类型不明确而失败。
+  const bytes=await file.async('uint8array');
+  const blob=new Blob([bytes],{type:'audio/mpeg'});
   const url=URL.createObjectURL(blob);
   localAudioUrls.set(key,url);
   return url;
