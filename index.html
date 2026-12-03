@@ -157,39 +157,29 @@ function fallbackBritishSpeech(word){
   window.speechSynthesis.speak(utterance);
   $('audioStatus').textContent=voice?'正在使用设备的英式语音。':'正在使用系统默认英语语音；设备可能没有安装英式语音。';
 }
-function speakWord(mode='normal'){
+async function speakWord(mode='normal'){
   if(!current)return;
   const word=current.word;
   lastAudioWord=word;
+  $('audioStatus').textContent='正在查找英式词典发音…';
+  const item=await lookupUkAudio(word);
+  if(lastAudioWord!==word)return;
   const audio=$('dictAudio');
-  const cached=ukAudioCache[word.toLowerCase()];
-  // iOS Safari requires playback to begin directly inside the user's tap handler.
-  // Never wait for a network request before starting audio.
-  if(cached&&cached.url){
-    window.speechSynthesis?.cancel();
-    audio.pause();
-    audio.src=cached.url;
-    audio.currentTime=0;
-    audio.playbackRate=mode==='slow'?0.82:1;
-    const playPromise=audio.play();
-    if(playPromise&&playPromise.then){
-      playPromise.then(()=>$('audioStatus').textContent='英式词典发音'+(mode==='slow'?' · 慢速':''))
-        .catch(()=>{fallbackBritishSpeech(word);$('audioStatus').textContent='词典录音无法播放，已改用设备语音。'});
+  if(item&&item.url){
+    try{
+      window.speechSynthesis?.cancel();
+      audio.pause();
+      audio.src=item.url;
+      audio.currentTime=0;
+      audio.playbackRate=mode==='slow'?0.82:1;
+      await audio.play();
+      $('audioStatus').textContent='英式词典发音'+(mode==='slow'?' · 慢速':'');
+      return;
+    }catch(e){
+      $('audioStatus').textContent='词典音频播放失败，改用设备语音。';
     }
-    return;
   }
-  // Speak immediately as a fallback while the dictionary recording is fetched in background.
   fallbackBritishSpeech(word);
-  if(Object.prototype.hasOwnProperty.call(ukAudioCache,word.toLowerCase())){
-    $('audioStatus').textContent='该词暂无英式词典录音，已使用设备语音。';
-    return;
-  }
-  $('audioStatus').textContent='正在使用设备语音；同时查找英式词典录音，找到后再次点击即可播放。';
-  lookupUkAudio(word).then(item=>{
-    if(lastAudioWord===word&&current&&current.word===word&&item&&item.url){
-      $('audioStatus').textContent='已找到英式词典录音，再点一次“英式词典发音”即可播放。';
-    }
-  });
 }
 function setAutoSpeak(value){
   $('autoSpeak').checked=value;
@@ -206,7 +196,7 @@ let newCards=cards.filter(isNewCard);
 queue=[...dueCards,...newCards];retryQueue=[];retrySince=0;sessionTotal=queue.length;seen=0;right=0;
 if(!queue.length){$('word').textContent='今日任务已完成';$('counter').textContent='冲刺完成';show('emptyArea');return}next()}
 function next(){if(retryQueue.length&&(retrySince>=18||queue.length===0)){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else if(queue.length){current=queue.shift();currentIsRetry=false;retrySince++}else if(retryQueue.length){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else{current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。短期纠错词已全部答对，并安排次日巩固。`;stats();return}
-currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show('rateArea');lookupUkAudio(current.word);if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
+currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
 function reveal(r){rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';if(r==='忘记了'){current.stage=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;enqueueRetry(current);show('forgotArea')}else show('accuracyArea')}
 function judge(ok){seen++;let wasNew=currentWasNew;if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;current.retryPending=true;enqueueRetry(current)}addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()}
 $('word').onclick=()=>speakWord('normal');
