@@ -57,10 +57,10 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 <div class="note" id="progressText">首次使用请点击“一键载入”，联网读取公开词表；词库随后保存在本浏览器。也可以导入自己的 CSV。</div>
 <div id="toast"></div>
 </section>
-<section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">冲刺配置：每日最多解锁 80 个新词；所有到期复习优先完成。建议分 3–4 组完成，质量优先于刷数量。</div>
-<div class="quest"><div><b>📚 新词推进</b><small>今日首次学习 80 词</small></div><strong id="questNew">0 / 80</strong></div>
+<section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">冲刺配置：每日新词至少 150 个、有效判断至少 300 次；不设学习上限。所有到期复习优先完成，剩余新词可持续推进。建议分组学习，质量优先于机械刷量。</div>
+<div class="quest"><div><b>📚 新词推进</b><small>今日首次学习至少 150 词</small></div><strong id="questNew">0 / 80</strong></div>
 <div class="quest"><div><b>🔁 到期复习</b><small>清空今天到期的复习队列</small></div><strong id="questDue">待开始</strong></div>
-<div class="quest"><div><b>⚔️ 冲刺总量</b><small>完成 150 次有效判断</small></div><strong id="questTotal">0 / 150</strong></div>
+<div class="quest"><div><b>⚔️ 冲刺总量</b><small>完成至少 300 次有效判断</small></div><strong id="questTotal">0 / 150</strong></div>
 <div style="margin-top:12px"><b style="font-size:13px">🏆 成就徽章</b><div class="badge-row" id="badges" style="margin-top:9px"></div></div>
 </section>
 <section class="panel center" id="study">
@@ -87,7 +87,7 @@ const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 let cards=[],queue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,roundAgain=new Set();
-const GAME_KEY='gre3000_game_v1', DAILY_NEW=80, DAILY_TOTAL=150;
+const GAME_KEY='gre3000_game_v1', DAILY_NEW=150, DAILY_TOTAL=300;
 let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
 function saveGame(){localStorage.setItem(GAME_KEY,JSON.stringify(game))}
@@ -95,7 +95,7 @@ function todayGame(){if(!game.days[today()])game.days[today()]={newWords:[],revi
 function addXP(n){game.xp=(game.xp||0)+n;saveGame()}
 function recordActivity(isNew){let d=todayGame();if(isNew&&!d.newWords.includes(current.word))d.newWords.push(current.word);else if(!isNew)d.reviews++;if(game.lastActive!==today()){if(game.lastActive){let diff=Math.round((new Date(today())-new Date(game.lastActive))/86400000);game.streak=diff===1?(game.streak||0)+1:1}else game.streak=1;game.lastActive=today()}saveGame();renderGame()}
 function levelInfo(){let level=Math.floor((game.xp||0)/200)+1;let names=['新手','探索者','词汇学徒','词汇骑士','记忆专家','GRE征服者'];return {level,name:names[Math.min(names.length-1,Math.floor((level-1)/2))],within:(game.xp||0)%200}}
-function renderGame(){let d=todayGame(),lv=levelInfo();$('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;$('xpTotal').textContent=game.xp||0;$('xpBar').style.width=(lv.within/200*100)+'%';$('xpText').textContent=lv.within+' / 200 XP 升级';$('streak').textContent=(game.streak||0)+' 天';$('questNew').textContent=d.newWords.length+' / '+DAILY_NEW;$('questTotal').textContent=d.newWords.length+d.reviews+' / '+DAILY_TOTAL;let dueLeft=cards.filter(c=>!isNewCard(c)&&c.due&&c.due<=today()).length;$('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';let defs=[['first','初次启程','完成第一轮学习',seenAll()>=1],['hundred','百词斩','累计答对 100 次',(cards.reduce((n,c)=>n+(c.right||0),0))>=100],['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],['fivehundred','半程先锋','掌握 500 个成熟词',cards.filter(c=>(c.stage||0)>=4).length>=500],['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]];defs.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});saveGame();$('badgeCount').textContent=game.earned.length;$('badges').innerHTML=defs.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'">'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</span>').join('')}
+function renderGame(){let d=todayGame(),lv=levelInfo();$('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;$('xpTotal').textContent=game.xp||0;$('xpBar').style.width=(lv.within/200*100)+'%';$('xpText').textContent=lv.within+' / 200 XP 升级';$('streak').textContent=(game.streak||0)+' 天';$('questNew').textContent=d.newWords.length+' / '+DAILY_NEW+'（下限）';$('questTotal').textContent=d.newWords.length+d.reviews+' / '+DAILY_TOTAL+'（下限）';let dueLeft=cards.filter(c=>!isNewCard(c)&&c.due&&c.due<=today()).length;$('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';let defs=[['first','初次启程','完成第一轮学习',seenAll()>=1],['hundred','百词斩','累计答对 100 次',(cards.reduce((n,c)=>n+(c.right||0),0))>=100],['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],['fivehundred','半程先锋','掌握 500 个成熟词',cards.filter(c=>(c.stage||0)>=4).length>=500],['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]];defs.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});saveGame();$('badgeCount').textContent=game.earned.length;$('badges').innerHTML=defs.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'">'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</span>').join('')}
 function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return (c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
 
@@ -125,7 +125,7 @@ function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea'
 function displayMeaning(c){$('meaning').innerHTML='';let cn=document.createElement('div');cn.textContent=c.meaning||'暂无中文释义';$('meaning').appendChild(cn);if(c.gloss){let en=document.createElement('div');en.className='en';en.textContent='英文提示：'+c.gloss;$('meaning').appendChild(en)}}
 function begin(includeNew=false){if(!cards.length){alert('请先载入词表。');return}
 let dueCards=cards.filter(c=>!isNewCard(c)&&(!c.due||c.due<=today())).sort((a,b)=>(a.stage||0)-(b.stage||0));
-let d=todayGame(),newCards=cards.filter(isNewCard).slice(0,Math.max(0,DAILY_NEW-d.newWords.length));
+let d=todayGame(),newCards=cards.filter(isNewCard);
 queue=[...dueCards,...newCards];sessionTotal=queue.length;seen=0;right=0;roundAgain=new Set();if(!queue.length){$('word').textContent='今日任务已完成';$('counter').textContent='冲刺完成';show('emptyArea');return}next()}
 function next(){if(!queue.length){current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。错词和遗忘词已安排次日复习。`;stats();return}current=queue.shift();currentWasNew=isNewCard(current);rate=null;$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮进度 ${seen+1} 次｜本轮初始词数 ${sessionTotal}`;show('rateArea');if($('autoSpeak').checked){setTimeout(speakWord,120)}}
 function reveal(r){rate=r;displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';if(r==='忘记了'){current.stage=0;current.due=addDays(1);current.lapses=(current.lapses||0)+1;if(!roundAgain.has(current.word)){roundAgain.add(current.word);queue.push(current)}show('forgotArea')}else show('accuracyArea')}
