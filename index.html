@@ -143,7 +143,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <div id="emptyArea" class="hidden"><p>目前没有到期复习词或未学新词。可以先结束本轮，之后有词到期时再继续。</p><button class="primary" id="allNew">学习尚未学习的词</button></div>
 </section>
 <section class="panel"><b>复习算法与数据</b>
-<p class="note">复习算法：每个单词只有一条连续掌握曲线，间隔按其他单词的判断数量计算，不按日历天数计算。连续答对后的间隔依次为 6 → 12 → 20 → 32 → 50 → 80 → 130 → 220 → 350 → 550 → 850 → 1300 个其他词；达到最长间隔后继续保持。任何单词一旦答错或选择“忘记了”，连续答对次数立即归零，并在其他 6 个单词后重新复习。之后从曲线起点重新积累。到期词优先于新词；新词每日下限、XP、徽章和每日统计保持不变。</p>
+<p class="note">复习算法：每个单词只有一条连续掌握曲线，间隔按其他单词的判断数量计算，不按日历天数计算。连续答对后的间隔依次为 6 → 18 → 32 → 55 → 90 → 145 → 230 → 360 → 550 → 820 → 1200 → 1800 个其他词；达到最长间隔后继续保持。任何单词一旦答错或选择“不记得”，连续答对次数立即归零，并固定在其他 6 个单词后重新复习。之后从曲线起点重新积累。到期词优先于新词；新词每日下限、XP、徽章和每日统计保持不变。</p>
 <p class="note">词表来源：LER0ever/GRE-CN 仓库中的《再要你命3000》CSV。仓库说明该文本文件采用 BSD-3-Clause；词库释义沿用原文件，不代表对出版物版权状态的判断。请以个人学习为目的使用。</p>
 </section>
 </div>
@@ -177,7 +177,7 @@ function levelInfo(){
 function renderGame(){let d=todayGame(),lv=levelInfo();$('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;$('xpTotal').textContent=game.xp||0;$('xpBar').style.width=lv.progress+'%';$('xpText').textContent=lv.capped?'已达到最高等级 · 掌握 '+lv.mastered+' 词':'已掌握 '+lv.mastered+' / '+lv.next+' 词 · 距升级还差 '+lv.remaining+' 词';$('streak').textContent=(game.streak||0)+' 天';$('questNew').textContent=d.newWords.length+' / '+DAILY_NEW+'（下限）';$('questTotal').textContent=d.newWords.length+d.reviews+' / '+DAILY_TOTAL+'（下限）';let dueLeft=cards.filter(isDueCard).length;$('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';let defs=[['first','初次启程','完成第一轮学习',seenAll()>=1],['hundred','百词斩','累计答对 100 次',(cards.reduce((n,c)=>n+(c.right||0),0))>=100],['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],['fivehundred','半程先锋','掌握 500 个成熟词',cards.filter(c=>(c.stage||0)>=MASTERY_THRESHOLD).length>=500],['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]];defs.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});saveGame();$('badgeCount').textContent=game.earned.length;$('badges').innerHTML=defs.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'">'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</span>').join('')}
 function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return (c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
-const NORMAL_INTERVALS=[6,12,20,32,50,80,130,220,350,550,850,1300];
+const NORMAL_INTERVALS=[6,18,32,55,90,145,230,360,550,820,1200,1800];
 const MASTERY_THRESHOLD=7;
 function isDueCard(c){return !isNewCard(c)&&Number.isFinite(c.dueAtCount)&&c.dueAtCount<=studyTick}
 function scheduleInterval(c,n){c.dueAtCount=studyTick+n;c.dueOrder=++reviewSequence;saveScheduler()}
@@ -411,7 +411,7 @@ function fastTrack(stage){
   scheduleInterval(current,NORMAL_INTERVALS[stage-1]);
   recordActivity(wasNew);
   persist();stats();renderConsecutiveCorrect();
-  $('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 50 个其他词后复习':'已定级为长期掌握 · 130 个其他词后复习';
+  $('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 90 个其他词后复习':'已定级为长期掌握 · 230 个其他词后复习';
   $('answerFeedback').className='show correct';
   $('fastTrackChoices').classList.add('hidden');
   $('fastTrackToggle').setAttribute('aria-expanded','false');
@@ -471,5 +471,5 @@ try{cards=JSON.parse(localStorage.getItem('gre3000_v2')||'[]')}catch{cards=[]}if
   });
   persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v2_migrated','1');
 }
-loadGame();stats();renderGame();$('word').textContent=cards.length?'点击开始今日冲刺':'点击上方按钮载入词表';
+if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v3_migrated')){\n  const PREVIOUS_INTERVALS=[6,12,20,32,50,80,130,220,350,550,850,1300];\n  cards.forEach(c=>{\n    if(isNewCard(c)){c.dueAtCount=null;c.dueOrder=0;return;}\n    const streak=Math.max(0,Number(c.consecutiveCorrect)||0);\n    const index=Math.min(Math.max(streak,1),PREVIOUS_INTERVALS.length)-1;\n    const oldInterval=streak>0?PREVIOUS_INTERVALS[index]:6;\n    const newInterval=streak>0?NORMAL_INTERVALS[index]:6;\n    const oldDue=Number(c.dueAtCount);\n    if(Number.isFinite(oldDue)&&oldDue<=studyTick){\n      // 已到期的词继续保持到期，不因曲线升级而被推迟。\n      c.dueAtCount=oldDue;\n    }else if(Number.isFinite(oldDue)){\n      const remaining=Math.max(1,oldDue-studyTick);\n      c.dueAtCount=studyTick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));\n    }else{\n      c.dueAtCount=studyTick+newInterval;\n    }\n    c.stage=Math.min(NORMAL_INTERVALS.length,streak);\n    c.dueOrder=++reviewSequence;\n  });\n  persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v3_migrated','1');\n}\nloadGame();stats();renderGame();$('word').textContent=cards.length?'点击开始今日冲刺':'点击上方按钮载入词表';
 </script></body></html>
