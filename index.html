@@ -99,6 +99,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </section>
 <section class="panel center" id="study">
 <div class="muted" id="counter">尚未开始</div>
+<div id="consecutiveCorrect" class="tag" style="margin-top:8px">连续答对 0 次</div>
 <div class="row" style="margin:8px auto 0;max-width:260px"><button type="button" id="backWordBtn" disabled>← 回到上一个词</button></div>
 <div id="backReviewArea" class="hidden"><div class="meaning" id="backMeaning"></div><p class="status" id="backReviewStatus">这是上一个词的回看，不会重复计分。</p><button type="button" class="primary" id="resumeCurrentBtn">返回当前单词</button></div>
 <div id="answerFeedback" role="status" aria-live="polite"></div>
@@ -121,7 +122,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <div id="emptyArea" class="hidden"><p>目前没有到期复习词或未学新词。可以先结束本轮，之后有词到期时再继续。</p><button class="primary" id="allNew">学习尚未学习的词</button></div>
 </section>
 <section class="panel"><b>复习算法与数据</b>
-<p class="note">复习算法：不按日历天数安排复习，而按其他单词的出现数量计算间隔。正常词连续答对后的间隔为 3 → 6 → 12 → 24 → 40 → 65 → 100 → 150 个其他词。任何单词答错或选择“忘记了”，都会统一进入错词恢复路径：连续答对4次，间隔依次为 24 → 40 → 65 → 100 个其他词；恢复过程中再次答错，则从第一阶段重新开始。完成第四次恢复答对后，回归正常复习路径。到期词优先于新词；新词每日下限、XP、徽章和每日统计保持不变。</p>
+<p class="note">复习算法：每个单词只有一条连续掌握曲线，间隔按其他单词的判断数量计算，不按日历天数计算。连续答对后的间隔依次为 6 → 12 → 20 → 32 → 50 → 80 → 130 → 220 → 350 → 550 → 850 → 1300 个其他词；达到最长间隔后继续保持。任何单词一旦答错或选择“忘记了”，连续答对次数立即归零，并在其他 6 个单词后重新复习。之后从曲线起点重新积累。到期词优先于新词；新词每日下限、XP、徽章和每日统计保持不变。</p>
 <p class="note">词表来源：LER0ever/GRE-CN 仓库中的《再要你命3000》CSV。仓库说明该文本文件采用 BSD-3-Clause；词库释义沿用原文件，不代表对出版物版权状态的判断。请以个人学习为目的使用。</p>
 </section>
 </div>
@@ -146,7 +147,7 @@ function recordActivity(isNew){let d=todayGame();if(isNew&&!d.newWords.includes(
 function levelInfo(){
  const thresholds=[0,25,75,150,300,500,800,1200,1800,2400,3000];
  const names=['初学者','探索者','词汇学徒','进阶学习者','词汇熟练者','词汇骑士','词汇专家','GRE达人','GRE大师','词汇宗师','GRE词汇征服者'];
- const mastered=cards.filter(c=>(c.stage||0)>=4).length;
+ const mastered=cards.filter(c=>(c.stage||0)>=MASTERY_THRESHOLD).length;
  let level=1;
  for(let i=1;i<thresholds.length;i++){if(mastered>=thresholds[i])level=i+1;else break}
  const current=thresholds[level-1],next=thresholds[level]??thresholds[thresholds.length-1];
@@ -156,12 +157,13 @@ function levelInfo(){
 function renderGame(){let d=todayGame(),lv=levelInfo();$('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;$('xpTotal').textContent=game.xp||0;$('xpBar').style.width=lv.progress+'%';$('xpText').textContent=lv.capped?'已达到最高等级 · 掌握 '+lv.mastered+' 词':'已掌握 '+lv.mastered+' / '+lv.next+' 词 · 距升级还差 '+lv.remaining+' 词';$('streak').textContent=(game.streak||0)+' 天';$('questNew').textContent=d.newWords.length+' / '+DAILY_NEW+'（下限）';$('questTotal').textContent=d.newWords.length+d.reviews+' / '+DAILY_TOTAL+'（下限）';let dueLeft=cards.filter(isDueCard).length;$('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';let defs=[['first','初次启程','完成第一轮学习',seenAll()>=1],['hundred','百词斩','累计答对 100 次',(cards.reduce((n,c)=>n+(c.right||0),0))>=100],['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],['fivehundred','半程先锋','掌握 500 个成熟词',cards.filter(c=>(c.stage||0)>=4).length>=500],['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]];defs.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});saveGame();$('badgeCount').textContent=game.earned.length;$('badges').innerHTML=defs.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'">'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</span>').join('')}
 function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return (c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
-const NORMAL_INTERVALS=[3,6,12,24,40,65,100,150];
-const RECOVERY_INTERVALS=[24,40,65,100];
+const NORMAL_INTERVALS=[6,12,20,32,50,80,130,220,350,550,850,1300];
+const MASTERY_THRESHOLD=7;
 function isDueCard(c){return !isNewCard(c)&&Number.isFinite(c.dueAtCount)&&c.dueAtCount<=studyTick}
 function scheduleInterval(c,n){c.dueAtCount=studyTick+n;c.dueOrder=++reviewSequence;saveScheduler()}
 function advanceStudyTick(){studyTick++;saveScheduler()}
-function pendingRecoveryCount(){return cards.filter(c=>c.recoveryMode&&Number.isFinite(c.dueAtCount)).length}
+function pendingRecoveryCount(){return cards.filter(isDueCard).length}
+function renderConsecutiveCorrect(){$("consecutiveCorrect").textContent="连续答对 "+(current?(current.consecutiveCorrect||0):0)+" 次";}
 function resetCardProgress(c){c.stage=0;c.dueAtCount=null;c.dueOrder=0;c.right=0;c.lapses=0;c.consecutiveCorrect=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;delete c.retryWait;delete c.due;delete c.dueAt;delete c.lastResponseMs}
 
 const AUTO_SPEAK_KEY='gre3000_auto_speak';
@@ -365,13 +367,13 @@ function next(){
   else{
     current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。所有复习间隔均按其他单词的学习次数推进。`;show('doneArea');stats();return;
   }
-  currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待恢复 ${pendingRecoveryCount()}${currentIsRetry?' · 错词恢复':''}`;show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}
+  currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待复习 ${pendingRecoveryCount()}`;renderConsecutiveCorrect();show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}
 }
 function reveal(r){
   rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);
   displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';
   if(r==='忘记了'){
-    current.stage=0;current.recoveryMode=true;current.recoveryStage=0;current.lapses=(current.lapses||0)+1;current.retryPending=true;
+    current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.lapses=(current.lapses||0)+1;current.retryPending=false;renderConsecutiveCorrect();
     playUiSound('incorrect');
     show('forgotArea');
   }else show('accuracyArea');
@@ -403,16 +405,15 @@ function judge(ok){
   seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');
   advanceStudyTick();
   if(ok){
-    right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;
-    if(current.recoveryMode){
-      current.recoveryStage=(current.recoveryStage||0)+1;
-      if(current.recoveryStage>=4){current.recoveryMode=false;current.retryPending=false;current.stage=8;scheduleInterval(current,RECOVERY_INTERVALS[3]);}
-      else{current.stage=0;scheduleInterval(current,RECOVERY_INTERVALS[current.recoveryStage-1]);}
-    }else{
-      current.stage=Math.min(8,(current.stage||0)+1);scheduleInterval(current,NORMAL_INTERVALS[current.stage-1]);
-    }
+    right++;current.right=(current.right||0)+1;
+    current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;
+    current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);
+    current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;
+    const interval=NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1];
+    scheduleInterval(current,interval);
   }else{
-    current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=true;current.recoveryStage=0;current.retryPending=true;current.lapses=(current.lapses||0)+1;scheduleInterval(current,RECOVERY_INTERVALS[0]);
+    current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;
+    current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);
   }
   rememberPreviousWord(ok?'记对了':'记错了');
   addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()
@@ -429,13 +430,25 @@ applyFeedbackSettings();
 setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
-$('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.recoveryMode=true;current.recoveryStage=0;current.retryPending=true;advanceStudyTick();scheduleInterval(current,RECOVERY_INTERVALS[0]);rememberPreviousWord('忘记了');addXP(1);recordActivity(currentWasNew);persist();stats();next()};
+$('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.stage=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;advanceStudyTick();scheduleInterval(current,6);rememberPreviousWord('忘记了');addXP(1);recordActivity(currentWasNew);persist();stats();next()};
 $('backWordBtn').onclick=openPreviousWord;
-$('resumeCurrentBtn').onclick=()=>{ $('counter').textContent=`本轮判断 ${seen+1} 次｜待恢复 ${pendingRecoveryCount()}${currentIsRetry?' · 错词恢复':''}`;show(rate===null?'rateArea':(rate==='忘记了'?'forgotArea':'accuracyArea')); };
+$('resumeCurrentBtn').onclick=()=>{ $('counter').textContent=`本轮判断 ${seen+1} 次｜待复习 ${pendingRecoveryCount()}`;renderConsecutiveCorrect();show(rate===null?'rateArea':(rate==='忘记了'?'forgotArea':'accuracyArea')); };
 $('restart').onclick=()=>begin(false);$('allNew').onclick=()=>begin(false);
 $('fetchBtn').onclick=async()=>{let b=$('fetchBtn');b.disabled=true;b.textContent='正在读取词表…';try{let res=await fetch(RAW);if(!res.ok)throw Error('HTTP '+res.status);let raw=await res.text();let rows=parseCSV(raw).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:'',stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,recoveryMode:false,recoveryStage:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));for(let c of incoming){let old=map.get(c.word.toLowerCase());if(old){if(!old.meaning)old.meaning=c.meaning;if(!old.gloss)old.gloss=c.gloss}else map.set(c.word.toLowerCase(),c)}cards=[...map.values()];persist();stats();$('toast').textContent=`成功载入 ${incoming.length} 条原始记录，合并后共 ${cards.length} 个词条。`;begin(false)}catch(e){$('toast').textContent='自动载入失败：可能是网络或浏览器跨域限制。请点击“导入 CSV”，先从 GitHub 文件页下载 CSV 再导入。';console.error(e)}finally{b.disabled=false;b.textContent='一键载入「再要你命3000」'}};
 $('importBtn').onclick=()=>$('file').click();
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let rows=parseCSV(await f.text()).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:r[3]||'',stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,recoveryMode:false,recoveryStage:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));incoming.forEach(c=>{let old=map.get(c.word.toLowerCase());if(old){old.meaning=c.meaning||old.meaning;old.gloss=c.gloss||old.gloss}else map.set(c.word.toLowerCase(),c)});cards=[...map.values()];persist();stats();$('toast').textContent=`导入 ${incoming.length} 条记录，当前共 ${cards.length} 个词条。`;begin(false)}catch(err){alert('CSV 读取失败，请确认文件为 UTF-8 CSV。')}e.target.value=''};
 $('exportBtn').onclick=()=>{let cols=['word','meaning','gloss','phonetic','stage','dueAtCount','dueOrder','right','lapses','consecutiveCorrect','recoveryMode','recoveryStage','lastResponseMs','retryPending'];let esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let csv='\uFEFF'+cols.join(',')+'\n'+cards.map(c=>cols.map(k=>esc(c[k])).join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GRE3000_复习进度.csv';a.click();URL.revokeObjectURL(a.href)};
-try{cards=JSON.parse(localStorage.getItem('gre3000_v2')||'[]')}catch{cards=[]}if(!cards.length){try{let old=JSON.parse(localStorage.getItem('gre3000_cards_v1')||'[]');cards=old.map(c=>({...c,gloss:'',stage:c.level||0,right:0}))}catch{}}loadScheduler();if(!localStorage.getItem(SCHEDULER_KEY+'__migrated')){cards.forEach(resetCardProgress);persist();studyTick=0;reviewSequence=0;saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__migrated','1')}loadGame();stats();renderGame();$('word').textContent=cards.length?'点击开始今日冲刺':'点击上方按钮载入词表';
+try{cards=JSON.parse(localStorage.getItem('gre3000_v2')||'[]')}catch{cards=[]}if(!cards.length){try{let old=JSON.parse(localStorage.getItem('gre3000_cards_v1')||'[]');cards=old.map(c=>({...c,gloss:'',stage:c.level||0,right:0}))}catch{}}loadScheduler();if(!localStorage.getItem(SCHEDULER_KEY+'__migrated')){cards.forEach(resetCardProgress);persist();studyTick=0;reviewSequence=0;saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__migrated','1')}if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v2_migrated')){
+  cards.forEach(c=>{
+    const wasNew=isNewCard(c);
+    const streak=Math.max(0,Number(c.consecutiveCorrect)||0);
+    c.consecutiveCorrect=streak;
+    c.stage=Math.min(NORMAL_INTERVALS.length,streak);
+    c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;
+    if(wasNew){c.dueAtCount=null;c.dueOrder=0;}
+    else{const interval=streak>0?NORMAL_INTERVALS[Math.min(streak,NORMAL_INTERVALS.length)-1]:6;c.dueAtCount=studyTick+interval;c.dueOrder=++reviewSequence;}
+  });
+  persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v2_migrated','1');
+}
+loadGame();stats();renderGame();$('word').textContent=cards.length?'点击开始今日冲刺':'点击上方按钮载入词表';
 </script></body></html>
