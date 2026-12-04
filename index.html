@@ -33,6 +33,13 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 #toast{min-height:20px;color:#52658e;font-size:13px;margin-top:8px}
 @media(max-width:560px){body{padding:12px}.panel{padding:16px}.word{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}}
 
+.fast-track-area{margin:18px auto 0;max-width:420px;text-align:center}
+.fast-track-toggle{padding:5px 8px;background:transparent;color:#929bad;font-size:12px;border:0;border-radius:6px}
+.fast-track-toggle:hover{color:#586783;background:#f6f8fc}
+.fast-track-choices{margin-top:10px;padding:12px;background:#fafbfe;border:1px solid #edf0f6;border-radius:12px}
+.fast-track-choices .row button{font-size:13px;padding:9px 10px;background:#f0f2f7;color:#59657c}
+.fast-track-choices .row button:hover{background:#e7ebf3}
+
 /* Sprint game layer */
 .game-hero{background:linear-gradient(135deg,#283d78,#657fc4);color:#fff;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #283d7822}
 .game-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
@@ -120,6 +127,16 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <span style="margin-left:12px;color:#8791a5">｜点击单词也可随时重播</span>
 </div>
 <div id="rateArea"><div class="muted">先在脑中回忆中文含义：你记得这个词的意思吗？</div><div class="row" style="margin-top:14px"><button class="good" data-rate="记得">记得</button><button class="bad" data-rate="不记得">不记得</button></div></div>
+<div class="fast-track-area">
+  <button type="button" id="fastTrackToggle" class="fast-track-toggle" aria-expanded="false" aria-controls="fastTrackChoices">熟练度快速定级</button>
+  <div id="fastTrackChoices" class="fast-track-choices hidden">
+    <div class="note">根据你对这个词的长期熟悉程度选择：</div>
+    <div class="row" style="margin-top:9px">
+      <button type="button" data-fast-track="5">暂时熟悉 · 第5阶段</button>
+      <button type="button" data-fast-track="7">长期掌握 · 第7阶段</button>
+    </div>
+  </div>
+</div>
 <div id="accuracyArea" class="hidden"><div class="meaning" id="meaning"></div><div class="muted">对照释义：你刚才回忆得准确吗？</div><div class="row" style="margin-top:14px"><button class="good" data-correct="yes">记对了</button><button class="bad" data-correct="no">记错了</button></div></div>
 <div id="forgotArea" class="hidden"><div class="meaning" id="forgotMeaning"></div><p class="status">已记录为“不记得”，本轮稍后会再出现一次。</p><button class="primary" id="nextForgot">继续下一词</button></div>
 <div id="doneArea" class="hidden"><h2>本轮完成</h2><p class="muted" id="doneText"></p><button class="primary" id="restart">继续今日冲刺</button></div>
@@ -383,6 +400,23 @@ function reveal(r){
   // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
   speakWord('normal');
 }
+function fastTrack(stage){
+  if(!current||![5,7].includes(stage))return;
+  const wasNew=currentWasNew;
+  seen++;
+  advanceStudyTick();
+  current.consecutiveCorrect=stage;
+  current.stage=stage;
+  current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;
+  scheduleInterval(current,NORMAL_INTERVALS[stage-1]);
+  recordActivity(wasNew);
+  persist();stats();renderConsecutiveCorrect();
+  $('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 50 个其他词后复习':'已定级为长期掌握 · 130 个其他词后复习';
+  $('answerFeedback').className='show correct';
+  $('fastTrackChoices').classList.add('hidden');
+  $('fastTrackToggle').setAttribute('aria-expanded','false');
+  next();
+}
 function judge(ok){
   seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');
   advanceStudyTick();
@@ -400,6 +434,13 @@ function judge(ok){
   
   addXP(ok?10:2);recordActivity(wasNew);persist();stats();next()
 }
+$('fastTrackToggle').onclick=()=>{
+  const choices=$('fastTrackChoices');
+  const opening=choices.classList.contains('hidden');
+  choices.classList.toggle('hidden',!opening);
+  $('fastTrackToggle').setAttribute('aria-expanded',String(opening));
+};
+document.querySelectorAll('[data-fast-track]').forEach(b=>b.onclick=()=>fastTrack(Number(b.dataset.fastTrack)));
 $('word').onclick=()=>speakWord('normal');
 $('ukPlay').onclick=()=>speakWord('normal');
 $('ukSlow').onclick=()=>speakWord('slow');
