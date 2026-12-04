@@ -471,5 +471,28 @@ try{cards=JSON.parse(localStorage.getItem('gre3000_v2')||'[]')}catch{cards=[]}if
   });
   persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v2_migrated','1');
 }
-if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v3_migrated')){\n  const PREVIOUS_INTERVALS=[6,12,20,32,50,80,130,220,350,550,850,1300];\n  cards.forEach(c=>{\n    if(isNewCard(c)){c.dueAtCount=null;c.dueOrder=0;return;}\n    const streak=Math.max(0,Number(c.consecutiveCorrect)||0);\n    const index=Math.min(Math.max(streak,1),PREVIOUS_INTERVALS.length)-1;\n    const oldInterval=streak>0?PREVIOUS_INTERVALS[index]:6;\n    const newInterval=streak>0?NORMAL_INTERVALS[index]:6;\n    const oldDue=Number(c.dueAtCount);\n    if(Number.isFinite(oldDue)&&oldDue<=studyTick){\n      // 已到期的词继续保持到期，不因曲线升级而被推迟。\n      c.dueAtCount=oldDue;\n    }else if(Number.isFinite(oldDue)){\n      const remaining=Math.max(1,oldDue-studyTick);\n      c.dueAtCount=studyTick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));\n    }else{\n      c.dueAtCount=studyTick+newInterval;\n    }\n    c.stage=Math.min(NORMAL_INTERVALS.length,streak);\n    c.dueOrder=++reviewSequence;\n  });\n  persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v3_migrated','1');\n}\nloadGame();stats();renderGame();$('word').textContent=cards.length?'点击开始今日冲刺':'点击上方按钮载入词表';
+if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v3_migrated')){
+  const PREVIOUS_INTERVALS=[6,12,20,32,50,80,130,220,350,550,850,1300];
+  cards.forEach(c=>{
+    if(isNewCard(c)){c.dueAtCount=null;c.dueOrder=0;return;}
+    const streak=Math.max(0,Number(c.consecutiveCorrect)||0);
+    const index=Math.min(Math.max(streak,1),PREVIOUS_INTERVALS.length)-1;
+    const oldInterval=streak>0?PREVIOUS_INTERVALS[index]:6;
+    const newInterval=streak>0?NORMAL_INTERVALS[index]:6;
+    const oldDue=Number(c.dueAtCount);
+    if(Number.isFinite(oldDue)&&oldDue<=studyTick){
+      // 已到期的词继续保持到期，不因曲线升级而被推迟。
+      c.dueAtCount=oldDue;
+    }else if(Number.isFinite(oldDue)){
+      const remaining=Math.max(1,oldDue-studyTick);
+      c.dueAtCount=studyTick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));
+    }else{
+      c.dueAtCount=studyTick+newInterval;
+    }
+    c.stage=Math.min(NORMAL_INTERVALS.length,streak);
+    c.dueOrder=++reviewSequence;
+  });
+  persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v3_migrated','1');
+}
+loadGame();stats();renderGame();$('word').textContent=cards.length?'点击开始今日冲刺':'点击上方按钮载入词表';
 </script></body></html>
