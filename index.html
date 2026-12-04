@@ -54,7 +54,7 @@ button:active:not(:disabled),.filebtn:active{transform:scale(.97);filter:brightn
 .word.feedback-incorrect{animation:wordIncorrect .38s ease}
 @keyframes wordCorrect{0%{background:#e3f6e9;box-shadow:0 0 0 0 #67bd8255}45%{background:#d5f1df;box-shadow:0 0 0 7px #67bd8220}100%{background:transparent;box-shadow:none}}
 @keyframes wordIncorrect{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
-.xp-float{position:absolute;left:50%;top:-12px;transform:translate(-50%,0);font-weight:800;color:#ffe08a;text-shadow:0 1px 5px #17254b88;pointer-events:none;animation:xpFloat .85s ease forwards;white-space:nowrap}
+.xp-float{position:absolute;left:50%;top:-12px;transform:translate(-50%,0);font-weight:800;color:#ffe08a;text-shadow:0 1px 5px #17254b88;pointer-events:none;animation:xpFloat .85s ease forwards;white-space:nowrap}\n#answerFeedback{position:relative}\n.xp-study-float{position:absolute;left:50%;top:-29px;transform:translate(-50%,0);z-index:2;font-size:17px;font-weight:850;color:#d18a16;text-shadow:0 1px 0 #fff;pointer-events:none;white-space:nowrap;animation:xpStudyFloat 1s ease forwards}\n@keyframes xpStudyFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-25px) scale(1.08)}}
 .xp-total-wrap{position:relative;display:inline-block}
 @keyframes xpFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-28px) scale(1.05)}}
 .settings-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px}
@@ -302,7 +302,7 @@ function playUiSound(kind){
       const osc=ctx.createOscillator(),gain=ctx.createGain();
       osc.type='sine';osc.frequency.setValueAtTime(hz,now+i*.075);
       gain.gain.setValueAtTime(.0001,now+i*.075);
-      gain.gain.exponentialRampToValueAtTime(kind==='incorrect'?.035:.045,now+i*.075+.012);
+      gain.gain.exponentialRampToValueAtTime(kind==='incorrect'?.06:.085,now+i*.075+.012);
       gain.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.13);
       osc.connect(gain);gain.connect(ctx.destination);
       osc.start(now+i*.075);osc.stop(now+i*.075+.15);
@@ -320,9 +320,14 @@ function showAnswerFeedback(ok){
   clearTimeout(showAnswerFeedback.timer);showAnswerFeedback.timer=setTimeout(()=>{el.className='';},1000);
 }
 function animateXP(n){
-  const host=$('xpTotal').parentElement;
-  const pop=document.createElement('span');pop.className='xp-float';pop.textContent='+'+n+' XP';
-  host.appendChild(pop);setTimeout(()=>pop.remove(),900);
+  // 在背词卡片的即时反馈区显示 XP，而不只在顶部经验面板显示。
+  const host=$('answerFeedback');
+  const pop=document.createElement('span');pop.className='xp-study-float';pop.textContent='+'+n+' XP';
+  host.appendChild(pop);setTimeout(()=>pop.remove(),1050);
+  // 顶部经验面板保留轻量提示，方便同时看到累计经验变化。
+  const totalHost=$('xpTotal').parentElement;
+  const totalPop=document.createElement('span');totalPop.className='xp-float';totalPop.textContent='+'+n+' XP';
+  totalHost.appendChild(totalPop);setTimeout(()=>totalPop.remove(),900);
 }
 
 function parseCSV(text){let rows=[],row=[],field='',quoted=false;text=text.replace(/^\uFEFF/,'');for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);rows.push(row)}return rows}
