@@ -99,6 +99,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </section>
 <section class="panel center" id="study">
 <div class="muted" id="counter">尚未开始</div>
+<div class="row" style="margin:8px auto 0;max-width:260px"><button type="button" id="backWordBtn" disabled>← 回到上一个词</button></div>
+<div id="backReviewArea" class="hidden"><div class="meaning" id="backMeaning"></div><p class="status" id="backReviewStatus">这是上一个词的回看，不会重复计分。</p><button type="button" class="primary" id="resumeCurrentBtn">返回当前单词</button></div>
 <div id="answerFeedback" role="status" aria-live="polite"></div>
 <div class="word" id="word" title="点击单词播放发音" role="button" tabindex="0" aria-label="点击播放单词发音">准备开始复习</div>
 <div class="phonetic" id="phonetic"></div>
@@ -129,6 +131,7 @@ const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 let cards=[],queue=[],retryQueue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,retrySince=0,currentIsRetry=false,responseStarted=0,responseMs=0;
+let previousWordRecord=null;
 const GAME_KEY='gre3000_game_v1', DAILY_NEW=150, DAILY_TOTAL=300;
 let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
@@ -333,17 +336,54 @@ function animateXP(n){
 function parseCSV(text){let rows=[],row=[],field='',quoted=false;text=text.replace(/^\uFEFF/,'');for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);rows.push(row)}return rows}
 function persist(){localStorage.setItem('gre3000_v2',JSON.stringify(cards))}
 function stats(){let due=cards.filter(isDueCard).length;let mature=cards.filter(c=>(c.stage||0)>=4).length;let totalRight=cards.reduce((n,c)=>n+(c.right||0),0);$('total').textContent=cards.length;$('due').textContent=due;$('mastered').textContent=mature;$('right').textContent=totalRight;$('bar').style.width=(cards.length?mature/cards.length*100:0)+'%';$('progressText').textContent=cards.length?`已载入 ${cards.length} 个独立词条；${due} 个今天到期或尚未学习。成熟记忆占 ${Math.round(mature/Math.max(1,cards.length)*100)}%。`:'请载入或导入词表。'}
-function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea','backReviewArea'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');$('backWordBtn').classList.toggle('hidden',id==='backReviewArea')}
 function displayMeaning(c){$('meaning').innerHTML='';let cn=document.createElement('div');cn.textContent=c.meaning||'暂无中文释义';$('meaning').appendChild(cn);if(c.gloss){let en=document.createElement('div');en.className='en';en.textContent='英文提示：'+c.gloss;$('meaning').appendChild(en)}}
-function begin(includeNew=false){if(!cards.length){alert('请先载入词表。');return}
+function begin(includeNew=false){previousWordRecord=null;$('backWordBtn').disabled=true;if(!cards.length){alert('请先载入词表。');return}
 let dueCards=cards.filter(isDueCard).sort((a,b)=>(a.stage||0)-(b.stage||0));
 let newCards=cards.filter(isNewCard);
 queue=[...dueCards,...newCards];retryQueue=[];retrySince=0;sessionTotal=queue.length;seen=0;right=0;
 if(!queue.length){$('word').textContent='今日任务已完成';$('counter').textContent='冲刺完成';show('emptyArea');return}next()}
 function next(){if(retryQueue.length&&(retrySince>=18||queue.length===0)){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else if(queue.length){current=queue.shift();currentIsRetry=false;retrySince++}else if(retryQueue.length){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else{current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。短期纠错词已全部答对，并安排次日巩固。`;stats();return}
 currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
-function reveal(r){rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';if(r==='忘记了'){current.stage=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;enqueueRetry(current);show('forgotArea')}else show('accuracyArea')}
-function judge(ok){seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;current.retryPending=true;enqueueRetry(current)}addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()}
+function reveal(r){
+  rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);
+  displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';
+  if(r==='忘记了'){
+    current.stage=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;enqueueRetry(current);
+    playUiSound('incorrect');
+    show('forgotArea');
+  }else show('accuracyArea');
+  // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
+  speakWord('normal');
+}
+function rememberPreviousWord(result){
+  previousWordRecord={word:current.word,meaning:current.meaning||'暂无中文释义',gloss:current.gloss||'',phonetic:current.phonetic||'',result};
+  $('backWordBtn').disabled=false;
+}
+function openPreviousWord(){
+  if(!previousWordRecord||!current)return;
+  const record=previousWordRecord;
+  $('backMeaning').innerHTML='';
+  const title=document.createElement('div');title.style.fontWeight='750';title.style.fontSize='24px';title.style.marginBottom='10px';title.textContent=record.word;
+  const meaning=document.createElement('div');meaning.textContent=record.meaning;
+  $('backMeaning').append(title,meaning);
+  if(record.gloss){const gloss=document.createElement('div');gloss.className='en';gloss.textContent='英文提示：'+record.gloss;$('backMeaning').appendChild(gloss)}
+  $('backReviewStatus').textContent='上一个词 · '+record.result+'。这是回看模式，不会重复计分或改变复习进度。';
+  show('backReviewArea');
+  $('counter').textContent='正在回看上一个词';
+  if(record.word) speakPreviousWord(record.word);
+}
+function speakPreviousWord(word){
+  // 临时借用现有本地音频播放链路；恢复当前词时不会改变当前卡片。
+  const saved=current;current={word};speakWord('normal');current=saved;
+}
+function judge(ok){
+  seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');
+  if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}
+  else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;current.retryPending=true;enqueueRetry(current)}
+  rememberPreviousWord(ok?'记对了':'记错了');
+  addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()
+}
 $('word').onclick=()=>speakWord('normal');
 $('ukPlay').onclick=()=>speakWord('normal');
 $('ukSlow').onclick=()=>speakWord('slow');
@@ -356,7 +396,9 @@ applyFeedbackSettings();
 setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
-$('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.retryPending=true;addXP(1);recordActivity(currentWasNew);persist();stats();next()};
+$('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.retryPending=true;rememberPreviousWord('忘记了');addXP(1);recordActivity(currentWasNew);persist();stats();next()};
+$('backWordBtn').onclick=openPreviousWord;
+$('resumeCurrentBtn').onclick=()=>{ $('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show(rate===null?'rateArea':(rate==='忘记了'?'forgotArea':'accuracyArea')); };
 $('restart').onclick=()=>begin(false);$('allNew').onclick=()=>begin(false);
 $('fetchBtn').onclick=async()=>{let b=$('fetchBtn');b.disabled=true;b.textContent='正在读取词表…';try{let res=await fetch(RAW);if(!res.ok)throw Error('HTTP '+res.status);let raw=await res.text();let rows=parseCSV(raw).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:'',stage:0,due:today(),dueAt:0,right:0,lapses:0,consecutiveCorrect:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));for(let c of incoming){let old=map.get(c.word.toLowerCase());if(old){if(!old.meaning)old.meaning=c.meaning;if(!old.gloss)old.gloss=c.gloss}else map.set(c.word.toLowerCase(),c)}cards=[...map.values()];persist();stats();$('toast').textContent=`成功载入 ${incoming.length} 条原始记录，合并后共 ${cards.length} 个词条。`;begin(false)}catch(e){$('toast').textContent='自动载入失败：可能是网络或浏览器跨域限制。请点击“导入 CSV”，先从 GitHub 文件页下载 CSV 再导入。';console.error(e)}finally{b.disabled=false;b.textContent='一键载入「再要你命3000」'}};
 $('importBtn').onclick=()=>$('file').click();
