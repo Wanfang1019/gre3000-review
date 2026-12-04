@@ -37,7 +37,15 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 .mode-btn{border:1px solid #e1e6f0;background:#f0f3f9;color:#63708a;transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
 .mode-btn.selected-active{background:#304f9b;color:#fff;border-color:#304f9b;box-shadow:0 3px 10px #304f9b22}
 .mode-btn.selected-mastered{background:#21834d;color:#fff;border-color:#21834d;box-shadow:0 3px 10px #21834d22}
-#study{transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+#study{position:relative;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+#study.mastered-mode #ukPlay{background:#21834d;color:#fff;border:1px solid #21834d;box-shadow:0 3px 10px #21834d20}
+#study.mastered-mode #ukPlay:hover{background:#176b3e;filter:brightness(1.04)}
+#study.graduation-celebrate{animation:graduationGlow 1.15s ease}
+#study.graduation-celebrate .word{animation:graduationWord .85s cubic-bezier(.2,.8,.2,1)}
+#study.graduation-celebrate:after{content:'✦  ✨  ★  ✨  ✦';position:absolute;top:68px;left:0;right:0;text-align:center;color:#c28a19;font-size:22px;letter-spacing:9px;pointer-events:none;animation:graduationSparkle 1.15s ease forwards}
+@keyframes graduationGlow{0%,100%{box-shadow:0 5px 22px #24345b0a}25%,65%{box-shadow:0 0 0 5px #e8c76a44,0 10px 34px #d4a73530}45%{border-color:#d9b34e}}
+@keyframes graduationWord{0%{transform:scale(1)}35%{transform:scale(1.13);text-shadow:0 0 18px #e9c35c99}65%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes graduationSparkle{0%{opacity:0;transform:translateY(10px) scale(.7)}25%{opacity:1;transform:translateY(-5px) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translateY(-20px) scale(1.15)}}
 #study.mastered-mode{background:linear-gradient(150deg,#fbfffc 0%,#f1faf4 100%);border-color:#cfe8d6;box-shadow:0 7px 24px #21834d10}
 #study.mastered-mode .word{color:#216b43}
 #study.mastered-mode .meaning{background:#eaf6ee}
@@ -345,20 +353,20 @@ function playUiSound(kind){
   try{
     const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
     if(!feedbackAudioContext)feedbackAudioContext=new Ctx();
-    const ctx=feedbackAudioContext;
-    if(ctx.state==='suspended')ctx.resume();
+    const ctx=feedbackAudioContext;if(ctx.state==='suspended')ctx.resume();
     const now=ctx.currentTime;
-    const tones=kind==='correct'?[660,880]:kind==='incorrect'?[245]:[523,659,784];
-    tones.forEach((hz,i)=>{
-      const osc=ctx.createOscillator(),gain=ctx.createGain();
-      osc.type='sine';osc.frequency.setValueAtTime(hz,now+i*.075);
-      gain.gain.setValueAtTime(.0001,now+i*.075);
-      gain.gain.exponentialRampToValueAtTime(kind==='incorrect'?.06:.085,now+i*.075+.012);
-      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.13);
-      osc.connect(gain);gain.connect(ctx.destination);
-      osc.start(now+i*.075);osc.stop(now+i*.075+.15);
+    const notes=kind==='graduate'?[{hz:523,t:0,d:.22},{hz:659,t:.13,d:.22},{hz:784,t:.26,d:.24},{hz:1047,t:.42,d:.34},{hz:1319,t:.60,d:.48}]:kind==='correct'?[{hz:660,t:0,d:.13},{hz:880,t:.075,d:.13}]:kind==='incorrect'?[{hz:245,t:0,d:.13}]:[{hz:523,t:0,d:.13},{hz:659,t:.075,d:.13},{hz:784,t:.15,d:.13}];
+    notes.forEach(note=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+note.t;
+      osc.type=kind==='graduate'?'triangle':'sine';osc.frequency.setValueAtTime(note.hz,start);
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(kind==='incorrect'?.06:.075,start+.018);gain.gain.exponentialRampToValueAtTime(.0001,start+note.d);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+note.d+.02);
     });
   }catch(e){console.warn('游戏音效暂不可用：',e)}
+}
+function celebrateGraduation(){
+  const panel=$('study');if(feedbackSetting('animations')){panel.classList.remove('graduation-celebrate');void panel.offsetWidth;panel.classList.add('graduation-celebrate');clearTimeout(celebrateGraduation.timer);celebrateGraduation.timer=setTimeout(()=>panel.classList.remove('graduation-celebrate'),1250);}
+  playUiSound('graduate');
 }
 function showAnswerFeedback(ok){
   const el=$('answerFeedback');el.textContent=ok?'✓ 回答正确':'↻ 再接再厉，记住这个词';
@@ -399,9 +407,9 @@ function reveal(r){
   // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
   speakWord('normal');
 }
-function fastTrack(stage){if(!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 300 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');next()}
+function fastTrack(stage){if(!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 300 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');next()}
 function demoteMasteredCard(c){c.mastered=false;c.stage=0;c.consecutiveCorrect=0;c.dueAtCount=null;c.dueOrder=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;c.lapses=(c.lapses||0)+1;}
-function judge(ok){seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1]);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();next()}
+function judge(ok){seen++;let wasNew=currentWasNew,graduatedNow=false;showAnswerFeedback(ok);advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;graduatedNow=true;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1]);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}if(graduatedNow)celebrateGraduation();else playUiSound(ok?'correct':'incorrect');addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();next()}
 $('fastTrackToggle').onclick=()=>{
   const choices=$('fastTrackChoices');
   const opening=choices.classList.contains('hidden');
