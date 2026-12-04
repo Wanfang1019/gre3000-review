@@ -41,6 +41,27 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 .meaning{text-align:center!important}
 .reward-pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.025)}}
 @media(max-width:560px){.game-grid{grid-template-columns:repeat(3,1fr)}.game-hero{padding:16px}}
+
+/* Immediate feedback */
+button,.filebtn{transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+button:active:not(:disabled),.filebtn:active{transform:scale(.97);filter:brightness(.96)}
+.progress span{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+#answerFeedback{min-height:28px;margin:10px 0 0;font-weight:700;font-size:15px;opacity:0;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease}
+#answerFeedback.show{opacity:1;transform:translateY(0)}
+#answerFeedback.correct{color:#21834d}
+#answerFeedback.incorrect{color:#a45a19}
+.word.feedback-correct{animation:wordCorrect .42s ease}
+.word.feedback-incorrect{animation:wordIncorrect .38s ease}
+@keyframes wordCorrect{0%{background:#e3f6e9;box-shadow:0 0 0 0 #67bd8255}45%{background:#d5f1df;box-shadow:0 0 0 7px #67bd8220}100%{background:transparent;box-shadow:none}}
+@keyframes wordIncorrect{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.xp-float{position:absolute;left:50%;top:-12px;transform:translate(-50%,0);font-weight:800;color:#ffe08a;text-shadow:0 1px 5px #17254b88;pointer-events:none;animation:xpFloat .85s ease forwards;white-space:nowrap}
+.xp-total-wrap{position:relative;display:inline-block}
+@keyframes xpFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-28px) scale(1.05)}}
+.settings-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.settings-row label{font-size:13px;color:#59657c;cursor:pointer}
+.settings-row input{accent-color:#5876bd;vertical-align:middle}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+
 </style></head>
 <body><div class="app">
 <header><div><h1>GRE 3000 词汇复习器</h1><div class="muted">主动回忆 · 双重判断 · 间隔重复</div></div>
@@ -56,10 +77,19 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 <div class="game-hero">
  <div class="game-top"><div><div style="font-size:13px;opacity:.85">GRE SPRINT · 今日冲刺</div><div style="font-size:22px;font-weight:750;margin-top:4px">把 3000 词变成你的战利品</div></div><div class="level-pill" id="levelPill">Lv.1 · 新手</div></div>
  <div class="xpbar"><span id="xpBar"></span></div><div style="font-size:12px;opacity:.9" id="xpText">0 / 200 XP 升级</div>
- <div class="game-grid"><div class="game-tile">🔥 连续学习<b id="streak">0 天</b></div><div class="game-tile">⭐ 总经验<b id="xpTotal">0</b></div><div class="game-tile">🏅 已解锁<b id="badgeCount">0</b></div></div>
+ <div class="game-grid"><div class="game-tile">🔥 连续学习<b id="streak">0 天</b></div><div class="game-tile">⭐ 总经验<div class="xp-total-wrap"><b id="xpTotal">0</b></div></div><div class="game-tile">🏅 已解锁<b id="badgeCount">0</b></div></div>
 </div>
 <div class="note" id="progressText">首次使用请点击“一键载入”，联网读取公开词表；词库随后保存在本浏览器。也可以导入自己的 CSV。</div>
 <div id="toast"></div>
+</section>
+<section class="panel" id="feedbackSettings">
+<b>✨ 即时反馈设置</b>
+<div class="settings-row">
+<label><input type="checkbox" id="animationsEnabled" checked> 动画反馈</label>
+<label><input type="checkbox" id="soundsEnabled" checked> 游戏音效</label>
+<label><input type="checkbox" id="reducedMotion"> 减少动态效果</label>
+</div>
+<div class="note" style="margin-top:7px">游戏音效独立于单词发音；设置只保存在当前浏览器，不影响学习记录。</div>
 </section>
 <section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">冲刺配置：每日新词至少 150 个、有效判断至少 300 次；不设学习上限。先清空到期复习，再推进新词。错词会持续重测直到答对，重测穿插在其他词之间。</div>
 <div class="quest"><div><b>📚 新词推进</b><small>今日首次学习至少 150 词</small></div><strong id="questNew">0 / 300</strong></div>
@@ -69,6 +99,7 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 </section>
 <section class="panel center" id="study">
 <div class="muted" id="counter">尚未开始</div>
+<div id="answerFeedback" role="status" aria-live="polite"></div>
 <div class="word" id="word" title="点击单词播放发音" role="button" tabindex="0" aria-label="点击播放单词发音">准备开始复习</div>
 <div class="phonetic" id="phonetic"></div>
 <div class="row" style="margin:12px auto 0;max-width:420px">
@@ -103,7 +134,7 @@ let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
 function saveGame(){localStorage.setItem(GAME_KEY,JSON.stringify(game))}
 function todayGame(){if(!game.days[today()])game.days[today()]={newWords:[],reviews:0,dueDone:0};return game.days[today()]}
-function addXP(n){game.xp=(game.xp||0)+n;saveGame()}
+function addXP(n){game.xp=(game.xp||0)+n;saveGame();animateXP(n)}
 function recordActivity(isNew){let d=todayGame();if(isNew&&!d.newWords.includes(current.word))d.newWords.push(current.word);else if(!isNew)d.reviews++;if(game.lastActive!==today()){if(game.lastActive){let diff=Math.round((new Date(today())-new Date(game.lastActive))/86400000);game.streak=diff===1?(game.streak||0)+1:1}else game.streak=1;game.lastActive=today()}saveGame();renderGame()}
 function levelInfo(){let level=Math.floor((game.xp||0)/200)+1;let names=['新手','探索者','词汇学徒','词汇骑士','记忆专家','GRE征服者'];return {level,name:names[Math.min(names.length-1,Math.floor((level-1)/2))],within:(game.xp||0)%200}}
 function renderGame(){let d=todayGame(),lv=levelInfo();$('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;$('xpTotal').textContent=game.xp||0;$('xpBar').style.width=(lv.within/200*100)+'%';$('xpText').textContent=lv.within+' / 200 XP 升级';$('streak').textContent=(game.streak||0)+' 天';$('questNew').textContent=d.newWords.length+' / '+DAILY_NEW+'（下限）';$('questTotal').textContent=d.newWords.length+d.reviews+' / '+DAILY_TOTAL+'（下限）';let dueLeft=cards.filter(c=>!isNewCard(c)&&c.due&&c.due<=today()).length;$('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';let defs=[['first','初次启程','完成第一轮学习',seenAll()>=1],['hundred','百词斩','累计答对 100 次',(cards.reduce((n,c)=>n+(c.right||0),0))>=100],['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],['fivehundred','半程先锋','掌握 500 个成熟词',cards.filter(c=>(c.stage||0)>=4).length>=500],['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]];defs.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});saveGame();$('badgeCount').textContent=game.earned.length;$('badges').innerHTML=defs.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'">'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</span>').join('')}
@@ -248,6 +279,52 @@ function setAutoSpeak(value){
   $('autoSpeak').checked=value;
   localStorage.setItem(AUTO_SPEAK_KEY,value?'1':'0');
 }
+
+const FEEDBACK_KEYS={animations:'gre3000_feedback_animations',sounds:'gre3000_feedback_sounds',reduced:'gre3000_feedback_reduced'};
+let feedbackAudioContext=null;
+function feedbackSetting(key,defaultValue=true){const v=localStorage.getItem(FEEDBACK_KEYS[key]);return v===null?defaultValue:v==='1'}
+function applyFeedbackSettings(){
+  const animations=feedbackSetting('animations'),sounds=feedbackSetting('sounds'),reduced=feedbackSetting('reduced',false);
+  $('animationsEnabled').checked=animations;$('soundsEnabled').checked=sounds;$('reducedMotion').checked=reduced;
+  document.body.classList.toggle('reduce-motion',!animations||reduced);
+}
+function saveFeedbackSetting(key,value){localStorage.setItem(FEEDBACK_KEYS[key],value?'1':'0');applyFeedbackSettings()}
+function playUiSound(kind){
+  if(!feedbackSetting('sounds'))return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+    if(!feedbackAudioContext)feedbackAudioContext=new Ctx();
+    const ctx=feedbackAudioContext;
+    if(ctx.state==='suspended')ctx.resume();
+    const now=ctx.currentTime;
+    const tones=kind==='correct'?[660,880]:kind==='incorrect'?[245]:[523,659,784];
+    tones.forEach((hz,i)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(hz,now+i*.075);
+      gain.gain.setValueAtTime(.0001,now+i*.075);
+      gain.gain.exponentialRampToValueAtTime(kind==='incorrect'?.035:.045,now+i*.075+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.13);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+i*.075);osc.stop(now+i*.075+.15);
+    });
+  }catch(e){console.warn('游戏音效暂不可用：',e)}
+}
+function showAnswerFeedback(ok){
+  const el=$('answerFeedback');el.textContent=ok?'✓ 回答正确':'↻ 再接再厉，记住这个词';
+  el.className='show '+(ok?'correct':'incorrect');
+  if(feedbackSetting('animations')&&!feedbackSetting('reduced')){
+    const word=$('word');word.classList.remove('feedback-correct','feedback-incorrect');void word.offsetWidth;
+    word.classList.add(ok?'feedback-correct':'feedback-incorrect');
+    setTimeout(()=>word.classList.remove('feedback-correct','feedback-incorrect'),500);
+  }
+  clearTimeout(showAnswerFeedback.timer);showAnswerFeedback.timer=setTimeout(()=>{el.className='';},1000);
+}
+function animateXP(n){
+  const host=$('xpTotal').parentElement;
+  const pop=document.createElement('span');pop.className='xp-float';pop.textContent='+'+n+' XP';
+  host.appendChild(pop);setTimeout(()=>pop.remove(),900);
+}
+
 function parseCSV(text){let rows=[],row=[],field='',quoted=false;text=text.replace(/^\uFEFF/,'');for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);rows.push(row)}return rows}
 function persist(){localStorage.setItem('gre3000_v2',JSON.stringify(cards))}
 function stats(){let due=cards.filter(isDueCard).length;let mature=cards.filter(c=>(c.stage||0)>=4).length;let totalRight=cards.reduce((n,c)=>n+(c.right||0),0);$('total').textContent=cards.length;$('due').textContent=due;$('mastered').textContent=mature;$('right').textContent=totalRight;$('bar').style.width=(cards.length?mature/cards.length*100:0)+'%';$('progressText').textContent=cards.length?`已载入 ${cards.length} 个独立词条；${due} 个今天到期或尚未学习。成熟记忆占 ${Math.round(mature/Math.max(1,cards.length)*100)}%。`:'请载入或导入词表。'}
@@ -261,12 +338,16 @@ if(!queue.length){$('word').textContent='今日任务已完成';$('counter').tex
 function next(){if(retryQueue.length&&(retrySince>=18||queue.length===0)){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else if(queue.length){current=queue.shift();currentIsRetry=false;retrySince++}else if(retryQueue.length){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else{current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。短期纠错词已全部答对，并安排次日巩固。`;stats();return}
 currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
 function reveal(r){rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';if(r==='忘记了'){current.stage=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;enqueueRetry(current);show('forgotArea')}else show('accuracyArea')}
-function judge(ok){seen++;let wasNew=currentWasNew;if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;current.retryPending=true;enqueueRetry(current)}addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()}
+function judge(ok){seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;current.retryPending=true;enqueueRetry(current)}addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()}
 $('word').onclick=()=>speakWord('normal');
 $('ukPlay').onclick=()=>speakWord('normal');
 $('ukSlow').onclick=()=>speakWord('slow');
 $('word').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speakWord()}};
 $('autoSpeak').onchange=e=>setAutoSpeak(e.target.checked);
+$('animationsEnabled').onchange=e=>saveFeedbackSetting('animations',e.target.checked);
+$('soundsEnabled').onchange=e=>saveFeedbackSetting('sounds',e.target.checked);
+$('reducedMotion').onchange=e=>saveFeedbackSetting('reduced',e.target.checked);
+applyFeedbackSettings();
 setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
