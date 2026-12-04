@@ -154,7 +154,18 @@ function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return (c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
 function isDueCard(c){return !isNewCard(c)&&((c.dueAt&&c.dueAt<=Date.now())||(!c.dueAt&&c.due&&c.due<=today()))}
 function scheduleDays(c,n){c.due=addDays(n);c.dueAt=Date.now()+n*86400000}
-function enqueueRetry(c){retryQueue.push(c)}
+function enqueueRetry(c){
+  // 每个错词独立等待18个其他词；不与其他错词共用计数器。
+  c.retryWait=18;
+  c.retryPending=true;
+  retryQueue.push(c);
+}
+function advanceRetryWaits(completedCard){
+  // 每完成一个其他词，所有等待中的错词各自减少一次；不计算错词自身。
+  retryQueue.forEach(c=>{
+    if(c!==completedCard&&c.retryWait>0)c.retryWait--;
+  });
+}
 
 const AUTO_SPEAK_KEY='gre3000_auto_speak';
 const UK_AUDIO_CACHE_KEY='gre3000_uk_audio_v1';
@@ -350,10 +361,28 @@ function displayMeaning(c){$('meaning').innerHTML='';let cn=document.createEleme
 function begin(includeNew=false){previousWordRecord=null;$('backWordBtn').disabled=true;if(!cards.length){alert('请先载入词表。');return}
 let dueCards=cards.filter(isDueCard).sort((a,b)=>(a.stage||0)-(b.stage||0));
 let newCards=cards.filter(isNewCard);
-queue=[...dueCards,...newCards];retryQueue=[];retrySince=0;sessionTotal=queue.length;seen=0;right=0;
+queue=[...dueCards,...newCards];retryQueue=[];sessionTotal=queue.length;seen=0;right=0;
 if(!queue.length){$('word').textContent='今日任务已完成';$('counter').textContent='冲刺完成';show('emptyArea');return}next()}
-function next(){if(retryQueue.length&&(retrySince>=18||queue.length===0)){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else if(queue.length){current=queue.shift();currentIsRetry=false;retrySince++}else if(retryQueue.length){current=retryQueue.shift();currentIsRetry=true;retrySince=0}else{current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。短期纠错词已全部答对，并安排次日巩固。`;stats();return}
-currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
+function next(){
+  // 到达各自18词间隔的错词优先重测；否则继续正常队列。
+  let readyIndex=retryQueue.findIndex(c=>(c.retryWait||0)<=0);
+  if(readyIndex>=0){
+    current=retryQueue.splice(readyIndex,1)[0];
+    currentIsRetry=true;
+    current.retryWait=0;
+  }else if(queue.length){
+    current=queue.shift();
+    currentIsRetry=false;
+  }else if(retryQueue.length){
+    // 没有其他词可用于形成间隔时，避免纠错队列卡住。
+    current=retryQueue.shift();
+    currentIsRetry=true;
+    current.retryWait=0;
+  }else{
+    current=null;$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent=`已处理 ${seen} 次`;show('doneArea');$('doneText').textContent=`本轮完成 ${seen} 次判断，答对 ${right} 次。短期纠错词已全部答对，并安排次日巩固。`;stats();return;
+  }
+  currentWasNew=isNewCard(current);rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}
+}
 function reveal(r){
   rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);
   displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';
@@ -388,9 +417,10 @@ function speakPreviousWord(word){
 }
 function judge(ok){
   seen++;let wasNew=currentWasNew;showAnswerFeedback(ok);playUiSound(ok?'correct':'incorrect');
-  if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}
-  else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;current.retryPending=true;enqueueRetry(current)}
+  if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;if(currentIsRetry){current.stage=1;scheduleDays(current,1);current.retryPending=false;delete current.retryWait}else{let quick=responseMs<=8000;let intervals=[0,2,4,7,14,30,60,90,120];current.stage=Math.min(8,Math.max(rate==='熟练'&&quick?2:1,(current.stage||0)+1));scheduleDays(current,intervals[current.stage])}}
+  else{current.stage=0;current.consecutiveCorrect=0;scheduleDays(current,1);current.lapses=(current.lapses||0)+1;enqueueRetry(current)}
   rememberPreviousWord(ok?'记对了':'记错了');
+  advanceRetryWaits(current);
   addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()
 }
 $('word').onclick=()=>speakWord('normal');
@@ -405,7 +435,7 @@ applyFeedbackSettings();
 setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
-$('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.retryPending=true;rememberPreviousWord('忘记了');addXP(1);recordActivity(currentWasNew);persist();stats();next()};
+$('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.retryPending=true;rememberPreviousWord('忘记了');advanceRetryWaits(current);addXP(1);recordActivity(currentWasNew);persist();stats();next()};
 $('backWordBtn').onclick=openPreviousWord;
 $('resumeCurrentBtn').onclick=()=>{ $('counter').textContent=`本轮判断 ${seen+1} 次｜待纠错 ${retryQueue.length}${currentIsRetry?' · 错词重测':''}`;show(rate===null?'rateArea':(rate==='忘记了'?'forgotArea':'accuracyArea')); };
 $('restart').onclick=()=>begin(false);$('allNew').onclick=()=>begin(false);
