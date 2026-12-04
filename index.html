@@ -115,9 +115,9 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <label style="cursor:pointer"><input type="checkbox" id="autoSpeak"> 新单词出现时自动播放发音</label>
 <span style="margin-left:12px;color:#8791a5">｜点击单词也可随时重播</span>
 </div>
-<div id="rateArea"><div class="muted">先在脑中回忆中文含义，再选择熟悉程度</div><div class="row" style="margin-top:14px"><button class="good" data-rate="熟练">熟练</button><button class="mid" data-rate="模糊">模糊</button><button class="bad" data-rate="忘记了">忘记了</button></div></div>
+<div id="rateArea"><div class="muted">先在脑中回忆中文含义：你记得这个词的意思吗？</div><div class="row" style="margin-top:14px"><button class="good" data-rate="记得">记得</button><button class="bad" data-rate="不记得">不记得</button></div></div>
 <div id="accuracyArea" class="hidden"><div class="meaning" id="meaning"></div><div class="muted">对照释义：你刚才回忆得准确吗？</div><div class="row" style="margin-top:14px"><button class="good" data-correct="yes">记对了</button><button class="bad" data-correct="no">记错了</button></div></div>
-<div id="forgotArea" class="hidden"><div class="meaning" id="forgotMeaning"></div><p class="status">已记录为“忘记了”，本轮稍后会再出现一次。</p><button class="primary" id="nextForgot">继续下一词</button></div>
+<div id="forgotArea" class="hidden"><div class="meaning" id="forgotMeaning"></div><p class="status">已记录为“不记得”，本轮稍后会再出现一次。</p><button class="primary" id="nextForgot">继续下一词</button></div>
 <div id="doneArea" class="hidden"><h2>本轮完成</h2><p class="muted" id="doneText"></p><button class="primary" id="restart">继续今日冲刺</button></div>
 <div id="emptyArea" class="hidden"><p>目前没有到期复习词或未学新词。可以先结束本轮，之后有词到期时再继续。</p><button class="primary" id="allNew">学习尚未学习的词</button></div>
 </section>
@@ -372,7 +372,7 @@ function next(){
 function reveal(r){
   rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);
   displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';
-  if(r==='忘记了'){
+  if(r==='不记得'){
     current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.lapses=(current.lapses||0)+1;current.retryPending=false;renderConsecutiveCorrect();
     playUiSound('incorrect');
     show('forgotArea');
@@ -416,7 +416,7 @@ function judge(ok){
     current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);
   }
   rememberPreviousWord(ok?'记对了':'记错了');
-  addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()
+  addXP(ok?10:2);recordActivity(wasNew);persist();stats();next()
 }
 $('word').onclick=()=>speakWord('normal');
 $('ukPlay').onclick=()=>speakWord('normal');
@@ -432,7 +432,7 @@ document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.datas
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
 $('nextForgot').onclick=()=>{seen++;current.consecutiveCorrect=0;current.stage=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;advanceStudyTick();scheduleInterval(current,6);rememberPreviousWord('忘记了');addXP(1);recordActivity(currentWasNew);persist();stats();next()};
 $('backWordBtn').onclick=openPreviousWord;
-$('resumeCurrentBtn').onclick=()=>{ $('counter').textContent=`本轮判断 ${seen+1} 次｜待复习 ${pendingRecoveryCount()}`;renderConsecutiveCorrect();show(rate===null?'rateArea':(rate==='忘记了'?'forgotArea':'accuracyArea')); };
+$('resumeCurrentBtn').onclick=()=>{ $('counter').textContent=`本轮判断 ${seen+1} 次｜待复习 ${pendingRecoveryCount()}`;renderConsecutiveCorrect();show(rate===null?'rateArea':(rate==='不记得'?'forgotArea':'accuracyArea')); };
 $('restart').onclick=()=>begin(false);$('allNew').onclick=()=>begin(false);
 $('fetchBtn').onclick=async()=>{let b=$('fetchBtn');b.disabled=true;b.textContent='正在读取词表…';try{let res=await fetch(RAW);if(!res.ok)throw Error('HTTP '+res.status);let raw=await res.text();let rows=parseCSV(raw).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:'',stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,recoveryMode:false,recoveryStage:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));for(let c of incoming){let old=map.get(c.word.toLowerCase());if(old){if(!old.meaning)old.meaning=c.meaning;if(!old.gloss)old.gloss=c.gloss}else map.set(c.word.toLowerCase(),c)}cards=[...map.values()];persist();stats();$('toast').textContent=`成功载入 ${incoming.length} 条原始记录，合并后共 ${cards.length} 个词条。`;begin(false)}catch(e){$('toast').textContent='自动载入失败：可能是网络或浏览器跨域限制。请点击“导入 CSV”，先从 GitHub 文件页下载 CSV 再导入。';console.error(e)}finally{b.disabled=false;b.textContent='一键载入「再要你命3000」'}};
 $('importBtn').onclick=()=>$('file').click();
