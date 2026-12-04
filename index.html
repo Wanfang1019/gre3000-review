@@ -93,7 +93,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </section>
 <section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">冲刺配置：每日新词至少 150 个、有效判断至少 300 次；不设学习上限。到期复习优先，新词持续推进。复习间隔按其他单词的学习数量计算，不按日历天数计算。</div>
 <div class="quest"><div><b>📚 新词推进</b><small>今日首次学习至少 150 词</small></div><strong id="questNew">0 / 300</strong></div>
-<div class="quest"><div><b>🔁 到期复习</b><small>清空今天到期的复习队列</small></div><strong id="questDue">待开始</strong></div>
+<div class="quest"><div><b>🔁 到期复习</b><small>清空当前已到期的复习队列</small></div><strong id="questDue">待开始</strong></div>
 <div class="quest"><div><b>⚔️ 冲刺总量</b><small>完成至少 300 次有效判断</small></div><strong id="questTotal">0 / 300</strong></div>
 <div style="margin-top:12px"><b style="font-size:13px">🏆 成就徽章</b><div class="badge-row" id="badges" style="margin-top:9px"></div></div>
 </section>
@@ -118,7 +118,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <div id="accuracyArea" class="hidden"><div class="meaning" id="meaning"></div><div class="muted">对照释义：你刚才回忆得准确吗？</div><div class="row" style="margin-top:14px"><button class="good" data-correct="yes">记对了</button><button class="bad" data-correct="no">记错了</button></div></div>
 <div id="forgotArea" class="hidden"><div class="meaning" id="forgotMeaning"></div><p class="status">已记录为“忘记了”，本轮稍后会再出现一次。</p><button class="primary" id="nextForgot">继续下一词</button></div>
 <div id="doneArea" class="hidden"><h2>本轮完成</h2><p class="muted" id="doneText"></p><button class="primary" id="restart">继续今日冲刺</button></div>
-<div id="emptyArea" class="hidden"><p>今天没有到期词。可以先休息，或把新词加入今日学习。</p><button class="primary" id="allNew">学习尚未学习的词</button></div>
+<div id="emptyArea" class="hidden"><p>目前没有到期复习词或未学新词。可以先结束本轮，之后有词到期时再继续。</p><button class="primary" id="allNew">学习尚未学习的词</button></div>
 </section>
 <section class="panel"><b>复习算法与数据</b>
 <p class="note">复习算法：不按日历天数安排复习，而按其他单词的出现数量计算间隔。正常词连续答对后的间隔为 3 → 6 → 12 → 24 → 40 → 65 → 100 → 150 个其他词。任何单词答错或选择“忘记了”，都会统一进入错词恢复路径：连续答对4次，间隔依次为 24 → 40 → 65 → 100 个其他词；恢复过程中再次答错，则从第一阶段重新开始。完成第四次恢复答对后，回归正常复习路径。到期词优先于新词；新词每日下限、XP、徽章和每日统计保持不变。</p>
@@ -352,7 +352,7 @@ function animateXP(n){
 
 function parseCSV(text){let rows=[],row=[],field='',quoted=false;text=text.replace(/^\uFEFF/,'');for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);rows.push(row)}return rows}
 function persist(){localStorage.setItem('gre3000_v2',JSON.stringify(cards))}
-function stats(){let due=cards.filter(isDueCard).length;let mature=cards.filter(c=>(c.stage||0)>=4).length;let totalRight=cards.reduce((n,c)=>n+(c.right||0),0);$('total').textContent=cards.length;$('due').textContent=due;$('mastered').textContent=mature;$('right').textContent=totalRight;$('bar').style.width=(cards.length?mature/cards.length*100:0)+'%';$('progressText').textContent=cards.length?`已载入 ${cards.length} 个独立词条；${due} 个今天到期或尚未学习。成熟记忆占 ${Math.round(mature/Math.max(1,cards.length)*100)}%。`:'请载入或导入词表。'}
+function stats(){let due=cards.filter(isDueCard).length;let mature=cards.filter(c=>(c.stage||0)>=4).length;let totalRight=cards.reduce((n,c)=>n+(c.right||0),0);$('total').textContent=cards.length;$('due').textContent=due;$('mastered').textContent=mature;$('right').textContent=totalRight;$('bar').style.width=(cards.length?mature/cards.length*100:0)+'%';$('progressText').textContent=cards.length?`已载入 ${cards.length} 个独立词条；${due} 个间隔已到期或尚未学习。成熟记忆占 ${Math.round(mature/Math.max(1,cards.length)*100)}%。`:'请载入或导入词表。'}
 function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea','backReviewArea'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');$('backWordBtn').classList.toggle('hidden',id==='backReviewArea')}
 function displayMeaning(c){$('meaning').innerHTML='';let cn=document.createElement('div');cn.textContent=c.meaning||'暂无中文释义';$('meaning').appendChild(cn);if(c.gloss){let en=document.createElement('div');en.className='en';en.textContent='英文提示：'+c.gloss;$('meaning').appendChild(en)}}
 function begin(includeNew=false){previousWordRecord=null;$('backWordBtn').disabled=true;if(!cards.length){alert('请先载入词表。');return}
@@ -415,7 +415,7 @@ function judge(ok){
     current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=true;current.recoveryStage=0;current.retryPending=true;current.lapses=(current.lapses||0)+1;scheduleInterval(current,RECOVERY_INTERVALS[0]);
   }
   rememberPreviousWord(ok?'记对了':'记错了');
-  addXP(ok?8:2);recordActivity(wasNew);persist();stats();next()
+  addXP(ok?(rate==='熟练'&&responseMs<=8000?12:8):2);recordActivity(wasNew);persist();stats();next()
 }
 $('word').onclick=()=>speakWord('normal');
 $('ukPlay').onclick=()=>speakWord('normal');
