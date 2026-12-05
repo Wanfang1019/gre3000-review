@@ -126,9 +126,9 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </div>
 <div class="note" style="margin-top:7px">游戏音效独立于单词发音；设置只保存在当前浏览器，不影响学习记录。</div>
 </section>
-<section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">每日目标是最低要求，不是学习上限。任务分别鼓励新词探索、到期复习和整体学习量；不需要为了刷任务重复练习已经熟练的单词。</div>
+<section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">每日目标是最低要求，不是学习上限；分别鼓励探索新词、积累熟练毕业和保持整体学习量。</div>
 <div class="quest"><div><b>📚 新词探索</b><small>今天首次接触至少 150 个新词</small></div><strong id="questNew">0 / 150</strong></div>
-<div class="quest"><div><b>🔁 复习清理</b><small>完成当前所有已经到期的复习词</small></div><strong id="questDue">无待复习</strong></div>
+<div class="quest"><div><b>🎓 熟练毕业</b><small>今天至少让 10 个单词达到熟练毕业标准</small></div><strong id="questGraduate">0 / 10</strong></div>
 <div class="quest"><div><b>⚔️ 今日学习量</b><small>完成至少 300 次有效判断（含新词与复习）</small></div><strong id="questTotal">0 / 300</strong></div>
 <div style="margin-top:16px"><b style="font-size:13px">🏆 长期成就</b><div class="note" style="margin-top:4px">记录词汇探索、真正毕业、持续学习和复习积累；已解锁的成就会保留。</div><div id="badges" style="margin-top:12px"></div></div>
 </section>
@@ -183,7 +183,8 @@ const GAME_KEY='gre3000_game_v1', DAILY_NEW=150, DAILY_TOTAL=300;
 let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
 function saveGame(){localStorage.setItem(GAME_KEY,JSON.stringify(game))}
-function todayGame(){if(!game.days[today()])game.days[today()]={newWords:[],reviews:0,dueDone:0};return game.days[today()]}
+function todayGame(){if(!game.days[today()])game.days[today()]={newWords:[],reviews:0,dueDone:0,graduates:[]};const d=game.days[today()];if(!Array.isArray(d.graduates))d.graduates=[];return d}
+function recordGraduation(word){const d=todayGame();if(word&&!d.graduates.includes(word))d.graduates.push(word);saveGame()}
 function addXP(n){game.xp=(game.xp||0)+n;saveGame();animateXP(n)}
 function recordActivity(isNew){let d=todayGame();if(isNew&&!d.newWords.includes(current.word))d.newWords.push(current.word);else if(!isNew)d.reviews++;if(game.lastActive!==today()){if(game.lastActive){let diff=Math.round((new Date(today())-new Date(game.lastActive))/86400000);game.streak=diff===1?(game.streak||0)+1:1}else game.streak=1;game.lastActive=today()}saveGame();renderGame()}
 function levelInfo(){
@@ -205,8 +206,7 @@ function renderGame(){
  $('streak').textContent=(game.streak||0)+' 天';
  $('questNew').textContent=newCount+' / '+DAILY_NEW;
  $('questTotal').textContent=totalCount+' / '+DAILY_TOTAL;
- let dueLeft=cards.filter(isDueCard).length;
- $('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';
+ $('questGraduate').textContent=d.graduates.length+' / 10';
  $('activeCount').textContent=cards.filter(c=>!c.mastered).length;
  $('masteredCount').textContent=cards.filter(c=>c.mastered===true).length;
  $('activeModeBtn').classList.toggle('primary',studyMode==='active');
@@ -474,9 +474,9 @@ function reveal(r){
   // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
   if(feedbackSetting('revealSpeak'))speakWord('normal');
 }
-function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 300 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?1550:0)}
+function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;recordGraduation(current.word);}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 300 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?1550:0)}
 function demoteMasteredCard(c){c.mastered=false;c.stage=0;c.consecutiveCorrect=0;c.dueAtCount=null;c.dueOrder=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;c.lapses=(c.lapses||0)+1;}
-function judge(ok){if(transitionLocked)return;seen++;let wasNew=currentWasNew,graduatedNow=false;showAnswerFeedback(ok);advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;graduatedNow=true;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1]);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}renderConsecutiveCorrect();if(graduatedNow)celebrateGraduation();else playUiSound(ok?'correct':'incorrect');addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();advanceToNext(graduatedNow?1550:0)}
+function judge(ok){if(transitionLocked)return;seen++;let wasNew=currentWasNew,graduatedNow=false;showAnswerFeedback(ok);advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;graduatedNow=true;recordGraduation(current.word);}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1]);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}renderConsecutiveCorrect();if(graduatedNow)celebrateGraduation();else playUiSound(ok?'correct':'incorrect');addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();advanceToNext(graduatedNow?1550:0)}
 $('fastTrackToggle').onclick=()=>{
   const choices=$('fastTrackChoices');
   const opening=choices.classList.contains('hidden');
