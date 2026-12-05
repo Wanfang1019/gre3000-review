@@ -123,6 +123,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <label><input type="checkbox" id="animationsEnabled" checked> 动画反馈</label>
 <label><input type="checkbox" id="soundsEnabled" checked> 游戏音效</label>
 <label><input type="checkbox" id="reducedMotion"> 减少动态效果</label>
+<label><input type="checkbox" id="revealSpeakEnabled" checked> 显示释义时自动朗读单词</label>
 </div>
 <div class="note" style="margin-top:7px">游戏音效独立于单词发音；设置只保存在当前浏览器，不影响学习记录。</div>
 </section>
@@ -344,12 +345,12 @@ function setAutoSpeak(value){
   localStorage.setItem(AUTO_SPEAK_KEY,value?'1':'0');
 }
 
-const FEEDBACK_KEYS={animations:'gre3000_feedback_animations',sounds:'gre3000_feedback_sounds',reduced:'gre3000_feedback_reduced'};
+const FEEDBACK_KEYS={animations:'gre3000_feedback_animations',sounds:'gre3000_feedback_sounds',reduced:'gre3000_feedback_reduced',revealSpeak:'gre3000_feedback_reveal_speak'};
 let feedbackAudioContext=null;
 function feedbackSetting(key,defaultValue=true){const v=localStorage.getItem(FEEDBACK_KEYS[key]);return v===null?defaultValue:v==='1'}
 function applyFeedbackSettings(){
-  const animations=feedbackSetting('animations'),sounds=feedbackSetting('sounds'),reduced=feedbackSetting('reduced',false);
-  $('animationsEnabled').checked=animations;$('soundsEnabled').checked=sounds;$('reducedMotion').checked=reduced;
+  const animations=feedbackSetting('animations'),sounds=feedbackSetting('sounds'),reduced=feedbackSetting('reduced',false),revealSpeak=feedbackSetting('revealSpeak',true);
+  $('animationsEnabled').checked=animations;$('soundsEnabled').checked=sounds;$('reducedMotion').checked=reduced;$('revealSpeakEnabled').checked=revealSpeak;
   document.body.classList.toggle('reduce-motion',!animations||reduced);
 }
 function saveFeedbackSetting(key,value){localStorage.setItem(FEEDBACK_KEYS[key],value?'1':'0');applyFeedbackSettings()}
@@ -411,7 +412,7 @@ function reveal(r){
     show('forgotArea');
   }else show('accuracyArea');
   // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
-  speakWord('normal');
+  if(feedbackSetting('revealSpeak'))speakWord('normal');
 }
 function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 300 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?1550:0)}
 function demoteMasteredCard(c){c.mastered=false;c.stage=0;c.consecutiveCorrect=0;c.dueAtCount=null;c.dueOrder=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;c.lapses=(c.lapses||0)+1;}
@@ -431,6 +432,7 @@ $('autoSpeak').onchange=e=>setAutoSpeak(e.target.checked);
 $('animationsEnabled').onchange=e=>saveFeedbackSetting('animations',e.target.checked);
 $('soundsEnabled').onchange=e=>saveFeedbackSetting('sounds',e.target.checked);
 $('reducedMotion').onchange=e=>saveFeedbackSetting('reduced',e.target.checked);
+$('revealSpeakEnabled').onchange=e=>saveFeedbackSetting('revealSpeak',e.target.checked);
 applyFeedbackSettings();
 setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
