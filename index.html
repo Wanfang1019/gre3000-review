@@ -67,8 +67,8 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 .level-pill{background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:7px 12px;font-size:13px}
 .xpbar{height:9px;background:#ffffff33;border-radius:99px;overflow:hidden;margin:12px 0 6px}.xpbar span{display:block;height:100%;background:#ffe08a;width:0;transition:width .35s}
 .game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
-.game-tile{background:#ffffff18;border:1px solid #ffffff24;border-radius:12px;padding:10px;text-align:center}
-.game-tile b{display:block;font-size:21px;margin-top:3px}
+.game-tile{background:#ffffff18;border:1px solid #ffffff24;border-radius:12px;padding:11px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px}.game-tile>span{font-size:13px;line-height:1.35;opacity:.92}.game-tile .xp-total-wrap{line-height:1}
+.game-tile b{display:block;font-size:22px;line-height:1.2;margin:0;font-variant-numeric:tabular-nums}
 .quest{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #edf0f6}
 .quest:last-child{border:0}.quest b{font-size:14px}.quest small{display:block;color:#748097;margin-top:3px}
 .badge-row{display:flex;gap:8px;flex-wrap:wrap}.badge{padding:7px 10px;border-radius:999px;background:#f1f3f8;color:#7b8498;font-size:12px}.badge.unlocked{background:#fff1c9;color:#805500}
@@ -112,7 +112,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <div class="game-hero">
  <div class="game-top"><div><div style="font-size:13px;opacity:.85">GRE SPRINT · 今日冲刺</div><div style="font-size:22px;font-weight:750;margin-top:4px">把 3000 词变成你的战利品</div></div><div class="level-pill" id="levelPill">Lv.1 · 新手</div></div>
  <div class="xpbar"><span id="xpBar"></span></div><div style="font-size:12px;opacity:.9" id="xpText">已掌握 0 / 25 词 · 距升级还差 25 词</div>
- <div class="game-grid"><div class="game-tile">🔥 连续学习<b id="streak">0 天</b></div><div class="game-tile">⭐ 总经验<div class="xp-total-wrap"><b id="xpTotal">0</b></div></div><div class="game-tile">🏅 已解锁<b id="badgeCount">0</b></div></div>
+ <div class="game-grid"><div class="game-tile"><span>🔥 连续学习</span><b id="streak">0 天</b></div><div class="game-tile"><span>⭐ 总经验</span><div class="xp-total-wrap"><b id="xpTotal">0</b></div></div><div class="game-tile"><span>🏅 已解锁</span><b id="badgeCount">0</b></div></div>
 </div>
 <div class="note" id="progressText">首次使用请点击“一键载入”，联网读取公开词表；词库随后保存在本浏览器。也可以导入自己的 CSV。</div>
 <div id="toast"></div>
