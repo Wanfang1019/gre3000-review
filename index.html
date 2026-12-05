@@ -72,6 +72,7 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 .quest{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #edf0f6}
 .quest:last-child{border:0}.quest b{font-size:14px}.quest small{display:block;color:#748097;margin-top:3px}
 .badge-row{display:flex;gap:8px;flex-wrap:wrap}.badge{padding:7px 10px;border-radius:999px;background:#f1f3f8;color:#7b8498;font-size:12px}.badge.unlocked{background:#fff1c9;color:#805500}
+.badge-category{margin-top:12px}.badge-category-title{font-size:12px;font-weight:750;color:#64718a;margin-bottom:7px}.badge-row{display:flex;gap:7px;flex-wrap:wrap}.badge{padding:7px 10px;border-radius:10px;background:#f1f3f8;color:#8a93a5;font-size:12px;line-height:1.45;border:1px solid #e8ebf2}.badge.unlocked{background:#fff5d9;color:#805500;border-color:#f1dfaa}.badge strong{display:block;font-size:12px;color:inherit}.badge small{display:block;font-size:11px;opacity:.8;margin-top:2px}
 .meaning{text-align:center!important}
 .reward-pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.025)}}
 @media(max-width:560px){.game-grid{grid-template-columns:repeat(3,1fr)}.game-hero{padding:16px}}
@@ -125,11 +126,11 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </div>
 <div class="note" style="margin-top:7px">游戏音效独立于单词发音；设置只保存在当前浏览器，不影响学习记录。</div>
 </section>
-<section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">冲刺配置：每日新词至少 150 个、有效判断至少 300 次；不设学习上限。到期复习优先，新词持续推进。复习间隔按其他单词的学习数量计算，不按日历天数计算。</div>
-<div class="quest"><div><b>📚 新词推进</b><small>今日首次学习至少 150 词</small></div><strong id="questNew">0 / 300</strong></div>
-<div class="quest"><div><b>🔁 到期复习</b><small>清空当前已到期的复习队列</small></div><strong id="questDue">待开始</strong></div>
-<div class="quest"><div><b>⚔️ 冲刺总量</b><small>完成至少 300 次有效判断</small></div><strong id="questTotal">0 / 300</strong></div>
-<div style="margin-top:12px"><b style="font-size:13px">🏆 成就徽章</b><div class="badge-row" id="badges" style="margin-top:9px"></div></div>
+<section class="panel"><b>🎯 今日冲刺任务</b><div class="note" style="margin-top:5px">每日目标是最低要求，不是学习上限。任务分别鼓励新词探索、到期复习和整体学习量；不需要为了刷任务重复练习已经熟练的单词。</div>
+<div class="quest"><div><b>📚 新词探索</b><small>今天首次接触至少 150 个新词</small></div><strong id="questNew">0 / 150</strong></div>
+<div class="quest"><div><b>🔁 复习清理</b><small>完成当前所有已经到期的复习词</small></div><strong id="questDue">无待复习</strong></div>
+<div class="quest"><div><b>⚔️ 今日学习量</b><small>完成至少 300 次有效判断（含新词与复习）</small></div><strong id="questTotal">0 / 300</strong></div>
+<div style="margin-top:16px"><b style="font-size:13px">🏆 长期成就</b><div class="note" style="margin-top:4px">记录词汇探索、真正毕业、持续学习和复习积累；已解锁的成就会保留。</div><div id="badges" style="margin-top:12px"></div></div>
 </section>
 <section class="panel center" id="study">
 <div class="muted" id="counter">尚未开始</div><div class="row mode-switch" style="margin:12px auto 4px;max-width:460px"><button type="button" id="activeModeBtn" class="mode-btn selected-active">待掌握 · <span id="activeCount">0</span></button><button type="button" id="masteredModeBtn" class="mode-btn">熟练词 · <span id="masteredCount">0</span></button></div><div class="note center" id="modeHint">连续答对7次后自动转入熟练词板块。</div>
@@ -195,7 +196,68 @@ function levelInfo(){
  const capped=level===thresholds.length;
  return {level,name:names[level-1],mastered,current,next,capped,progress:capped?100:Math.max(0,Math.min(100,(mastered-current)/(next-current)*100)),remaining:capped?0:Math.max(0,next-mastered)};
 }
-function renderGame(){let d=todayGame(),lv=levelInfo();$('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;$('xpTotal').textContent=game.xp||0;$('xpBar').style.width=lv.progress+'%';$('xpText').textContent=lv.capped?'已达到最高等级 · 掌握 '+lv.mastered+' 词':'已掌握 '+lv.mastered+' / '+lv.next+' 词 · 距升级还差 '+lv.remaining+' 词';$('streak').textContent=(game.streak||0)+' 天';$('questNew').textContent=d.newWords.length+' / '+DAILY_NEW+'（下限）';$('questTotal').textContent=d.newWords.length+d.reviews+' / '+DAILY_TOTAL+'（下限）';let dueLeft=cards.filter(isDueCard).length;$('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';$('activeCount').textContent=cards.filter(c=>!c.mastered).length;$('masteredCount').textContent=cards.filter(c=>c.mastered===true).length;$('activeModeBtn').classList.toggle('primary',studyMode==='active');$('masteredModeBtn').classList.toggle('primary',studyMode==='mastered');let defs=[['first','初次启程','完成第一轮学习',seenAll()>=1],['hundred','百词斩','累计答对 100 次',(cards.reduce((n,c)=>n+(c.right||0),0))>=100],['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],['fivehundred','半程先锋','掌握 500 个成熟词',cards.filter(c=>c.mastered===true).length>=500],['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]];defs.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});saveGame();$('badgeCount').textContent=game.earned.length;$('badges').innerHTML=defs.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'">'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</span>').join('')}
+function renderGame(){
+ let d=todayGame(),lv=levelInfo(),newCount=d.newWords.length,totalCount=newCount+d.reviews;
+ $('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;
+ $('xpTotal').textContent=game.xp||0;
+ $('xpBar').style.width=lv.progress+'%';
+ $('xpText').textContent=lv.capped?'已达到最高等级 · 掌握 '+lv.mastered+' 词':'已掌握 '+lv.mastered+' / '+lv.next+' 词 · 距升级还差 '+lv.remaining+' 词';
+ $('streak').textContent=(game.streak||0)+' 天';
+ $('questNew').textContent=newCount+' / '+DAILY_NEW;
+ $('questTotal').textContent=totalCount+' / '+DAILY_TOTAL;
+ let dueLeft=cards.filter(isDueCard).length;
+ $('questDue').textContent=dueLeft===0?'✓ 已清空':dueLeft+' 个待完成';
+ $('activeCount').textContent=cards.filter(c=>!c.mastered).length;
+ $('masteredCount').textContent=cards.filter(c=>c.mastered===true).length;
+ $('activeModeBtn').classList.toggle('primary',studyMode==='active');
+ $('masteredModeBtn').classList.toggle('primary',studyMode==='mastered');
+ const encountered=cards.filter(c=>!isNewCard(c)).length;
+ const mature=cards.filter(c=>c.mastered===true).length;
+ const judgments=cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0);
+ const reviewJudgments=Math.max(0,judgments-encountered);
+ const groups=[
+  {title:'📚 词汇探索',items:[
+   ['explore1','初次探索','首次接触 1 个单词',encountered>=1],
+   ['explore100','百词探索','接触 100 个不同单词',encountered>=100],
+   ['explore500','探索者','接触 500 个不同单词',encountered>=500],
+   ['explore1000','千词探索','接触 1,000 个不同单词',encountered>=1000],
+   ['explore2000','广泛涉猎','接触 2,000 个不同单词',encountered>=2000],
+   ['explore3000','全词库探索','接触 3,000 个不同单词',encountered>=3000]
+  ]},
+  {title:'🎓 熟练毕业',items:[
+   ['master1','初次毕业','第一个单词进入熟练词',mature>=1],
+   ['master50','稳步掌握','毕业 50 个单词',mature>=50],
+   ['master100','百词掌握','毕业 100 个单词',mature>=100],
+   ['master500','熟练进阶','毕业 500 个单词',mature>=500],
+   ['master1000','千词熟练','毕业 1,000 个单词',mature>=1000],
+   ['master2000','词汇强者','毕业 2,000 个单词',mature>=2000],
+   ['master3000','GRE词汇征服者','毕业 3,000 个单词',mature>=3000]
+  ]},
+  {title:'🔥 持续学习',items:[
+   ['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],
+   ['streak30','月度坚持','连续学习 30 天',(game.streak||0)>=30],
+   ['streak60','持之以恒','连续学习 60 天',(game.streak||0)>=60],
+   ['streak100','百日习惯','连续学习 100 天',(game.streak||0)>=100]
+  ]},
+  {title:'🔁 复习积累',items:[
+   ['review1000','复习起步','累计完成 1,000 次复习判断',reviewJudgments>=1000],
+   ['review5000','复习达人','累计完成 5,000 次复习判断',reviewJudgments>=5000],
+   ['review10000','记忆守护者','累计完成 10,000 次复习判断',reviewJudgments>=10000]
+  ]}
+ ];
+ const legacy=[
+  ['first','初次启程','完成第一轮学习',seenAll()>=1],
+  ['hundred','百词斩','累计答对 100 次',cards.reduce((n,c)=>n+(c.right||0),0)>=100],
+  ['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],
+  ['fivehundred','半程先锋','掌握 500 个成熟词',mature>=500],
+  ['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]
+ ];
+ legacy.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])});
+ groups.forEach(g=>g.items.forEach(x=>{if(x[3]&&!game.earned.includes(x[0]))game.earned.push(x[0])}));
+ saveGame();
+ $('badgeCount').textContent=game.earned.length;
+ $('badges').innerHTML=groups.map(g=>'<div class="badge-category"><div class="badge-category-title">'+g.title+'</div><div class="badge-row">'+g.items.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'"><strong>'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</strong><small>'+x[2]+'</small></span>').join('')+'</div></div>').join('');
+}
 function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return !c.mastered&&(c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
 const NORMAL_INTERVALS=[6,18,32,120,300,700,1000,1500,2200,3200,4500,6000];
