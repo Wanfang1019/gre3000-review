@@ -84,9 +84,7 @@ button:active:not(:disabled),.filebtn:active{transform:scale(.97);filter:brightn
 #answerFeedback.show{opacity:1;transform:translateY(0)}
 #answerFeedback.correct{color:#21834d}
 #answerFeedback.incorrect{color:#a45a19}
-.word.feedback-correct{animation:wordCorrect .42s ease}
 .word.feedback-incorrect{animation:wordIncorrect .38s ease}
-@keyframes wordCorrect{0%{background:#e3f6e9;box-shadow:0 0 0 0 #67bd8255}45%{background:#d5f1df;box-shadow:0 0 0 7px #67bd8220}100%{background:transparent;box-shadow:none}}
 @keyframes wordIncorrect{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 .xp-float{position:absolute;left:50%;top:-12px;transform:translate(-50%,0);font-weight:800;color:#ffe08a;text-shadow:0 1px 5px #17254b88;pointer-events:none;animation:xpFloat .85s ease forwards;white-space:nowrap}\n#answerFeedback{position:relative}\n.xp-study-float{position:absolute;left:50%;top:-29px;transform:translate(-50%,0);z-index:2;font-size:17px;font-weight:850;color:#d18a16;text-shadow:0 1px 0 #fff;pointer-events:none;white-space:nowrap;animation:xpStudyFloat 1s ease forwards}\n@keyframes xpStudyFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-25px) scale(1.08)}}
 .xp-total-wrap{position:relative;display:inline-block}
