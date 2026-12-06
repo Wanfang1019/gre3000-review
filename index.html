@@ -520,9 +520,10 @@ const oldUnits=new Map(cards.filter(c=>c.isEquivUnit).map(c=>[c.equivKey,c]));co
 for(const row of sourceRows){const word=get(row,'单词');if(get(row,'是否属于等价词词库')!=='是')continue;const linked=get(row,'等价词').split(/[；;]/).map(x=>x.trim()).filter(Boolean);if(!linked.length)continue;
 const members=[...new Map([word,...linked].map(x=>[x.toLowerCase(),x])).values()];if(members.length<2)continue;const key=members.map(x=>x.toLowerCase()).sort().join('|');if(units.has(key))continue;
 const rawMeanings=get(row,'具体等价义项');const common=[...new Set(rawMeanings.split(/[；;]/).map(x=>x.includes('：')?x.slice(x.indexOf('：')+1).trim():x.trim()).filter(Boolean))];
+if(units.has(key)){const prior=units.get(key);prior.commonMeanings=[...new Set([...(prior.commonMeanings||[]),...common])];continue;}
 const memberDefs=members.map(x=>{const c=map.get(x.toLowerCase());return x+'：'+(c&&c.meaning?c.meaning:'释义待补充')}).join('\\n');
 let unit=oldUnits.get(key)||{word:members[0],isEquivUnit:true,equivKey:key,stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,mastered:false,recoveryMode:false,recoveryStage:0};
-unit.word=members[0];unit.displayWord=members.join('  ↔  ');unit.isEquivUnit=true;unit.isEquiv=true;unit.equivKey=key;unit.members=members;unit.meaning='共同义项：'+(common.join('；')||'以原词对语境为准')+'\\n\\n成员释义：\\n'+memberDefs;unit.phonetic='';units.set(key,unit);
+unit.word=members[0];unit.displayWord=members.join('  ↔  ');unit.isEquivUnit=true;unit.isEquiv=true;unit.equivKey=key;unit.members=members;unit.commonMeanings=[...new Set([...(unit.commonMeanings||[]),...common])];unit.meaning='共同义项：'+(unit.commonMeanings.join('；')||'以原词对语境为准')+'\\n\\n成员释义：\\n'+memberDefs;unit.phonetic='';units.set(key,unit);
 }
 for(const b of ['high1400','equiv','threeK'])if(!Number.isFinite(boardTicks[b]))boardTicks[b]=studyTick;cards=[...map.values(),...units.values()];saveScheduler();persist();stats();$('toast').textContent='整理词表载入完成：新增 '+added+' 个普通词条，建立 '+units.size+' 组六选二学习单位；原有单词学习进度已保留。';begin('active');
 }catch(err){console.error(err);alert('整合词表导入失败。请确认选择的是 GRE 最终整合词库中文释义补全版 CSV。')}e.target.value=''};
