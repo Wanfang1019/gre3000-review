@@ -184,14 +184,14 @@ const GAME_KEY='gre3000_game_v1', DAILY_NEW=150, DAILY_TOTAL=300;
 let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
 function saveGame(){localStorage.setItem(GAME_KEY,JSON.stringify(game))}
-function todayGame(){if(!game.days[today()])game.days[today()]={newWords:[],reviews:0,dueDone:0,graduates:[]};const d=game.days[today()];if(!Array.isArray(d.graduates))d.graduates=[];return d}
-function recordGraduation(word){const d=todayGame();if(word&&!d.graduates.includes(word))d.graduates.push(word);saveGame()}
+function todayGame(){if(!game.days[today()])game.days[today()]={newWords:[],newEquivUnits:[],reviews:0,dueDone:0,graduates:[]};const d=game.days[today()];if(!Array.isArray(d.newWords))d.newWords=[];if(!Array.isArray(d.newEquivUnits))d.newEquivUnits=[];if(!Array.isArray(d.graduates))d.graduates=[];return d}
+function recordGraduation(word){const d=todayGame();const key=current&&current.isEquivUnit?'equiv:'+current.equivKey:word;if(key&&!d.graduates.includes(key))d.graduates.push(key);saveGame()}
 function addXP(n){game.xp=(game.xp||0)+n;saveGame();animateXP(n)}
-function recordActivity(isNew){let d=todayGame();if(isNew&&!d.newWords.includes(current.word))d.newWords.push(current.word);else if(!isNew)d.reviews++;if(game.lastActive!==today()){if(game.lastActive){let diff=Math.round((new Date(today())-new Date(game.lastActive))/86400000);game.streak=diff===1?(game.streak||0)+1:1}else game.streak=1;game.lastActive=today()}saveGame();renderGame()}
+function recordActivity(isNew){let d=todayGame();if(current&&current.isEquivUnit){const key=current.equivKey||current.word;if(isNew&&!d.newEquivUnits.includes(key))d.newEquivUnits.push(key);else if(!isNew)d.reviews++;}else if(isNew&&!d.newWords.includes(current.word))d.newWords.push(current.word);else if(!isNew)d.reviews++;if(game.lastActive!==today()){if(game.lastActive){let diff=Math.round((new Date(today())-new Date(game.lastActive))/86400000);game.streak=diff===1?(game.streak||0)+1:1}else game.streak=1;game.lastActive=today()}saveGame();renderGame()}
 function levelInfo(){
  const thresholds=[0,25,75,150,300,500,800,1200,1800,2400,3000];
  const names=['初学者','探索者','词汇学徒','进阶学习者','词汇熟练者','词汇骑士','词汇专家','GRE达人','GRE大师','词汇宗师','GRE词汇征服者'];
- const mastered=cards.filter(c=>c.mastered===true).length;
+ const mastered=cards.filter(c=>!c.isEquivUnit&&c.mastered===true).length;
  let level=1;
  for(let i=1;i<thresholds.length;i++){if(mastered>=thresholds[i])level=i+1;else break}
  const current=thresholds[level-1],next=thresholds[level]??thresholds[thresholds.length-1];
@@ -199,7 +199,7 @@ function levelInfo(){
  return {level,name:names[level-1],mastered,current,next,capped,progress:capped?100:Math.max(0,Math.min(100,(mastered-current)/(next-current)*100)),remaining:capped?0:Math.max(0,next-mastered)};
 }
 function renderGame(){
- let d=todayGame(),lv=levelInfo(),newCount=d.newWords.length,totalCount=newCount+d.reviews;
+ let d=todayGame(),lv=levelInfo(),newCount=d.newWords.length,totalCount=newCount+d.newEquivUnits.length+d.reviews;
  $('levelPill').textContent='Lv.'+lv.level+' · '+lv.name;
  $('xpTotal').textContent=game.xp||0;
  $('xpBar').style.width=lv.progress+'%';
@@ -208,13 +208,14 @@ function renderGame(){
  $('questNew').textContent=newCount+' / '+DAILY_NEW;
  $('questTotal').textContent=totalCount+' / '+DAILY_TOTAL;
  $('questGraduate').textContent=d.graduates.length+' / 10';
- $('activeCount').textContent=cards.filter(c=>!c.mastered).length;
- $('masteredCount').textContent=cards.filter(c=>c.mastered===true).length;
+ const boardCards=scopedCards();$('activeCount').textContent=boardCards.filter(c=>!c.mastered).length;
+ $('masteredCount').textContent=boardCards.filter(c=>c.mastered===true).length;
  $('activeModeBtn').classList.toggle('primary',studyMode==='active');
  $('masteredModeBtn').classList.toggle('primary',studyMode==='mastered');
- const encountered=cards.filter(c=>!isNewCard(c)).length;
- const mature=cards.filter(c=>c.mastered===true).length;
- const judgments=cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0);
+ const wordCards=cards.filter(c=>!c.isEquivUnit);
+ const encountered=wordCards.filter(c=>!isNewCard(c)).length;
+ const mature=wordCards.filter(c=>c.mastered===true).length;
+ const judgments=wordCards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0);
  const reviewJudgments=Math.max(0,judgments-encountered);
  const groups=[
   {title:'📚 词汇探索',items:[
@@ -248,7 +249,7 @@ function renderGame(){
  ];
  const legacy=[
   ['first','初次启程','完成第一轮学习',seenAll()>=1],
-  ['hundred','百词斩','累计答对 100 次',cards.reduce((n,c)=>n+(c.right||0),0)>=100],
+  ['hundred','百词斩','累计答对 100 次',wordCards.reduce((n,c)=>n+(c.right||0),0)>=100],
   ['streak7','一周战士','连续学习 7 天',(game.streak||0)>=7],
   ['fivehundred','半程先锋','掌握 500 个成熟词',mature>=500],
   ['xp1000','经验收藏家','累计获得 1000 XP',(game.xp||0)>=1000]
@@ -259,7 +260,7 @@ function renderGame(){
  $('badgeCount').textContent=game.earned.length;
  $('badges').innerHTML=groups.map(g=>'<div class="badge-category"><div class="badge-category-title">'+g.title+'</div><div class="badge-row">'+g.items.map(x=>'<span class="badge '+(game.earned.includes(x[0])?'unlocked':'')+'"><strong>'+(game.earned.includes(x[0])?'🏅 ':'🔒 ')+x[1]+'</strong><small>'+x[2]+'</small></span>').join('')+'</div></div>').join('');
 }
-function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
+function seenAll(){return cards.filter(c=>!c.isEquivUnit).reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return !c.mastered&&(c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
 function inStudyFilter(c){if(studyFilter==="high1400")return !c.isEquivUnit&&c.isHighFreq===true;if(studyFilter==="threeK")return !c.isEquivUnit&&c.in3000===true&&c.isHighFreq!==true;if(studyFilter==="equiv")return c.isEquivUnit===true;return false}
 function scopedCards(){return cards.filter(inStudyFilter)}
