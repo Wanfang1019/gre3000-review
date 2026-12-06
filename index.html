@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GRE 3000 间隔复习器</title>
+<title>GRE 词汇冲刺复习器</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202638;background:#f4f6fb}
 *{box-sizing:border-box}body{margin:0;padding:22px}.app{max-width:780px;margin:auto}
@@ -97,8 +97,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 
 </style></head>
 <body><div class="app">
-<header><div><h1>GRE 3000 词汇复习器</h1><div class="muted">主动回忆 · 双重判断 · 间隔重复</div></div>
-<div class="actions"><button class="primary" id="fetchBtn">一键载入「再要你命3000」</button><button id="importBtn">导入基础词表</button><input id="file" type="file" accept=".csv,.txt"><button id="examImportBtn">导入冲刺整合词库</button><input id="examFile" type="file" accept=".csv" style="display:none"><button id="exportBtn">导出进度</button></div></header>
+<header><div><h1>GRE 词汇冲刺复习器</h1><div class="muted">主动回忆 · 双重判断 · 间隔重复</div></div>
+<div class="actions"><button class="primary" id="fetchBtn">一键载入整理后的词表</button><input id="examFile" type="file" accept=".csv" style="display:none"><button id="importBtn">导入旧版词表</button><input id="file" type="file" accept=".csv,.txt"><button id="exportBtn">导出进度</button></div></header>
 <section class="panel">
 <div class="stats">
 <div class="stat"><span class="muted">词库单词</span><b id="total">0</b></div>
@@ -109,14 +109,14 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </div>
 <div class="progress"><span id="bar"></span></div>
 <div class="game-hero">
- <div class="game-top"><div><div style="font-size:13px;opacity:.85">GRE SPRINT · 今日冲刺</div><div style="font-size:22px;font-weight:750;margin-top:4px">把 3000 词变成你的战利品</div></div><div class="level-pill" id="levelPill">Lv.1 · 新手</div></div>
+ <div class="game-top"><div><div style="font-size:13px;opacity:.85">GRE SPRINT · 今日冲刺</div><div style="font-size:22px;font-weight:750;margin-top:4px">把 GRE 词汇变成你的战利品</div></div><div class="level-pill" id="levelPill">Lv.1 · 新手</div></div>
  <div class="xpbar"><span id="xpBar"></span></div><div style="font-size:12px;opacity:.9" id="xpText">已掌握 0 / 25 词 · 距升级还差 25 词</div>
  <div class="game-grid"><div class="game-tile"><span>🔥 连续学习</span><b id="streak">0 天</b></div><div class="game-tile"><span>⭐ 总经验</span><div class="xp-total-wrap"><b id="xpTotal">0</b></div></div><div class="game-tile"><span>🏅 已解锁</span><b id="badgeCount">0</b></div></div>
 </div>
-<div class="note" id="progressText">首次使用请点击“一键载入”，联网读取公开词表；词库随后保存在本浏览器。也可以导入自己的 CSV。</div>
+<div class="note" id="progressText">首次使用请点击“一键载入整理后的词表”，选择已下载的中文释义补全版 CSV。词库和学习进度保存在当前浏览器。</div>
 <div id="toast"></div>
 </section>
-<section class="panel" id="examDashboard"><div class="game-top"><div><b>GRE 考前冲刺词库</b><div class="note" style="margin-top:4px">保留原有间隔记忆算法，新增专项词库筛选。导入整合词库后启用高频词与六选二专项。</div></div><span class="level-pill" id="examDataStatus">尚未导入专项数据</span></div><div class="exam-grid"><button class="exam-tile selected" data-filter="all"><span>完整词库</span><b id="examAllCount">—</b><small>全部已载入单词</small></button><button class="exam-tile" data-filter="high1400"><span>GRE 高频 1400</span><b id="examHighCount">—</b><small>核心高频词专项</small></button><button class="exam-tile" data-filter="equiv"><span>六选二等价词</span><b id="examEquivCount">—</b><small>主词与关联词双向检索</small></button><div class="exam-tile unavailable"><span>熟词僻义 112</span><b>待导入</b><small>当前整合文件未包含该字段</small></div></div><div class="note" id="examFilterHint">当前学习范围：完整词库。</div></section>
+<section class="panel" id="examDashboard"><div class="game-top"><div><b>GRE 三大专项板块</b><div class="note" style="margin-top:4px">按考前优先级排列。1400与3000不重复；六选二按等价词组独立学习。</div></div><span class="level-pill" id="examDataStatus">等待载入整理词表</span></div><div class="exam-grid"><button class="exam-tile selected" data-filter="high1400"><span>① GRE 高频 1400</span><b id="examHighCount">—</b><small>最高优先级 · 单词双池</small></button><button class="exam-tile" data-filter="equiv"><span>② 六选二等价词</span><b id="examEquivCount">—</b><small>词对 / 词组双池</small></button><button class="exam-tile" data-filter="threeK"><span>③ 3000 补充词库</span><b id="examThreeKCount">—</b><small>仅收录不属于1400的词</small></button></div><div class="note" id="examFilterHint">当前学习范围：GRE 高频 1400。</div></section>
 <section class="panel" id="feedbackSettings">
 <b>✨ 即时反馈设置</b>
 <div class="settings-row">
@@ -175,7 +175,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF%8D%E6%B1%87/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000%E9%A1%BA%E5%BA%8F%E7%89%88/L-GRE-%E5%86%8D%E8%A6%81%E4%BD%A0%E5%91%BD3000.csv';
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-let cards=[],queue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,currentIsRetry=false,responseStarted=0,responseMs=0,studyMode="active",studyFilter="all",transitionLocked=false,transitionTimer=null;
+let cards=[],queue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,currentIsRetry=false,responseStarted=0,responseMs=0,studyMode="active",studyFilter="high1400",transitionLocked=false,transitionTimer=null;
 let studyTick=0,reviewSequence=0;
 const SCHEDULER_KEY="gre3000_interval_scheduler_v1";
 function loadScheduler(){try{const s=JSON.parse(localStorage.getItem(SCHEDULER_KEY)||"{}");studyTick=Number(s.studyTick)||0;reviewSequence=Number(s.reviewSequence)||0}catch{studyTick=0;reviewSequence=0}}
@@ -261,15 +261,16 @@ function renderGame(){
 }
 function seenAll(){return cards.reduce((n,c)=>n+(c.right||0)+(c.lapses||0),0)}
 function isNewCard(c){return !c.mastered&&(c.stage||0)===0&&(c.right||0)===0&&(c.lapses||0)===0}
-function inStudyFilter(c){return studyFilter==="all"||(studyFilter==="high1400"&&c.isHighFreq===true)||(studyFilter==="equiv"&&c.isEquiv===true)}
-function renderExamDashboard(){const all=cards.length,high=cards.filter(c=>c.isHighFreq).length,equiv=cards.filter(c=>c.isEquiv).length;$("examAllCount").textContent=all;$("examHighCount").textContent=high;$("examEquivCount").textContent=equiv;$("examDataStatus").textContent=(high||equiv)?"专项数据已载入":"等待导入整合词库";document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter===studyFilter));const labels={all:"完整词库",high1400:"GRE 高频 1400",equiv:"六选二等价词"};$("examFilterHint").textContent="当前学习范围："+labels[studyFilter]+"。切换范围不会重置任何已有学习进度。"}
+function inStudyFilter(c){if(studyFilter==="high1400")return !c.isEquivUnit&&c.isHighFreq===true;if(studyFilter==="threeK")return !c.isEquivUnit&&c.in3000===true&&c.isHighFreq!==true;if(studyFilter==="equiv")return c.isEquivUnit===true;return false}
+function scopedCards(){return cards.filter(inStudyFilter)}
+function renderExamDashboard(){const high=cards.filter(c=>!c.isEquivUnit&&c.isHighFreq===true).length,threeK=cards.filter(c=>!c.isEquivUnit&&c.in3000===true&&c.isHighFreq!==true).length,equiv=cards.filter(c=>c.isEquivUnit===true).length;$("examHighCount").textContent=high;$("examThreeKCount").textContent=threeK;$("examEquivCount").textContent=equiv;$("examDataStatus").textContent=(high||threeK||equiv)?"整理词表已载入":"等待载入整理词表";document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter===studyFilter));const labels={high1400:"GRE 高频 1400",equiv:"六选二等价词",threeK:"3000 补充词库"};$("examFilterHint").textContent="当前学习范围："+labels[studyFilter]+"。三个板块的学习进度独立保存。"}
 const NORMAL_INTERVALS=[6,18,32,120,500,2000];
 const MASTERY_THRESHOLD=7;
 const FINAL_RECALL_MIN_DELAY=24*60*60*1000;
 function isDueCard(c){return !c.mastered&&!isNewCard(c)&&Number.isFinite(c.dueAtCount)&&c.dueAtCount<=studyTick&&(!Number.isFinite(c.dueAtTime)||c.dueAtTime<=Date.now())}
 function scheduleInterval(c,n,minDelayMs=0){c.dueAtCount=studyTick+n;if(minDelayMs>0)c.dueAtTime=Date.now()+minDelayMs;else delete c.dueAtTime;c.dueOrder=++reviewSequence;saveScheduler()}
 function advanceStudyTick(){studyTick++;saveScheduler()}
-function pendingRecoveryCount(){return cards.filter(isDueCard).length}
+function pendingRecoveryCount(){return scopedCards().filter(isDueCard).length}
 function renderConsecutiveCorrect(){const count=current?(current.consecutiveCorrect||0):0;const dots=$("consecutiveCorrect").querySelector(".streak-dots");dots.innerHTML=Array.from({length:MASTERY_THRESHOLD},(_,i)=>`<span class="streak-dot ${i<count?"filled":""} ${i===MASTERY_THRESHOLD-1?"milestone":""}"></span>`).join("");$("consecutiveCorrect").setAttribute("aria-label",`连续答对 ${count} 次，共 ${MASTERY_THRESHOLD} 个进度点`);$("consecutiveCorrect").title=`连续答对 ${count} 次`; }
 function resetCardProgress(c){c.stage=0;c.dueAtCount=null;c.dueOrder=0;c.right=0;c.lapses=0;c.consecutiveCorrect=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;delete c.retryWait;delete c.due;delete c.dueAt;delete c.dueAtTime;delete c.lastResponseMs}
 
@@ -461,12 +462,12 @@ function animateXP(n){
 
 function parseCSV(text){let rows=[],row=[],field='',quoted=false;text=text.replace(/^\uFEFF/,'');for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);rows.push(row)}return rows}
 function persist(){localStorage.setItem('gre3000_v2',JSON.stringify(cards))}
-function stats(){renderExamDashboard();let due=cards.filter(isDueCard).length;let mature=cards.filter(c=>c.mastered===true).length;let learning=cards.filter(c=>!c.mastered&&!isNewCard(c)).length;let totalRight=cards.reduce((n,c)=>n+(c.right||0),0);$('total').textContent=cards.length;$('learning').textContent=learning;$('due').textContent=due;$('mastered').textContent=mature;$('right').textContent=totalRight;$('bar').style.width=(cards.length?mature/cards.length*100:0)+'%';$('progressText').textContent=cards.length?`已载入 ${cards.length} 个独立词条；${cards.filter(c=>!c.mastered).length} 个待掌握，${mature} 个熟练词，${due} 个待复习。熟练词占 ${Math.round(mature/Math.max(1,cards.length)*100)}%。`:'请载入或导入词表。'}
+function stats(){renderExamDashboard();const scoped=scopedCards();let due=scoped.filter(isDueCard).length;let mature=scoped.filter(c=>c.mastered===true).length;let learning=scoped.filter(c=>!c.mastered&&!isNewCard(c)).length;let totalRight=scoped.reduce((n,c)=>n+(c.right||0),0);$("total").textContent=scoped.length;$("learning").textContent=learning;$("due").textContent=due;$("mastered").textContent=mature;$("right").textContent=totalRight;$("bar").style.width=(scoped.length?mature/scoped.length*100:0)+"%";$("progressText").textContent=scoped.length?"当前板块共 "+scoped.length+" 个学习单位；"+scoped.filter(c=>!c.mastered).length+" 个待掌握，"+mature+" 个熟练，"+due+" 个待复习。":"当前板块尚无数据，请先载入整理词表。"}
 function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
 function displayMeaning(c){$('meaning').innerHTML='';let cn=document.createElement('div');cn.textContent=c.meaning||'暂无中文释义';$('meaning').appendChild(cn);if(c.gloss){let en=document.createElement('div');en.className='en';en.textContent='英文提示：'+c.gloss;$('meaning').appendChild(en)}const tags=[];if(c.isHighFreq)tags.push('GRE 高频 1400');if(c.isEquiv)tags.push('六选二等价词');if(c.in3000)tags.push('3000 词库');if(tags.length){let t=document.createElement('div');t.className='tag-row';tags.forEach(x=>{let z=document.createElement('span');z.className='word-tag';z.textContent=x;t.appendChild(z)});$('meaning').appendChild(t)}if(c.equivWords){let box=document.createElement('div');box.className='equiv-box';let title=document.createElement('b');title.textContent='六选二关联词（限共同义项语境）';box.appendChild(title);let list=document.createElement('div');list.style.marginTop='6px';list.style.whiteSpace='pre-wrap';list.textContent=c.equivWords.split('；').map((w,i)=>{const meanings=(c.equivMeanings||'').split('；');return w+(meanings[i]?' —— '+meanings[i]:'')}).join('\n');box.appendChild(list);$('meaning').appendChild(box)}}
 function begin(mode='active'){if(mode===false||mode==null)mode='active';if(!cards.length){alert('请先载入词表。');return}studyMode=mode;$('study').classList.toggle('mastered-mode',mode==='mastered');$('activeModeBtn').className='mode-btn'+(mode==='active'?' selected-active':'');$('masteredModeBtn').className='mode-btn'+(mode==='mastered'?' selected-mastered':'');const scoped=cards.filter(inStudyFilter);queue=mode==='mastered'?scoped.filter(c=>c.mastered===true):scoped.filter(c=>!c.mastered&&isNewCard(c));const due=mode==='active'?scoped.filter(isDueCard):[];sessionTotal=queue.length+due.length;seen=0;right=0;$('modeHint').textContent=mode==='mastered'?'主动巩固熟练词；答错会降级回待掌握。':'待掌握词连续答对7次后自动毕业。';if(!queue.length&&!due.length){$('word').textContent=mode==='mastered'?'熟练词板块暂时为空':'当前没有待学习或到期的单词';$('counter').textContent='本轮完成';$('emptyArea').querySelector('p').textContent=mode==='mastered'?'还没有毕业的熟练词。连续答对7次后会进入这里。':'目前没有未学词或到期复习词。';show('emptyArea');renderGame();return}next()}
 function advanceToNext(delay=0){if(transitionLocked)return;if(delay<=0){next();return;}transitionLocked=true;const panel=$('study');panel.classList.add('feedback-pausing');clearTimeout(transitionTimer);transitionTimer=setTimeout(()=>{transitionLocked=false;panel.classList.remove('feedback-pausing');next()},delay)}
-function next(){if(studyMode==='mastered'){current=queue.shift()||null;currentIsRetry=false;}else{const ready=cards.filter(c=>c!==current&&inStudyFilter(c)&&!c.mastered&&isDueCard(c)).sort((a,b)=>(a.dueAtCount-b.dueAtCount)||(a.dueOrder-b.dueOrder));if(ready.length){current=ready[0];currentIsRetry=!!current.recoveryMode;}else if(queue.length){current=queue.shift();currentIsRetry=!!current.recoveryMode;}}if(!current){$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent='已处理 '+seen+' 次';$('doneText').textContent=studyMode==='mastered'?'熟练词巩固完成：检查了 '+seen+' 个词，答对 '+right+' 个。答错的词已返回待掌握板块。':'本轮完成 '+seen+' 次判断，答对 '+right+' 次。达到连续答对7次的词会自动转入熟练词板块。';show('doneArea');stats();renderGame();return;}currentWasNew=isNewCard(current);document.querySelector('.fast-track-area').classList.toggle('hidden',studyMode==='mastered');rate=null;responseStarted=performance.now();$('word').textContent=current.word;$('phonetic').textContent=current.phonetic||'';$('counter').textContent=studyMode==='mastered'?'熟练词巩固｜本轮剩余 '+(queue.length+1):'本轮判断 '+(seen+1)+' 次｜待复习 '+pendingRecoveryCount();renderConsecutiveCorrect();show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
+function next(){if(studyMode==='mastered'){current=queue.shift()||null;currentIsRetry=false;}else{const ready=cards.filter(c=>c!==current&&inStudyFilter(c)&&!c.mastered&&isDueCard(c)).sort((a,b)=>(a.dueAtCount-b.dueAtCount)||(a.dueOrder-b.dueOrder));if(ready.length){current=ready[0];currentIsRetry=!!current.recoveryMode;}else if(queue.length){current=queue.shift();currentIsRetry=!!current.recoveryMode;}}if(!current){$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent='已处理 '+seen+' 次';$('doneText').textContent=studyMode==='mastered'?'熟练词巩固完成：检查了 '+seen+' 个词，答对 '+right+' 个。答错的词已返回待掌握板块。':'本轮完成 '+seen+' 次判断，答对 '+right+' 次。达到连续答对7次的词会自动转入熟练词板块。';show('doneArea');stats();renderGame();return;}currentWasNew=isNewCard(current);document.querySelector('.fast-track-area').classList.toggle('hidden',studyMode==='mastered');rate=null;responseStarted=performance.now();$('word').textContent=current.displayWord||current.word;$('phonetic').textContent=current.isEquivUnit?'六选二等价词组':(current.phonetic||'');$('counter').textContent=studyMode==='mastered'?'熟练词巩固｜本轮剩余 '+(queue.length+1):'本轮判断 '+(seen+1)+' 次｜待复习 '+pendingRecoveryCount();renderConsecutiveCorrect();show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
 function reveal(r){
   rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);
   displayMeaning(current);$('forgotMeaning').textContent=current.meaning||'暂无中文释义';$('forgotArea').querySelector('.status').textContent=studyMode==='mastered'?'已标记为不记得，继续后将降级回待掌握板块。':'已记录为“不记得”，本轮稍后会再出现一次。';
@@ -503,7 +504,25 @@ document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.datas
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
 $('nextForgot').onclick=()=>{if(transitionLocked)return;seen++;advanceStudyTick();if(studyMode==='mastered'){demoteMasteredCard(current);scheduleInterval(current,6);}else{current.consecutiveCorrect=0;current.stage=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}addXP(1);recordActivity(currentWasNew);persist();stats();renderGame();advanceToNext(0)};
 $('restart').onclick=()=>begin(studyMode);$('allNew').onclick=()=>begin('active');$('activeModeBtn').onclick=()=>begin('active');$('masteredModeBtn').onclick=()=>begin('mastered');
-$('fetchBtn').onclick=async()=>{let b=$('fetchBtn');b.disabled=true;b.textContent='正在读取词表…';try{let res=await fetch(RAW);if(!res.ok)throw Error('HTTP '+res.status);let raw=await res.text();let rows=parseCSV(raw).filter(r=>r[0]?.trim());let incoming=rows.map(r=>({word:r[0].trim(),meaning:r[1]||'',gloss:r[2]||'',phonetic:'',stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,mastered:false,recoveryMode:false,recoveryStage:0}));let map=new Map(cards.map(c=>[c.word.toLowerCase(),c]));for(let c of incoming){let old=map.get(c.word.toLowerCase());if(old){if(!old.meaning)old.meaning=c.meaning;if(!old.gloss)old.gloss=c.gloss}else map.set(c.word.toLowerCase(),c)}cards=[...map.values()];persist();stats();$('toast').textContent=`成功载入 ${incoming.length} 条原始记录，合并后共 ${cards.length} 个词条。`;begin('active')}catch(e){$('toast').textContent='自动载入失败：可能是网络或浏览器跨域限制。请点击“导入 CSV”，先从 GitHub 文件页下载 CSV 再导入。';console.error(e)}finally{b.disabled=false;b.textContent='一键载入「再要你命3000」'}};
+$('fetchBtn').onclick=()=>$('examFile').click();
+$('importBtn').onclick=()=>$('file').click();
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{studyFilter=b.dataset.filter;renderExamDashboard();stats();begin('active')});
+$('examFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
+const rows=parseCSV(await f.text());const headers=rows.shift().map((x,i)=>i===0?x.replace(/^\\uFEFF/,'').trim():x.trim());const ix=k=>headers.indexOf(k);const get=(r,k)=>{const i=ix(k);return i>=0?(r[i]||'').trim():''};
+const map=new Map(cards.filter(c=>!c.isEquivUnit).map(c=>[c.word.toLowerCase(),c]));let added=0;const sourceRows=[];
+for(const row of rows){const word=get(row,'单词');if(!word)continue;sourceRows.push(row);const key=word.toLowerCase();let c=map.get(key);if(!c){c={word:word,meaning:'',gloss:'',phonetic:'',stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,mastered:false,recoveryMode:false,recoveryStage:0};map.set(key,c);added++}
+c.meaning=get(row,'释义')||c.meaning;c.in3000=get(row,'是否属于3000词库')==='是';c.isHighFreq=get(row,'是否属于1400词库')==='是';c.isEquiv=get(row,'是否属于等价词词库')==='是';c.equivWords=get(row,'等价词');c.equivMeanings=get(row,'具体等价义项');c.meaningSource=get(row,'释义来源');c.meaningStatus=get(row,'释义状态');
+}
+const oldUnits=new Map(cards.filter(c=>c.isEquivUnit).map(c=>[c.equivKey,c]));const units=new Map();
+for(const row of sourceRows){const word=get(row,'单词');if(get(row,'是否属于等价词词库')!=='是')continue;const linked=get(row,'等价词').split(/[；;]/).map(x=>x.trim()).filter(Boolean);if(!linked.length)continue;
+const members=[...new Map([word,...linked].map(x=>[x.toLowerCase(),x])).values()];if(members.length<2)continue;const key=members.map(x=>x.toLowerCase()).sort().join('|');if(units.has(key))continue;
+const rawMeanings=get(row,'具体等价义项');const common=[...new Set(rawMeanings.split(/[；;]/).map(x=>x.includes('：')?x.slice(x.indexOf('：')+1).trim():x.trim()).filter(Boolean))];
+const memberDefs=members.map(x=>{const c=map.get(x.toLowerCase());return x+'：'+(c&&c.meaning?c.meaning:'释义待补充')}).join('\\n');
+let unit=oldUnits.get(key)||{word:members[0],isEquivUnit:true,equivKey:key,stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,mastered:false,recoveryMode:false,recoveryStage:0};
+unit.word=members[0];unit.displayWord=members.join('  ↔  ');unit.isEquivUnit=true;unit.isEquiv=true;unit.equivKey=key;unit.members=members;unit.meaning='共同义项：'+(common.join('；')||'以原词对语境为准')+'\\n\\n成员释义：\\n'+memberDefs;unit.phonetic='';units.set(key,unit);
+}
+cards=[...map.values(),...units.values()];persist();stats();$('toast').textContent='整理词表载入完成：新增 '+added+' 个普通词条，建立 '+units.size+' 组六选二学习单位；原有单词学习进度已保留。';begin('active');
+}catch(err){console.error(err);alert('整合词表导入失败。请确认选择的是 GRE 最终整合词库中文释义补全版 CSV。')}e.target.value=''};
 $('importBtn').onclick=()=>$('file').click();
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{studyFilter=b.dataset.filter;renderExamDashboard();begin(studyMode)});
 $('examImportBtn').onclick=()=>$('examFile').click();
