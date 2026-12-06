@@ -176,10 +176,10 @@ const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 let cards=[],queue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,currentIsRetry=false,responseStarted=0,responseMs=0,studyMode="active",studyFilter="high1400",transitionLocked=false,transitionTimer=null;
-let studyTick=0,reviewSequence=0;
+let studyTick=0,reviewSequence=0,boardTicks={};
 const SCHEDULER_KEY="gre3000_interval_scheduler_v1";
-function loadScheduler(){try{const s=JSON.parse(localStorage.getItem(SCHEDULER_KEY)||"{}");studyTick=Number(s.studyTick)||0;reviewSequence=Number(s.reviewSequence)||0}catch{studyTick=0;reviewSequence=0}}
-function saveScheduler(){localStorage.setItem(SCHEDULER_KEY,JSON.stringify({studyTick,reviewSequence}))}
+function loadScheduler(){try{const s=JSON.parse(localStorage.getItem(SCHEDULER_KEY)||"{}");studyTick=Number(s.studyTick)||0;reviewSequence=Number(s.reviewSequence)||0;boardTicks=s.boardTicks||{}}catch{studyTick=0;reviewSequence=0;boardTicks={}};for(const b of ["high1400","equiv","threeK"])if(!Number.isFinite(boardTicks[b]))boardTicks[b]=studyTick}
+function saveScheduler(){localStorage.setItem(SCHEDULER_KEY,JSON.stringify({studyTick,reviewSequence,boardTicks}))}
 const GAME_KEY='gre3000_game_v1', DAILY_NEW=150, DAILY_TOTAL=300;
 let game={xp:0,streak:0,lastActive:'',days:{},earned:[]},currentWasNew=false;
 function loadGame(){try{game={...game,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')};game.days=game.days||{};game.earned=game.earned||[]}catch{}}
@@ -267,9 +267,11 @@ function renderExamDashboard(){const high=cards.filter(c=>!c.isEquivUnit&&c.isHi
 const NORMAL_INTERVALS=[6,18,32,120,500,2000];
 const MASTERY_THRESHOLD=7;
 const FINAL_RECALL_MIN_DELAY=24*60*60*1000;
-function isDueCard(c){return !c.mastered&&!isNewCard(c)&&Number.isFinite(c.dueAtCount)&&c.dueAtCount<=studyTick&&(!Number.isFinite(c.dueAtTime)||c.dueAtTime<=Date.now())}
-function scheduleInterval(c,n,minDelayMs=0){c.dueAtCount=studyTick+n;if(minDelayMs>0)c.dueAtTime=Date.now()+minDelayMs;else delete c.dueAtTime;c.dueOrder=++reviewSequence;saveScheduler()}
-function advanceStudyTick(){studyTick++;saveScheduler()}
+function cardBoard(c){return c.isEquivUnit?"equiv":(c.isHighFreq===true?"high1400":(c.in3000===true?"threeK":studyFilter))}
+function cardTick(c){return Number.isFinite(boardTicks[cardBoard(c)])?boardTicks[cardBoard(c)]:studyTick}
+function isDueCard(c){return !c.mastered&&!isNewCard(c)&&Number.isFinite(c.dueAtCount)&&c.dueAtCount<=cardTick(c)&&(!Number.isFinite(c.dueAtTime)||c.dueAtTime<=Date.now())}
+function scheduleInterval(c,n,minDelayMs=0){c.dueAtCount=cardTick(c)+n;if(minDelayMs>0)c.dueAtTime=Date.now()+minDelayMs;else delete c.dueAtTime;c.dueOrder=++reviewSequence;saveScheduler()}
+function advanceStudyTick(){studyTick++;boardTicks[studyFilter]=(Number(boardTicks[studyFilter])||0)+1;saveScheduler()}
 function pendingRecoveryCount(){return scopedCards().filter(isDueCard).length}
 function renderConsecutiveCorrect(){const count=current?(current.consecutiveCorrect||0):0;const dots=$("consecutiveCorrect").querySelector(".streak-dots");dots.innerHTML=Array.from({length:MASTERY_THRESHOLD},(_,i)=>`<span class="streak-dot ${i<count?"filled":""} ${i===MASTERY_THRESHOLD-1?"milestone":""}"></span>`).join("");$("consecutiveCorrect").setAttribute("aria-label",`连续答对 ${count} 次，共 ${MASTERY_THRESHOLD} 个进度点`);$("consecutiveCorrect").title=`连续答对 ${count} 次`; }
 function resetCardProgress(c){c.stage=0;c.dueAtCount=null;c.dueOrder=0;c.right=0;c.lapses=0;c.consecutiveCorrect=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;delete c.retryWait;delete c.due;delete c.dueAt;delete c.dueAtTime;delete c.lastResponseMs}
@@ -521,7 +523,7 @@ const memberDefs=members.map(x=>{const c=map.get(x.toLowerCase());return x+'：'
 let unit=oldUnits.get(key)||{word:members[0],isEquivUnit:true,equivKey:key,stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,mastered:false,recoveryMode:false,recoveryStage:0};
 unit.word=members[0];unit.displayWord=members.join('  ↔  ');unit.isEquivUnit=true;unit.isEquiv=true;unit.equivKey=key;unit.members=members;unit.meaning='共同义项：'+(common.join('；')||'以原词对语境为准')+'\\n\\n成员释义：\\n'+memberDefs;unit.phonetic='';units.set(key,unit);
 }
-cards=[...map.values(),...units.values()];persist();stats();$('toast').textContent='整理词表载入完成：新增 '+added+' 个普通词条，建立 '+units.size+' 组六选二学习单位；原有单词学习进度已保留。';begin('active');
+for(const b of ['high1400','equiv','threeK'])if(!Number.isFinite(boardTicks[b]))boardTicks[b]=studyTick;cards=[...map.values(),...units.values()];saveScheduler();persist();stats();$('toast').textContent='整理词表载入完成：新增 '+added+' 个普通词条，建立 '+units.size+' 组六选二学习单位；原有单词学习进度已保留。';begin('active');
 }catch(err){console.error(err);alert('整合词表导入失败。请确认选择的是 GRE 最终整合词库中文释义补全版 CSV。')}e.target.value=''};
 $('importBtn').onclick=()=>$('file').click();
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{studyFilter=b.dataset.filter;renderExamDashboard();begin(studyMode)});
