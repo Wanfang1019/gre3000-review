@@ -44,7 +44,7 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 .overview-stat{background:#f6f8fc;border-radius:10px;padding:10px;min-width:0}
 .overview-stat span{display:block;font-size:12px;color:#68738a}
 .overview-stat b{display:block;font-size:20px;margin-top:3px}
-.overview-search{width:100%;padding:11px 12px;border:1px solid #dfe5ef;border-radius:10px;font:inherit;margin:8px 0 12px}
+.overview-tools{display:flex;gap:10px;align-items:center;margin:8px 0 12px;flex-wrap:wrap}.overview-search{flex:1;min-width:180px;width:100%;padding:11px 12px;border:1px solid #dfe5ef;border-radius:10px;font:inherit;margin:0}.overview-sort-label{display:flex;align-items:center;gap:7px;font-size:12px;color:#68738a;white-space:nowrap}.overview-sort{padding:10px 9px;border:1px solid #dfe5ef;border-radius:9px;background:#fff;color:#26324a;font:inherit;font-size:13px;max-width:100%}
 .overview-list{max-height:520px;overflow:auto;border:1px solid #e8ecf3;border-radius:12px}
 .overview-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid #edf0f5}
 .overview-row:last-child{border-bottom:0}
@@ -203,7 +203,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <div class="overview-stat"><span>学习中 / 待复习</span><b id="overviewLearning">0</b></div>
 <div class="overview-stat"><span>熟练毕业</span><b id="overviewMastered">0</b></div>
 </div>
-<input id="overviewSearch" class="overview-search" type="search" placeholder="搜索单词或中文释义…" autocomplete="off">
+<div class="overview-tools"><input id="overviewSearch" class="overview-search" type="search" placeholder="搜索单词或中文释义…" autocomplete="off"><label class="overview-sort-label">排序方式 <select id="overviewSort" class="overview-sort"><option value="alpha">首字母 A–Z</option><option value="frequency">考试频率（高→低）</option><option value="mastery">熟练度（高→低）</option></select></label></div>
 <div class="note" id="overviewHint" style="margin:0 0 8px">按单词字母顺序排列</div>
 <div class="overview-list" id="overviewList"><div class="note" style="padding:14px">请先载入词表。</div></div>
 </details>
@@ -324,10 +324,24 @@ function renderVocabularyOverview(){
  $("overviewLearning").textContent=counts.learning+counts.due+"（"+counts.learning+" / "+counts.due+"）";
  $("overviewMastered").textContent=counts.mastered;
  $("overviewSubhead").textContent=overviewLabels[studyFilter]+" · "+scoped.length+" 个学习单位";
- $("overviewHint").textContent="按单词字母顺序排列 · 学习中与待复习分别显示在每条记录上";
  document.querySelectorAll("[data-overview-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.overviewFilter===studyFilter));
+ const sortMode=$("overviewSort").value;
+ const sortHints={alpha:"按首字母 A–Z 排列",frequency:studyFilter==="equiv"?"六选二词组没有独立考频，按关联词名称排列":"按 GRE 考试频率从高到低排列；无考频数据的词排在最后",mastery:"按熟练度从高到低排列；同一熟练度内按首字母排列"};
+ $("overviewHint").textContent=sortHints[sortMode]+" · 学习中与待复习分别显示";
  const query=($("overviewSearch").value||"").trim().toLowerCase();
- const rows=scoped.filter(c=>(c.displayWord||c.word||"").toLowerCase().includes(query)||(c.meaning||"").toLowerCase().includes(query)).sort((a,b)=>(a.displayWord||a.word||"").localeCompare(b.displayWord||b.word||""));
+ const alpha=(a,b)=>(a.displayWord||a.word||"").localeCompare(b.displayWord||b.word||"");
+ const masteryScore=c=>c.mastered?100:(isNewCard(c)?0:Math.max(1,Number(c.consecutiveCorrect)||Number(c.stage)||0));
+ const frequency=c=>{const n=Number(String(c.frequency??"").replace(/,/g,"").trim());return Number.isFinite(n)&&String(c.frequency??"").trim()!==""?n:null};
+ const rows=scoped.filter(c=>(c.displayWord||c.word||"").toLowerCase().includes(query)||(c.meaning||"").toLowerCase().includes(query));
+ rows.sort((a,b)=>{
+  if(sortMode==="frequency"){
+   const af=frequency(a),bf=frequency(b);
+   if(af!==null||bf!==null){if(af===null)return 1;if(bf===null)return -1;if(af!==bf)return bf-af;}
+  }else if(sortMode==="mastery"){
+   const diff=masteryScore(b)-masteryScore(a);if(diff)return diff;
+  }
+  return alpha(a,b);
+ });
  list.replaceChildren();
  if(!rows.length){const empty=document.createElement("div");empty.className="note";empty.style.padding="14px";empty.textContent=scoped.length?"没有找到匹配的单词。":"该词库暂无数据，请先载入整理词表。";list.appendChild(empty);return;}
  const frag=document.createDocumentFragment();
@@ -612,6 +626,7 @@ document.querySelectorAll("[data-overview-filter]").forEach(btn=>btn.addEventLis
  studyFilter=nextFilter;renderVocabularyOverview();
 }));
 $("overviewSearch").addEventListener("input",renderVocabularyOverview);
+$("overviewSort").addEventListener("change",renderVocabularyOverview);
 $("vocabularyOverview").addEventListener("toggle",()=>{if($("vocabularyOverview").open)renderVocabularyOverview()});
 document.querySelectorAll('.exam-tile[data-filter]').forEach(btn=>{btn.addEventListener('click',()=>{const nextFilter=btn.dataset.filter;if(!['high1400','equiv','threeK'].includes(nextFilter)||nextFilter===studyFilter)return;clearTimeout(transitionTimer);transitionLocked=false;$('study').classList.remove('feedback-pausing');studyFilter=nextFilter;renderExamDashboard();stats();begin('active');});});
 $('fetchBtn').onclick=async()=>{const btn=$('fetchBtn');btn.disabled=true;btn.textContent='正在从 GitHub 载入…';try{const response=await fetch('./data/gre-vocabulary.csv?v=20261207',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const csvText=await response.text();await loadExamCsvText(csvText);}catch(err){console.error(err);alert('自动载入词表失败：'+err.message+'。请检查网络，或稍后重试。')}finally{btn.disabled=false;btn.textContent='一键载入整理后的词表'}};
