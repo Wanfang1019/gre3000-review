@@ -59,9 +59,6 @@ input[type=file]{display:none}.tag{display:inline-block;padding:4px 8px;border-r
 .mode-btn{border:1px solid #e1e6f0;background:#f0f3f9;color:#63708a;transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
 .mode-btn.selected-active{background:#304f9b;color:#fff;border-color:#304f9b;box-shadow:0 3px 10px #304f9b22}
 .mode-btn.selected-mastered{background:#21834d;color:#fff;border-color:#21834d;box-shadow:0 3px 10px #21834d22}
-.voice-picker{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto 4px;max-width:560px;padding:11px;border:1px solid #e5e9f2;border-radius:12px;background:#f8faff}
-.voice-picker label{font-size:13px;color:#59657c}.voice-picker select{max-width:100%;min-width:180px;flex:1;padding:8px;border:1px solid #d8deea;border-radius:8px;background:#fff;color:#26324a;font:inherit;font-size:13px}
-.voice-picker button{padding:8px 11px;font-size:13px}.voice-picker #voiceInfo{flex-basis:100%;text-align:center;margin:0;font-size:12px}
 #study{position:relative;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
 #study.feedback-pausing .word{transition:transform .25s ease,color .25s ease,text-shadow .25s ease}
 #study.feedback-pausing .streak-dot.filled{box-shadow:0 0 0 4px #35a96a26;transform:scale(1.13)}
@@ -169,14 +166,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <button type="button" id="ukSlow">慢速播放</button>
 </div>
 <audio id="dictAudio" preload="none"></audio>
-<div class="note center" id="audioStatus" role="status" aria-live="polite">优先使用英式词典音频；缺失时使用设备语音。</div>
-<div class="voice-picker" aria-label="备用语音设置">
-  <label for="systemVoiceSelect">备用语音：</label>
-  <select id="systemVoiceSelect"><option value="">正在读取设备语音…</option></select>
-  <button type="button" id="testSystemVoice">试听</button>
-  <button type="button" id="refreshSystemVoices" title="重新读取设备语音">刷新</button>
-  <div class="note" id="voiceInfo">仅影响词典音频缺失或播放失败时使用的设备语音。</div>
-</div>
+<div class="note center" id="audioStatus" role="status" aria-live="polite">优先使用英式词典音频；缺失时使用设备英式语音。</div>
 <div class="note center" style="margin-top:8px">
 <label style="cursor:pointer"><input type="checkbox" id="autoSpeak"> 新单词出现时自动播放发音</label>
 <span style="margin-left:12px;color:#8791a5">｜点击单词也可随时重播</span>
@@ -387,49 +377,16 @@ let ukAudioCache={};
 try{ukAudioCache=JSON.parse(localStorage.getItem(UK_AUDIO_CACHE_KEY)||'{}')}catch{ukAudioCache={}}
 let lastAudioWord='';
 function saveUkAudioCache(){try{localStorage.setItem(UK_AUDIO_CACHE_KEY,JSON.stringify(ukAudioCache))}catch{}}
-const SYSTEM_VOICE_KEY='gre3000_system_voice_uri_v1';
-let selectedSystemVoiceURI=localStorage.getItem(SYSTEM_VOICE_KEY)||'';
-function getAvailableEnglishVoices(){
-  if(!('speechSynthesis' in window))return [];
-  return window.speechSynthesis.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang));
-}
 function getBritishVoice(){
   if(!('speechSynthesis' in window))return null;
   const voices=window.speechSynthesis.getVoices();
-  if(selectedSystemVoiceURI){
-    const selected=voices.find(v=>v.voiceURI===selectedSystemVoiceURI);
-    if(selected)return selected;
-  }
   const british=voices.filter(v=>/^en[-_]GB/i.test(v.lang));
-  if(!british.length)return voices.find(v=>/^en/i.test(v.lang))||null;
+  if(!british.length)return null;
+  // 优先匹配 Siri 英式语音；否则选择常见英式女声。
   const femaleName=/female|woman|girl|serena|kate|sophie|amy|emma|olivia|libby|sonia|hazel|martha|moira|fiona|victoria|tessa|google uk english female/i;
-  return british.find(v=>/siri/i.test(v.name))||british.find(v=>femaleName.test(v.name))||british[0];
-}
-function refreshSystemVoiceOptions(){
-  const select=$('systemVoiceSelect');
-  if(!select)return;
-  const voices=getAvailableEnglishVoices();
-  const previous=selectedSystemVoiceURI;
-  select.innerHTML='';
-  const automatic=document.createElement('option');
-  automatic.value='';
-  automatic.textContent='自动选择英式语音';
-  select.appendChild(automatic);
-  voices.forEach(v=>{
-    const option=document.createElement('option');
-    option.value=v.voiceURI;
-    option.textContent=v.name+'（'+v.lang+'）'+(v.default?' · 系统默认':'');
-    select.appendChild(option);
-  });
-  const exists=voices.some(v=>v.voiceURI===previous);
-  select.value=exists?previous:'';
-  if(previous&&!exists){
-    selectedSystemVoiceURI='';
-    try{localStorage.removeItem(SYSTEM_VOICE_KEY)}catch{}
-  }
-  $('voiceInfo').textContent=voices.length
-    ? '检测到 '+voices.length+' 个英语语音。选择后会保存，并用于备用发音。'
-    : '暂未读取到英语语音。请点“刷新”，或检查 iPad 设置中的英语语音是否已下载。';
+  return british.find(v=>/siri/i.test(v.name))||
+    british.find(v=>femaleName.test(v.name))||
+    british.find(v=>/^en[-_]GB$/i.test(v.lang))||british[0];
 }
 const LOCAL_AUDIO_ZIP='GRE3000_audio.zip';
 let localAudioZipPromise=null;
@@ -487,9 +444,9 @@ function fallbackBritishSpeech(word){
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(word);
   utterance.lang='en-GB';
-  utterance.rate=0.88;
+  utterance.rate=1.0;
   // 保留设备当前可用的英式语音与语速，轻微提高音高，减轻低沉感。
-  utterance.pitch=1.18;
+  utterance.pitch=1.28;
   const voice=getBritishVoice();
   if(voice)utterance.voice=voice;
   utterance.onstart=()=>setAudioStatus('正在播放设备语音。');
@@ -642,30 +599,6 @@ $('fastTrackToggle').onclick=()=>{
   $('fastTrackToggle').setAttribute('aria-expanded',String(opening));
 };
 document.querySelectorAll('[data-fast-track]').forEach(b=>b.onclick=()=>fastTrack(Number(b.dataset.fastTrack)));
-$('systemVoiceSelect').onchange=e=>{
-  selectedSystemVoiceURI=e.target.value;
-  try{if(selectedSystemVoiceURI)localStorage.setItem(SYSTEM_VOICE_KEY,selectedSystemVoiceURI);else localStorage.removeItem(SYSTEM_VOICE_KEY)}catch{}
-  const v=getAvailableEnglishVoices().find(x=>x.voiceURI===selectedSystemVoiceURI);
-  $('voiceInfo').textContent=v?'已选择：'+v.name+'（'+v.lang+'）。点击“试听”检查效果。':'已恢复自动选择英式语音。';
-};
-$('refreshSystemVoices').onclick=()=>{
-  if('speechSynthesis' in window)window.speechSynthesis.getVoices();
-  refreshSystemVoiceOptions();
-};
-$('testSystemVoice').onclick=()=>{
-  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){setAudioStatus('当前浏览器不支持系统语音。');return;}
-  const voice=getBritishVoice();
-  if(!voice){setAudioStatus('没有可用的英语系统语音，请先刷新语音列表。');return;}
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance('This is a test of your selected English voice.');
-  u.voice=voice;u.lang=voice.lang||'en-GB';u.rate=0.88;u.pitch=1.18;
-  u.onstart=()=>setAudioStatus('试听中：'+voice.name+'（'+voice.lang+'）');
-  u.onend=()=>setAudioStatus('试听完成：'+voice.name);
-  u.onerror=()=>setAudioStatus('试听失败。请检查设备音量或尝试其他语音。');
-  window.speechSynthesis.speak(u);
-};
-refreshSystemVoiceOptions();
-if('speechSynthesis' in window)window.speechSynthesis.onvoiceschanged=refreshSystemVoiceOptions;
 $('word').onclick=()=>speakWord('normal');
 $('ukPlay').onclick=()=>speakWord('normal');
 $('ukSlow').onclick=()=>speakWord('slow');
