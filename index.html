@@ -209,7 +209,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </details>
 </section>
 <section class="panel"><b>复习算法与数据</b>
-<p class="note">复习算法：待掌握词连续答对后的复习间隔依次为 6 → 18 → 32 → 120 → 500 → 2000 个其他词。第6次连续答对后，还必须距离上次复习至少24小时，且完成2000次其他单词判断，才会进入最后一轮复习；再次答对即达到第7次，毕业并转入熟练词板块，不再参与自动复习。待掌握词答错或选择“不记得”，连续答对次数归零，安排在其他6个词后重新复习。熟练词仅在主动复习板块出现；答错或选择“不记得”后降级回待掌握板块，重新从起点积累。复习间隔按其他单词的有效判断数量计算；最后一轮额外设有24小时最低时间间隔。</p>
+<p class="note">复习算法：待掌握词连续答对后的复习间隔依次为 18 → 32 → 120 → 500 → 1000 → 2000 个其他词。第6次连续答对后，还必须距离上次复习至少24小时，且完成2000次其他单词判断，才会进入最后一轮复习；再次答对即达到第7次，毕业并转入熟练词板块，不再参与自动复习。待掌握词答错或选择“不记得”，连续答对次数归零，安排在其他6个词后重新复习。熟练词仅在主动复习板块出现；答错或选择“不记得”后降级回待掌握板块，重新从起点积累。复习间隔按其他单词的有效判断数量计算；最后一轮额外设有24小时最低时间间隔。</p>
 <p class="note">词表来源：LER0ever/GRE-CN 仓库中的《再要你命3000》CSV。仓库说明该文本文件采用 BSD-3-Clause；词库释义沿用原文件，不代表对出版物版权状态的判断。请以个人学习为目的使用。</p>
 </section>
 </div>
@@ -219,7 +219,7 @@ const RAW='https://raw.githubusercontent.com/LER0ever/GRE-CN/master/L-GRE-%E8%AF
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 const addDays=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 let cards=[],queue=[],current=null,rate=null,seen=0,right=0,sessionTotal=0,currentIsRetry=false,responseStarted=0,responseMs=0,studyMode="active",studyFilter="high1400",transitionLocked=false,transitionTimer=null;
-let studyTick=0,reviewSequence=0,boardTicks={};
+let studyTick=0,reviewSequence=0,boardTicks={},forgotAlreadyScheduled=false;
 const SCHEDULER_KEY="gre3000_interval_scheduler_v1";
 function loadScheduler(){try{const s=JSON.parse(localStorage.getItem(SCHEDULER_KEY)||"{}");studyTick=Number(s.studyTick)||0;reviewSequence=Number(s.reviewSequence)||0;boardTicks=s.boardTicks||{}}catch{studyTick=0;reviewSequence=0;boardTicks={}};for(const b of ["high1400","equiv","threeK"])if(!Number.isFinite(boardTicks[b]))boardTicks[b]=studyTick}
 function saveScheduler(){localStorage.setItem(SCHEDULER_KEY,JSON.stringify({studyTick,reviewSequence,boardTicks}))}
@@ -359,7 +359,7 @@ function renderVocabularyOverview(){
 }
 
 function renderExamDashboard(){const high=cards.filter(c=>!c.isEquivUnit&&c.isHighFreq===true).length,threeK=cards.filter(c=>!c.isEquivUnit&&c.in3000===true&&c.isHighFreq!==true).length,equiv=cards.filter(c=>c.isEquivUnit===true).length;$("examHighCount").textContent=high;$("examThreeKCount").textContent=threeK;$("examEquivCount").textContent=equiv;$("examDataStatus").textContent=(high||threeK||equiv)?"整理词表已载入":"等待载入整理词表";document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter===studyFilter));const labels={high1400:"GRE 高频 1400",equiv:"六选二等价词",threeK:"3000 补充词库"};$("examFilterHint").textContent="当前学习范围："+labels[studyFilter]+"。三个板块的学习进度独立保存。"}
-const NORMAL_INTERVALS=[6,18,32,120,500,2000];
+const NORMAL_INTERVALS=[18,32,120,500,1000,2000];
 const MASTERY_THRESHOLD=7;
 const FINAL_RECALL_MIN_DELAY=24*60*60*1000;
 function cardBoard(c){return c.isEquivUnit?"equiv":(c.isHighFreq===true?"high1400":(c.in3000===true?"threeK":studyFilter))}
@@ -564,19 +564,24 @@ function show(id){['rateArea','accuracyArea','forgotArea','doneArea','emptyArea'
 function displayMeaning(c,targetId='meaning'){const root=$(targetId);root.innerHTML='';let cn=document.createElement('div');cn.textContent=c.meaning||'暂无中文释义';root.appendChild(cn);if(c.frequency){let freq=document.createElement('div');freq.className='frequency-note';freq.textContent='GRE考频：'+c.frequency+' 次';root.appendChild(freq)}if(c.gloss){let details=document.createElement('details');details.className='answer-extra';let summary=document.createElement('summary');summary.textContent='展开英文提示';let en=document.createElement('div');en.className='en';en.textContent=c.gloss;details.append(summary,en);root.appendChild(details)}if(c.equivWords){let details=document.createElement('details');details.className='answer-extra';let summary=document.createElement('summary');summary.textContent='展开六选二关联词（限共同义项语境）';let list=document.createElement('div');list.className='equiv-box';list.style.whiteSpace='pre-wrap';list.textContent=c.equivWords.split('；').map((w,i)=>{const meanings=(c.equivMeanings||'').split('；');return w+(meanings[i]?' —— '+meanings[i]:'')}).join('\\n');details.append(summary,list);root.appendChild(details)}}
 function begin(mode='active'){if(mode===false||mode==null)mode='active';if(!cards.length){alert('请先载入词表。');return}studyMode=mode;$('study').classList.toggle('mastered-mode',mode==='mastered');$('activeModeBtn').className='mode-btn'+(mode==='active'?' selected-active':'');$('masteredModeBtn').className='mode-btn'+(mode==='mastered'?' selected-mastered':'');const scoped=cards.filter(inStudyFilter);queue=mode==='mastered'?scoped.filter(c=>c.mastered===true):scoped.filter(c=>!c.mastered&&isNewCard(c));const due=mode==='active'?scoped.filter(isDueCard):[];sessionTotal=queue.length+due.length;seen=0;right=0;$('modeHint').textContent=mode==='mastered'?'主动巩固熟练词；答错会降级回待掌握。':'待掌握词连续答对7次后自动毕业。';if(!queue.length&&!due.length){$('word').textContent=mode==='mastered'?'熟练词板块暂时为空':'当前没有待学习或到期的单词';$('counter').textContent='本轮完成';$('emptyArea').querySelector('p').textContent=mode==='mastered'?'还没有毕业的熟练词。连续答对7次后会进入这里。':'目前没有未学词或到期复习词。';show('emptyArea');renderGame();return}next()}
 function advanceToNext(delay=0){if(transitionLocked)return;if(delay<=0){next();return;}transitionLocked=true;const panel=$('study');panel.classList.add('feedback-pausing');clearTimeout(transitionTimer);transitionTimer=setTimeout(()=>{transitionLocked=false;panel.classList.remove('feedback-pausing');next()},delay)}
-function next(){if(studyMode==='mastered'){current=queue.shift()||null;currentIsRetry=false;}else{const ready=cards.filter(c=>c!==current&&inStudyFilter(c)&&!c.mastered&&isDueCard(c)).sort((a,b)=>(a.dueAtCount-b.dueAtCount)||(a.dueOrder-b.dueOrder));if(ready.length){current=ready[0];currentIsRetry=!!current.recoveryMode;}else if(queue.length){current=queue.shift();currentIsRetry=!!current.recoveryMode;}}if(!current){$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent='已处理 '+seen+' 次';$('doneText').textContent=studyMode==='mastered'?'熟练词巩固完成：检查了 '+seen+' 个词，答对 '+right+' 个。答错的词已返回待掌握板块。':'本轮完成 '+seen+' 次判断，答对 '+right+' 次。达到连续答对7次的词会自动转入熟练词板块。';show('doneArea');stats();renderGame();return;}currentWasNew=isNewCard(current);document.querySelector('.fast-track-area').classList.toggle('hidden',studyMode==='mastered');rate=null;responseStarted=performance.now();$('word').textContent=current.displayWord||current.word;$('phonetic').textContent=current.isEquivUnit?'六选二等价词组':(current.phonetic||'');$('counter').textContent=studyMode==='mastered'?'熟练词巩固｜本轮剩余 '+(queue.length+1):'本轮判断 '+(seen+1)+' 次｜待复习 '+pendingRecoveryCount();renderConsecutiveCorrect();show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
+function next(){forgotAlreadyScheduled=false;if(studyMode==='mastered'){current=queue.shift()||null;currentIsRetry=false;}else{const ready=cards.filter(c=>c!==current&&inStudyFilter(c)&&!c.mastered&&isDueCard(c)).sort((a,b)=>(a.dueAtCount-b.dueAtCount)||(a.dueOrder-b.dueOrder));if(ready.length){current=ready[0];currentIsRetry=!!current.recoveryMode;}else if(queue.length){current=queue.shift();currentIsRetry=!!current.recoveryMode;}}if(!current){$('word').textContent='本轮结束';$('phonetic').textContent='';$('counter').textContent='已处理 '+seen+' 次';$('doneText').textContent=studyMode==='mastered'?'熟练词巩固完成：检查了 '+seen+' 个词，答对 '+right+' 个。答错的词已返回待掌握板块。':'本轮完成 '+seen+' 次判断，答对 '+right+' 次。达到连续答对7次的词会自动转入熟练词板块。';show('doneArea');stats();renderGame();return;}currentWasNew=isNewCard(current);document.querySelector('.fast-track-area').classList.toggle('hidden',studyMode==='mastered');rate=null;responseStarted=performance.now();$('word').textContent=current.displayWord||current.word;$('phonetic').textContent=current.isEquivUnit?'六选二等价词组':(current.phonetic||'');$('counter').textContent=studyMode==='mastered'?'熟练词巩固｜本轮剩余 '+(queue.length+1):'本轮判断 '+(seen+1)+' 次｜待复习 '+pendingRecoveryCount();renderConsecutiveCorrect();show('rateArea');if($('autoSpeak').checked){setTimeout(()=>speakWord('normal'),120)}}
 function reveal(r){
   rate=r;responseMs=Math.max(0,performance.now()-responseStarted);current.lastResponseMs=Math.round(responseMs);
   displayMeaning(current,'meaning');displayMeaning(current,'forgotMeaning');$('forgotArea').querySelector('.status').textContent=studyMode==='mastered'?'已标记为不记得，继续后将降级回待掌握板块。':'已记录为“不记得”，本轮稍后会再出现一次。';
   if(r==='不记得'){
-    if(studyMode!=='mastered'){current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.lapses=(current.lapses||0)+1;current.retryPending=false;}renderConsecutiveCorrect();
+    // “不记得”本身就是一次有效判断：立即推进计数、安排6词后复习并持久化，
+    // 避免用户在释义显示后刷新页面导致重置进度丢失。
+    advanceStudyTick();
+    if(studyMode==='mastered'){demoteMasteredCard(current);scheduleInterval(current,6);}
+    else{current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.lapses=(current.lapses||0)+1;current.retryPending=false;scheduleInterval(current,6);}
+    forgotAlreadyScheduled=true;persist();stats();renderConsecutiveCorrect();
     playUiSound('incorrect');
     show('forgotArea');
   }else show('accuracyArea');
   // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
   if(feedbackSetting('revealSpeak'))speakWord('normal');
 }
-function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;recordGraduation(current.word);}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 500 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?1550:0)}
+function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;recordGraduation(current.word);}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 1000 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?1550:0)}
 function demoteMasteredCard(c){c.mastered=false;c.stage=0;c.consecutiveCorrect=0;c.dueAtCount=null;delete c.dueAtTime;c.dueOrder=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;c.lapses=(c.lapses||0)+1;}
 function judge(ok){if(transitionLocked)return;seen++;let wasNew=currentWasNew,graduatedNow=false;showAnswerFeedback(ok);advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;graduatedNow=true;recordGraduation(current.word);}else{current.mastered=false;const finalCheck=current.consecutiveCorrect===6;scheduleInterval(current,NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1],finalCheck?FINAL_RECALL_MIN_DELAY:0);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}renderConsecutiveCorrect();if(graduatedNow)celebrateGraduation();else playUiSound(ok?'correct':'incorrect');addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();advanceToNext(graduatedNow?1550:0)}
 $('fastTrackToggle').onclick=()=>{
@@ -599,7 +604,7 @@ applyFeedbackSettings();
 setAutoSpeak(localStorage.getItem(AUTO_SPEAK_KEY)==='1');
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>reveal(b.dataset.rate));
 document.querySelectorAll('[data-correct]').forEach(b=>b.onclick=()=>judge(b.dataset.correct==='yes'));
-$('nextForgot').onclick=()=>{if(transitionLocked)return;seen++;advanceStudyTick();if(studyMode==='mastered'){demoteMasteredCard(current);scheduleInterval(current,6);}else{current.consecutiveCorrect=0;current.stage=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}addXP(1);recordActivity(currentWasNew);persist();stats();renderGame();advanceToNext(0)};
+$('nextForgot').onclick=()=>{if(transitionLocked)return;seen++;if(!forgotAlreadyScheduled){advanceStudyTick();if(studyMode==='mastered'){demoteMasteredCard(current);scheduleInterval(current,6);}else{current.consecutiveCorrect=0;current.stage=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}}forgotAlreadyScheduled=false;addXP(1);recordActivity(currentWasNew);persist();stats();renderGame();advanceToNext(0)};
 $('restart').onclick=()=>begin(studyMode);$('allNew').onclick=()=>begin('active');$('activeModeBtn').onclick=()=>begin('active');$('masteredModeBtn').onclick=()=>begin('mastered');
 async function loadExamCsvText(csvText){
 const rows=parseCSV(csvText);const headers=rows.shift().map((x,i)=>i===0?x.replace(/^\\uFEFF/,'').trim():x.trim());const ix=k=>headers.indexOf(k);const get=(r,k)=>{const i=ix(k);return i>=0?(r[i]||'').trim():''};
@@ -668,6 +673,36 @@ if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v3_migrated')){
   });
   persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v3_migrated','1');
 }
-if(!localStorage.getItem(SCHEDULER_KEY+'__mastered_board_v1')){cards.forEach(c=>{const st=Math.max(Number(c.consecutiveCorrect)||0,Number(c.stage)||0);if(c.mastered===true||st>=MASTERY_THRESHOLD){c.mastered=true;c.stage=Math.max(MASTERY_THRESHOLD,st);c.consecutiveCorrect=Math.max(MASTERY_THRESHOLD,Number(c.consecutiveCorrect)||0);c.dueAtCount=null;c.dueOrder=0;}else c.mastered=false;});persist();localStorage.setItem(SCHEDULER_KEY+'__mastered_board_v1','1');}if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v4_migrated')){const OLD_INTERVALS=[6,18,32,55,90,145,230,360,550,820,1200,1800];cards.forEach(c=>{if(c.mastered||isNewCard(c))return;const streak=Math.max(0,Number(c.consecutiveCorrect)||0);if(streak>=MASTERY_THRESHOLD){c.mastered=true;c.dueAtCount=null;c.dueOrder=0;return;}const idx=Math.max(0,Math.min(streak,OLD_INTERVALS.length)-1);const oldInterval=streak?OLD_INTERVALS[idx]:6;const newInterval=streak?NORMAL_INTERVALS[idx]:6;const oldDue=Number(c.dueAtCount);if(Number.isFinite(oldDue)&&oldDue<=studyTick){c.dueAtCount=oldDue;}else if(Number.isFinite(oldDue)){const remaining=Math.max(1,oldDue-studyTick);c.dueAtCount=studyTick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));}else{c.dueAtCount=studyTick+newInterval;}c.stage=Math.min(NORMAL_INTERVALS.length,streak);c.dueOrder=++reviewSequence;});persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v4_migrated','1');}if(!localStorage.getItem(SCHEDULER_KEY+'__final_recall_v1_migrated')){cards.forEach(c=>{if(c.mastered||isNewCard(c))return;const streak=Math.max(0,Number(c.consecutiveCorrect)||0);if(streak>=6&&streak<MASTERY_THRESHOLD){c.dueAtCount=studyTick+2000;c.dueAtTime=Date.now()+FINAL_RECALL_MIN_DELAY;c.dueOrder=++reviewSequence;}});persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__final_recall_v1_migrated','1');}
+if(!localStorage.getItem(SCHEDULER_KEY+'__mastered_board_v1')){cards.forEach(c=>{const st=Math.max(Number(c.consecutiveCorrect)||0,Number(c.stage)||0);if(c.mastered===true||st>=MASTERY_THRESHOLD){c.mastered=true;c.stage=Math.max(MASTERY_THRESHOLD,st);c.consecutiveCorrect=Math.max(MASTERY_THRESHOLD,Number(c.consecutiveCorrect)||0);c.dueAtCount=null;c.dueOrder=0;}else c.mastered=false;});persist();localStorage.setItem(SCHEDULER_KEY+'__mastered_board_v1','1');}const hadCurveV4Migration=localStorage.getItem(SCHEDULER_KEY+'__curve_v4_migrated')==='1';if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v4_migrated')){const OLD_INTERVALS=[6,18,32,55,90,145,230,360,550,820,1200,1800];cards.forEach(c=>{if(c.mastered||isNewCard(c))return;const streak=Math.max(0,Number(c.consecutiveCorrect)||0);if(streak>=MASTERY_THRESHOLD){c.mastered=true;c.dueAtCount=null;c.dueOrder=0;return;}const idx=Math.max(0,Math.min(streak,OLD_INTERVALS.length)-1);const oldInterval=streak?OLD_INTERVALS[idx]:6;const newInterval=streak?NORMAL_INTERVALS[idx]:6;const oldDue=Number(c.dueAtCount);if(Number.isFinite(oldDue)&&oldDue<=studyTick){c.dueAtCount=oldDue;}else if(Number.isFinite(oldDue)){const remaining=Math.max(1,oldDue-studyTick);c.dueAtCount=studyTick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));}else{c.dueAtCount=studyTick+newInterval;}c.stage=Math.min(NORMAL_INTERVALS.length,streak);c.dueOrder=++reviewSequence;});persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__curve_v4_migrated','1');}if(!localStorage.getItem(SCHEDULER_KEY+'__final_recall_v1_migrated')){cards.forEach(c=>{if(c.mastered||isNewCard(c))return;const streak=Math.max(0,Number(c.consecutiveCorrect)||0);if(streak>=6&&streak<MASTERY_THRESHOLD){c.dueAtCount=studyTick+2000;c.dueAtTime=Date.now()+FINAL_RECALL_MIN_DELAY;c.dueOrder=++reviewSequence;}});persist();saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__final_recall_v1_migrated','1');}
+if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v5_migrated')){
+  // v4版本的间隔为6/18/32/120/500/2000；将尚未到期的剩余间隔
+  // 按新曲线比例调整。计数必须使用每张卡所属板块的tick，而非全局studyTick。
+  if(hadCurveV4Migration){
+    const PREVIOUS_INTERVALS=[6,18,32,120,500,2000];
+    cards.forEach(c=>{
+      if(c.mastered||isNewCard(c))return;
+      const streak=Math.max(0,Number(c.consecutiveCorrect)||0);
+      if(streak>=MASTERY_THRESHOLD){c.mastered=true;c.dueAtCount=null;c.dueOrder=0;delete c.dueAtTime;return;}
+      const idx=Math.max(0,Math.min(streak,PREVIOUS_INTERVALS.length)-1);
+      const oldInterval=streak?PREVIOUS_INTERVALS[idx]:6;
+      const newInterval=streak?NORMAL_INTERVALS[idx]:6;
+      const tick=cardTick(c);
+      const oldDue=Number(c.dueAtCount);
+      if(Number.isFinite(oldDue)&&oldDue<=tick){
+        // 已到期的词保持到期；24小时最终检查时间限制原样保留。
+        c.dueAtCount=oldDue;
+      }else if(Number.isFinite(oldDue)){
+        const remaining=Math.max(1,oldDue-tick);
+        c.dueAtCount=tick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));
+      }else{
+        c.dueAtCount=tick+newInterval;
+      }
+      c.stage=Math.min(NORMAL_INTERVALS.length,streak);
+      c.dueOrder=++reviewSequence;
+    });
+    persist();saveScheduler();
+  }
+  localStorage.setItem(SCHEDULER_KEY+'__curve_v5_migrated','1');
+}
 loadGame();stats();renderGame();$('word').textContent=cards.length?'选择上方板块开始学习':'点击上方按钮载入词表';
 </script></body></html>
