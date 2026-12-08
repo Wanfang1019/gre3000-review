@@ -380,7 +380,12 @@ function saveUkAudioCache(){try{localStorage.setItem(UK_AUDIO_CACHE_KEY,JSON.str
 function getBritishVoice(){
   if(!('speechSynthesis' in window))return null;
   const voices=window.speechSynthesis.getVoices();
-  return voices.find(v=>/^en-GB$/i.test(v.lang))||voices.find(v=>/^en_GB$/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||null;
+  const british=voices.filter(v=>/^en[-_]GB/i.test(v.lang));
+  if(!british.length)return null;
+  // 浏览器没有统一的 voice gender 字段，优先匹配常见英式女声名称。
+  const femaleName=/female|woman|girl|serena|kate|sophie|amy|emma|olivia|libby|sonia|hazel|martha|moira|fiona|victoria|tessa|google uk english female/i;
+  return british.find(v=>femaleName.test(v.name))||
+    british.find(v=>/^en[-_]GB$/i.test(v.lang))||british[0];
 }
 const LOCAL_AUDIO_ZIP='GRE3000_audio.zip';
 let localAudioZipPromise=null;
