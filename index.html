@@ -439,6 +439,8 @@ function fallbackBritishSpeech(word){
   const utterance=new SpeechSynthesisUtterance(word);
   utterance.lang='en-GB';
   utterance.rate=0.88;
+  // 保留设备当前可用的英式语音与语速，轻微提高音高，减轻低沉感。
+  utterance.pitch=1.18;
   const voice=getBritishVoice();
   if(voice)utterance.voice=voice;
   utterance.onstart=()=>setAudioStatus('正在播放设备语音。');
