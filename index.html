@@ -698,7 +698,7 @@ $('restart').onclick=()=>begin(studyMode);$('allNew').onclick=()=>begin(studyMod
 async function loadExamCsvText(csvText,equivCsvText=null){
 const rows=parseCSV(csvText);const headers=rows.shift().map((x,i)=>i===0?x.replace(/^\uFEFF/,'').trim():x.trim());const ix=k=>headers.indexOf(k);const get=(r,k)=>{const i=ix(k);return i>=0?(r[i]||'').trim():''};
 const required=['单词','释义','是否属于3000词库','是否属于1400词库'];if(required.some(k=>ix(k)<0))throw new Error('普通词库 CSV 缺少必要列');
-if(!equivCsvText){const response=await fetch('./data/gre-equivalents.csv?v=20261218',{cache:'no-store'});if(!response.ok)throw new Error('独立等价词词库载入失败：HTTP '+response.status);equivCsvText=await response.text();}
+if(!equivCsvText){const response=await fetch('./data/gre-equivalents.csv?v=20261219',{cache:'no-store'});if(!response.ok)throw new Error('独立等价词词库载入失败：HTTP '+response.status);equivCsvText=await response.text();}
 const previousCards=new Map(cards.filter(c=>!c.isEquivUnit).map(c=>[c.word.toLowerCase(),c]));const map=new Map();let added=0;
 for(const row of rows){const word=get(row,'单词');if(!word)continue;const key=word.toLowerCase();let c=map.get(key)||previousCards.get(key);if(!c){c={word,meaning:'',gloss:'',phonetic:'',stage:0,dueAtCount:null,dueOrder:0,right:0,lapses:0,consecutiveCorrect:0,mastered:false,recoveryMode:false,recoveryStage:0};added++}map.set(key,c);
 c.meaning=get(row,'释义')||c.meaning;c.in3000=get(row,'是否属于3000词库')==='是';c.isHighFreq=get(row,'是否属于1400词库')==='是';c.isEquiv=false;c.equivWords='';c.equivMeanings='';c.meaningSource=get(row,'释义来源');c.meaningStatus=get(row,'释义状态');c.frequency=get(row,'GRE考频(次)');
