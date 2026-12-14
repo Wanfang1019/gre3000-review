@@ -1,0 +1,908 @@
+﻿# AIGC={"AIGC":{"Label":"1","ContentProducer":"001191310104MAEBKFBW481[0001]","ProduceID":"CLAW-081c0c3e34854208a2151de3","ContentPropagator":"001191310104MAEBKFBW481[0001]","PropagateID":"CLAW-081c0c3e34854208a2151de3","ReservedCode1":"","ReservedCode2":""}}
+序号,任务,单词,等价词,汉语解释,等价词数
+1,第一天,mitigate,"abate, curtail, temper, ameliorate",缓和,4
+2,第一天,anomaly,aberration,异常,1
+3,第一天,quiescent,"abeyant, calm",不活跃的，静止的,2
+4,第一天,unprecedented,abnormal,前所未有的,1
+5,第一天,proliferate,abound,激增,1
+6,第一天,synoptic,abridged,概要的,1
+7,第一天,exonerate,absolve,免罪,1
+8,第一天,general,abstract,笼统的,1
+9,第一天,regular,abundant,常出现的,1
+10,第一天,misuse,abuse,误用,1
+11,第一天,acquiescence,accession,默许,1
+12,第一天,hail,acclaim,称赞,1
+13,第一天,consensus,accord,一致意见,1
+14,第一天,caustic,acerbic,尖刻的,1
+15,第一天,mordant,acerbic,尖刻的,1
+16,第一天,vitriolic,"acerbic, opprobrium",尖酸刻薄的,2
+17,第一天,realize,achieve,实现,1
+18,第一天,concede,acknowledge,承认,1
+19,第一天,accession,acquiescence,遵守,1
+20,第一天,flexibility,"adaptability, suppleness, malleability",灵活性，适应性,3
+21,第一天,proficient,adept,精通的,1
+22,第一天,disciple,adherent,信徒,1
+23,第一天,nimble,"adroit dexterous, skillful",敏捷的,2
+24,第一天,approbation,"adulation, commendation",赞同,2
+25,第一天,antagonistic,"adversarial, inimical",敌对的,2
+26,第一天,easygoing,affable,悠闲的,1
+27,第一天,kindred,affiliated,同类的，相似的,1
+28,第一天,opulent,affluent,富裕的,1
+29,第一天,exacerbate,aggravate,使恶化,1
+30,第一天,unsettle,"alarm, disconcert",使不安,2
+31,第一天,beneficence,altruism,慈善，善行,1
+32,第一天,benevolent,"altruistic, magnanimous",仁慈的,2
+33,第一天,wondrous,amazing,奇妙的,1
+34,第一天,equivocal,ambiguous,模棱两可的,1
+35,第一天,comparable,analogous,相似的,1
+36,第一天,galvanize,"animate, rouse",激励,2
+37,第一天,aberration,anomaly,异常,1
+38,第一天,irregularity,anomaly,异常,1
+39,第一天,obscure,"anonymous, opaque, obfuscate1.2. 3.",不出名的费解的 使费解,3
+40,第一天,adversarial,antagonistic,对立的,1
+41,第一天,inimical,"antagonistic, deleterious1.2.",有害的不友好的,2
+42,第一天,predate,"antedate, precede",早于,2
+43,第一天,archaic,"antediluvian, outdated",古老的,2
+44,第一天,foresee,anticipate,预见,1
+45,第一天,prefigure,anticipate,预示,1
+46,第一天,indifferent,apathy,冷漠,1
+47,第一天,palatable,appetizing,好吃的,1
+48,第一天,extol,applaud,赞扬,1
+49,第一天,fitting,apposite,适合的,1
+50,第一天,commendation,approbation,称赞,1
+51,第一天,adulation,"approbation, sycophant",谄媚,2
+52,第一天,pilfer,appropriate,偷窃,1
+53,第一天,antediluvian,archaic,过时的,1
+54,第一天,laborious,arduous,勤劳的,1
+55,第一天,taxing,arduous,费劲的,1
+56,第一天,hubris,arrogance,傲慢自大的,1
+57,第一天,specious,"artificial, forged, fabricated, spurious",虚假的,4
+58,第一天,spurious,"artificial, implausible",虚假的,2
+59,第一天,simplicity,artlessness,简单，简朴,1
+60,第一天,slur,aspersion,贬低,1
+61,第一天,maintain,assert,断言,1
+62,第一天,expansion,"augmentation, burgeoning",扩张，增长,2
+63,第一天,favorable,auspicious,有利的,1
+64,第一天,propitious,auspicious,吉利的,1
+65,第一天,spartan,austere,朴素的,1
+66,第一天,abstemious,"austere, moderate",有节制的,2
+67,第一天,reflexive,automatic,本能的，无意识的,1
+68,第一天,rapacious,avaricious,贪婪的,1
+69,第一天,ungainly,awkward,笨拙的，不优雅的,1
+70,第一天,stale,banal,陈旧的，厌倦的,1
+71,第一天,raillery,banter,开玩笑,1
+72,第一天,untenable,baseless,站不住脚的,1
+73,第一天,indebted,beholden,感激的,1
+74,第一天,mask,belie,掩饰,1
+75,第一天,boon,"benefit, windfall",好处，恩惠,2
+76,第一天,altruistic,benevolent,无私的,1
+77,第一天,signify,betoken,表明,1
+78,第一天,orientation,bias,目标，态度,1
+79,第一天,unimpeachable,blameless,毋庸置疑的,1
+80,第一天,insipid,bland,枯燥乏味的,1
+81,第一天,brandish,boast,炫耀,1
+82,第一天,buttress,bolster,支持,1
+83,第一天,appropriate,borrow,挪用,1
+84,第一天,boast,brandish,吹嘘，自夸,1
+85,第一天,economy,brevity,节约,1
+86,第一天,splendor,brilliance,华丽，显赫,1
+87,第一天,tolerate,brook,容许,1
+88,第一天,pastoral,bucolic,乡村的,1
+89,第一天,nascent,"budding, unformed",刚出现的,2
+90,第一天,insulated from,buffered against…,与隔绝,1
+91,第一天,onerous,burdensome,繁重的,1
+92,第一天,no-nonsense,businesslike,严肃的，高效干练的,1
+93,第一天,bolster,"buttress, prop up",支持,2
+94,第一天,circumvent,"bypass, sidestep, skirt",避开,3
+95,第一天,deliberate,calculated,故意的,1
+96,第一天,heartless,callous,残酷的,1
+97,第一天,solidarity,camaraderie,团结,1
+98,第一天,mimic,"camouflage, replicate1.2.…",模仿和相似,2
+99,第一天,formulaic,canned,老套的，公式化的,1
+100,第一天,deft,canny,灵巧的,1
+101,第一天,shrewd,"canny, artful",精明的,2
+102,第一天,arbitrary,capricious,随意的，武断的,1
+103,第一天,whimsical,capricious,难以预测的,1
+104,第一天,impulsive,"capricious, hasty",冲动的,2
+105,第一天,secure,"capture, earn",获得,2
+106,第一天,vigilant,careful,警惕的,1
+107,第一天,chastise,castigate,严厉批评,1
+108,第一天,shriek,caterwaul,尖叫,1
+109,第一天,relinquish,cede,放弃,1
+110,第一天,dispatch,celerity,迅速,1
+111,第一天,disapprobation,censure,谴责,1
+112,第一天,defend,champion…,为做辩护,1
+113,第一天,espouse,"champion, advocate, defend",拥护,3
+114,第一天,allure,charm,引诱,1
+115,第一天,castigate,chastise,严厉批评,1
+116,第一天,stem,check,阻止,1
+117,第一天,prudent,"circumspect, provident",审慎的,2
+118,第一天,contingent,circumstantial,取决于,1
+119,第一天,sidestep,circumvent,回避,1
+120,第一天,bypass,"circumvent, skirt",避开,2
+121,第一天,comity,civility,友谊,1
+122,第一天,covert,clandestine,秘密的,1
+123,第一天,archetypical,classic,典型的,1
+124,第一天,orderly,coherent,有秩序的,1
+125,第一天,immense,colossal,巨大的,1
+126,第一天,meld,combine,混合,1
+127,第一天,civility,comity,礼貌,1
+128,第一天,equivalent,commensurate,相同的，等价的,1
+129,第一天,unremarkable,commonplace,普通的,1
+130,第一天,analogous,comparable,类似的,1
+131,第一天,offset,compensate,补偿，抵消,1
+132,第一天,placidity,complacency,满足，平和,1
+133,第一天,tractable,compliant,驯服的，温顺的,1
+134,第一天,knotty,complicated,复杂的，棘手的,1
+135,第一天,acknowledge,concede,承认,1
+136,第一天,plausible,conceivable1.2. ),真实的看似真实 （但实际虚假,1
+137,第一天,decry,condemn,公开谴责,1
+138,第一天,meet,condign,合适的,1
+139,第一天,circumscribe,"confine, limit",限制,2
+140,第一天,hew to,conform to,遵守,1
+141,第一天,square with,…conform to,与一致,1
+142,第一天,flummox,confound,使困惑,1
+143,第一天,perplex,"confound, baffle",迷惑,2
+144,第一天,muddle,confuse..,使混乱,1
+145,第一天,speculation,conjecture,推测,1
+146,第一天,obtrusive,conspicuous,惹眼的,1
+147,第一天,prominent,"conspicuous, salient",显著的,2
+148,第一天,deter,constrain,阻止,1
+149,第一天,ponder,contemplate,深思熟虑,1
+150,第一天,competing,contending,竞争的,1
+151,第一天,discordance,contention,不一致,1
+152,第一天,controversial,contentious,有争议的,1
+153,第一天,circumstantial,contingent,依情况而定的,1
+154,第一天,dwindle,contract,逐渐减小，逐渐变小,1
+155,第一天,dichotomous,contradictory,矛盾的,1
+156,第一天,violate,contravene,违反,1
+157,第一天,contentious,controversial,好争议的,1
+158,第一天,riddle,"conundrum, enigma, puzzle",谜,3
+159,第一天,intricate,convoluted,错综复杂的,1
+160,第一天,tortuous,convoluted,冗长复杂的,1
+161,第一天,upheaval,convulsion,剧变,1
+162,第一天,deleterious,"counterproductive, detrimental, devastating, pernicious",有害的，有毒的,4
+163,第一天,clandestine,"covert, surreptitious",秘密的,2
+164,第一天,enviable,coveted,令人羡慕的,1
+165,第一天,cunning,crafty,狡猾的,1
+166,第一天,beget,create,产生,1
+167,第一天,disgruntle,crestfallen,使不高兴,1
+168,第一天,disintegrate,crumble,瓦解,1
+169,第一天,unwieldy,cumbersome,笨重的，难操作的,1
+170,第一天,perfunctory,"cursory, casual",敷衍的,2
+171,第一天,palliate,damp,减轻,1
+172,第一天,perilous,"dangerous, precarious",危险的,2
+173,第一天,dim,darken,使变暗,1
+174,第一天,formidable,daunting,可怕的,1
+175,第一天,modicum,dearth,少量,1
+176,第一天,paucity,dearth,不足,1
+177,第一天,deterioration,"decay, decline",恶化,2
+178,第一天,prophylactic,inhibitory,预防的,1
+179,第一天,overwhelming,irresistible,压倒性的，难抵抗的,1
+180,第一天,interested in,drawn to... GRE,对有兴趣,1
+181,第二天,unmistakable,decisive,毋庸置疑的，明显的,1
+182,第二天,senescence,decrepitude,衰老，老朽,1
+183,第二天,condemn,decry,谴责,1
+184,第二天,calumny,defamation,诽谤,1
+185,第二天,blemish,defect1.2.,玷污缺点，污点,1
+186,第二天,champion,"defend, espouse, support",支持,3
+187,第二天,proponent,"defender, champion",支持者,2
+188,第二天,scarce,deficient,缺乏的,1
+189,第二天,authoritative,"definitive, cogent",权威的,2
+190,第二天,soothe,deflate,使减少,1
+191,第二天,disregard,"defy, contempt",贬低,2
+192,第二天,counterproductive,deleterious,事与愿违的,1
+193,第二天,detrimental,deleterious,有害的,1
+194,第二天,relish,delight in,享受,1
+195,第二天,lambaste,denounce,严厉批评,1
+196,第二天,witless,dense,愚蠢的,1
+197,第二天,reprehensible,deplorable,应受谴责的,1
+198,第二天,detract,deprecate,贬低,1
+199,第二天,mockery,derision,嘲笑,1
+200,第二天,ridicule,derision,嘲弄,1
+201,第二天,abandon,"desert, relinquish",放弃,2
+202,第二天,annihilate,destroy,消灭，毁灭,1
+203,第二天,discern,"detect, discover",觉察，分辨,2
+204,第二天,constrain,deter,限制,1
+205,第二天,decay,deterioration,腐朽,1
+206,第二天,govern,determine,决定,1
+207,第二天,deprecatory,detracting,反对的,1
+208,第二天,guile,deviousness,奸诈,1
+209,第二天,identify,diagnose,确定,1
+210,第二天,rant,diatribe,严厉批评,1
+211,第二天,contradictory,dichotomous,矛盾的,1
+212,第二天,timid,diffident,胆怯的，羞怯的,1
+213,第二天,remiss,dilatory,懈怠的,1
+214,第二天,sluggish,"dilatory, listless",缓慢的,2
+215,第二天,industrious,diligent,勤奋的,1
+216,第二天,darken,dim,使变暗，使忧郁,1
+217,第二天,minuscule,diminutive,极小的,1
+218,第二天,calamity,disaster,灾难,1
+219,第二天,detect,discern,发现,1
+220,第二天,perceptible,discernible,可见的，可察觉的,1
+221,第二天,perspicacious,discernible,有洞察力的,1
+222,第二天,inconspicuous,discreet,低调的，不显眼的,1
+223,第二天,incongruity,discrepancy,矛盾,1
+224,第二天,isolated,discrete,分离的,1
+225,第二天,opprobrium,"disdain, vitriol",谴责，耻辱,2
+226,第二天,contemptuous,disdainful,轻蔑的,1
+227,第二天,dump,disgorge,排出,1
+228,第二天,crestfallen,disgruntled,不高兴的,1
+229,第二天,crumble,disintegrate,崩溃，破碎,1
+230,第二天,slight,"disparage, discount",贬低,2
+231,第二天,heterogeneous,"disparate, dissimilar",各种各样的,2
+232,第二天,analytical,dispassionate,善于分析的，冷静客 观的,1
+233,第二天,temperate,dispassionate,温和的，适度的,1
+234,第二天,celerity,dispatch,速度，迅速,1
+235,第二天,defy,"disregard, flout",蔑视,2
+236,第二天,duplicity,dissemblance,欺骗,1
+237,第二天,attenuate,"dissipate, mute",减弱，变稀,2
+238,第二天,untether,divorce,脱离,1
+239,第二天,dogmatic,"doctrinaire, rigid",武断的，教条主义的,2
+240,第二天,doctrinaire,dogmatic,教条主义的,1
+241,第二天,skepticism,doubt,怀疑,1
+242,第二天,extinguish,douse,熄灭，毁灭,1
+243,第二天,pacific,dovish,和平主义的,1
+244,第二天,spectacular,dramatic,壮观的,1
+245,第二天,elicit,draw out,引出,1
+246,第二天,tedious,"dreary, boring",单调乏味的,2
+247,第二天,humdrum,dull,单调的，乏味的,1
+248,第二天,disgorge,dump,排出,1
+249,第二天,dissemble,duplicity,伪装,1
+250,第二天,contract,dwindle,逐渐减少，逐渐变小,1
+251,第二天,keen,eager,渴望的,1
+252,第二天,affable,"easygoing, cordial, genteel",和蔼可亲的,3
+253,第二天,wane,"ebb, decline",衰落，减少，衰落期,2
+254,第二天,outdo,eclipse,超过,1
+255,第二天,pecuniary,economic,金钱的,1
+256,第二天,euphoria,ecstasy,狂喜,1
+257,第二天,democratic,egalitarian,平等主义的,1
+258,第二天,flagrant,egregious,明目张胆的,1
+259,第二天,chic,elegant,时髦的,1
+260,第二天,plaintive,elegiac,悲伤的,1
+261,第二天,draw,elicit,吸引,1
+262,第二天,extirpate,eliminate,根除,1
+263,第二天,put to rest,eliminated,排出,1
+264,第二天,cryptic,elusive,难解的,1
+265,第二天,slippery,elusive,难以抓住的，棘手的,1
+266,第二天,evasive,"elusive, equivocal",逃避的，闪烁其词的,2
+267,第二天,totemic,emblematic,象征的,1
+268,第二天,revision,emendation,修订,1
+269,第二天,effusive,emotional,溢于言表的，感情丰 富的,1
+270,第二天,imitate,"emulate, mimic",模仿,2
+271,第二天,captivate,enamor,迷住,1
+272,第二天,tribute,encomium,称赞，贡品,1
+273,第二天,polymath,encyclopedic,博学者,1
+274,第二天,exhaustive,"encyclopedic, comprehensive",全面的,2
+275,第二天,underwrite,endorse,签署,1
+276,第二天,sanction,"endorse, countenance",（经济）制裁，批准,2
+277,第二天,induce,engender,引起,1
+278,第二天,hone,enhance,磨砺，提升,1
+279,第二天,inferable from,entailed by…,能从推断的,1
+280,第二天,diverting,entertaining,有趣的,1
+281,第二天,supplicate,"entreat, solicit",恳求,2
+282,第二天,covet,envy,贪求,1
+283,第二天,short-lived,ephemeral,短暂的,1
+284,第二天,transitory,"ephemeral, evanescent",短暂的,2
+285,第二天,parity,equality,平等，相等,1
+286,第二天,wayward,"errant, unpredictable",任性的,2
+287,第二天,onetime,erstwhile,过去的,1
+288,第二天,learned,erudite,博学的,1
+289,第二天,shun,eschew,避免,1
+290,第二天,arcane,"Esoteric, recondite, abstruse",难懂的,3
+291,第二天,recondite,"esoteric, arcane, abstruse",晦涩难懂的,3
+292,第二天,abstruse,"esoteric, arcane, recondite",难理解的,3
+293,第二天,requisite,essential,必需的,1
+294,第二天,indispensable,"essential, crucial",不可或缺的,2
+295,第二天,lionize,eulogize…,崇拜，把视为名人,1
+296,第二天,ecstasy,euphoria,狂喜,1
+297,第二天,momentary,evanescent,短暂的,1
+298,第二天,impartial,"evenhanded, disinterested, fair, detachment",公正的,4
+299,第二天,patent,"evident, manifest",明显的,2
+300,第二天,aggravate,exacerbate,加剧,1
+301,第二天,demanding,exacting,苛求的,1
+302,第二天,prescriptive,exacting,指定的，规定的,1
+303,第二天,overstate,exaggerate,夸大,1
+304,第二天,hyperbole,exaggeration,夸大,1
+305,第二天,valorize,exalt,称赞,1
+306,第二天,irascible,exasperation,易怒的,1
+307,第二天,preternatural,exceptional,异乎寻常的,1
+308,第二天,intemperate,excessive,过度的,1
+309,第二天,sole,exclusive,仅有的,1
+310,第二天,crab,excoriate,抱怨,1
+311,第二天,indict,excoriate,控告,1
+312,第二天,wield,exert,行使，施加,1
+313,第二天,encyclopedic,"exhaustive, polymathic",广博的，全面的,2
+314,第二天,comprehensive,"exhaustive, sweeping, generic, inclusive",全面的,4
+315,第二天,pressing,"exigent, critical",紧迫的，重要的,2
+316,第二天,tenuous,exiguous,纤细的，脆弱的,1
+317,第二天,absolve,exonerate,免罪,1
+318,第二天,burgeon,"expand, flourish",迅速生长,2
+319,第二天,oust,"expel, banish",罢黜，驱逐，取代,2
+320,第二天,banish,"expel, oust",驱逐,2
+321,第二天,innovative,experimental,创新的,1
+322,第二天,attributed to,explained by,归因于,1
+323,第二天,augment,"extend, expand, enhance",增加,3
+324,第二天,douse,extinguish,熄灭,1
+325,第二天,eliminate,"extirpate, put to rest",消除，淘汰,2
+326,第二天,profligate,"extravagant, prodigal",挥霍的,2
+327,第二天,zealot,"extremist, ideologue",狂热者,2
+328,第二天,forge,fabricate,锻造，伪造,1
+329,第二天,expedite,facilitate,促使,1
+330,第二天,schism,factiousness,分裂,1
+331,第二天,objective,fair,客观的，公正的,1
+332,第二天,disinterested,"fair, impartial",公正的，没有兴趣的,2
+333,第二天,eminent,"famous, particular",杰出的，异乎寻常的,2
+334,第二天,shortcoming,fault,缺点,1
+335,第二天,enamor,"favor, captivate, hooked on",使迷惑,3
+336,第二天,auspicious,favorable,有望成功的,1
+337,第二天,debacle,fiasco,彻底失败,1
+338,第二天,volatile,"fickle, versatile, flighty, erratic, capricious",善变的,5
+339,第二天,erratic,"fickle, versatile, volatile, flighty, capricious",难以预测的,5
+340,第二天,impassioned,fiery,热情的,1
+341,第二天,apposite,"fitting, germane",合适的,2
+342,第二天,obsessed,fixated,着迷的,1
+343,第二天,egregious,flagrant,臭名昭著的,1
+344,第二天,wanting,flawed,有缺陷的,1
+345,第二天,supple,flexible,能适应的，灵活的， 柔韧的,1
+346,第二天,spurn,flout,拒绝,1
+347,第二天,precursor,forerunner,先驱,1
+348,第二天,avert,forestall,转移，防止,1
+349,第二天,stave off,forestall,延缓,1
+350,第二天,daunting,"formidable, sensational, forbidding",使人畏惧的,3
+351,第二天,canned,formulaic,无新意的,1
+352,第二天,adopt,foster,收养，采用,1
+353,第二天,spur,foster,激励,1
+354,第二天,bedrock,foundation,基础,1
+355,第二天,inception,foundation,开始,1
+356,第二天,restive,fractious,躁动不安的,1
+357,第二天,malfeasance,fraudulence,渎职,1
+358,第二天,genial,friendly,友善的,1
+359,第二天,utilitarian,functional,实用的,1
+360,第二天,interchangeable,fungible,可交换的,1
+361,第二天,dynamic,mutable,动态的，可变的,1
+362,第二天,levelheaded,sober GRE,头脑冷静的,1
+363,第三天,facilitate,further,促进，加快,1
+364,第三天,synthesis,fusion,合成，综合体,1
+365,第三天,pointless,futile,无意义的,1
+366,第三天,animate,"galvanize, rouse, inspire",有生命力的，激励， 推动,3
+367,第三天,loquacious,garrulous,健谈的,1
+368,第三天,reckon,gauge,认为，估计,1
+369,第三天,abstract,general,笼统的，抽象的，深 奥的，摘要，提取， 分散注意力,1
+370,第三天,inclusive,"generic, all-encompassing",全包括的，包括首尾 两项的,2
+371,第三天,seed,germ,播种，萌芽,1
+372,第三天,obtain,glean,获得,1
+373,第三天,cheerless,gloomy,阴郁的,1
+374,第三天,lugubrious,gloomy,悲伤的,1
+375,第三天,abundance,glut,大量,1
+376,第三天,surfeit,"glut, plethora",过量,2
+377,第三天,imperceptible,gradual,难以察觉的,1
+378,第三天,sociable,gregarious,好交际的,1
+379,第三天,unwarranted,groundless,无根据的,1
+380,第三天,devious,"guile, indirect",狡诈的，弯曲的,2
+381,第三天,acclaim,hail,称赞,1
+382,第三天,impede,hamper,阻碍,1
+383,第三天,impair,"hamstring, undermine, vitiate, compromise, undercut",损害,5
+384,第三天,helter-skelter,haphazard,杂乱的,1
+385,第三天,innocuous,"harmless, benign, inoffensive",无害的，无意冒犯的,3
+386,第三天,callous,heartless,冷酷无情的,1
+387,第三天,buoy,help,使振奋,1
+388,第三天,diversity,heterogeneity,多样性，差异化,1
+389,第三天,dissimilar,heterogeneous,不同的,1
+390,第三天,disparate,"heterogeneous, diverse, dissimilar, variant",不同的,4
+391,第三天,pedantic,hidebound,迂腐的,1
+392,第三天,stratified,hierarchical,形成阶层的，分层的,1
+393,第三天,stymie,hinder,阻碍,1
+394,第三天,inhibit,"hinder, bridle, suppress, constrain",抑制，禁止,4
+395,第三天,snag,hitch,障碍,1
+396,第三天,patchwork,hodgepodge,大杂烩,1
+397,第三天,welter,hodgepodge,混乱无序,1
+398,第三天,resemblance,homogeneity,相似,1
+399,第三天,enhance,hone,提高，改善,1
+400,第三天,venerate,"honor, respect",崇敬,2
+401,第三天,arrogant,hubristic,傲慢的,1
+402,第三天,exaggerate,"hyperbole, overrate",夸大,2
+403,第三天,mendacity,hypocrisy,不诚实,1
+404,第三天,heterodox,iconoclastic,异端的,1
+405,第三天,revolutionary,iconoclastic,反传统的,1
+406,第三天,quixotic,idealistic,不切实际的,1
+407,第三天,distinct,idiosyncratic,独特的,1
+408,第三天,dismiss,"ignore, neglect",忽视,2
+409,第三天,chimera,illusion,幻想,1
+410,第三天,quaff,imbibe,痛饮,1
+411,第三天,emulate,imitate,模仿，努力赶超,1
+412,第三天,colossal,immense,巨大的,1
+413,第三天,unbounded,"immoderate, expansive",无限的,2
+414,第三天,hamstring,impair,使无能为力,1
+415,第三天,vitiate,impair,损害,1
+416,第三天,compromise,"impair, concession",妥协，危害,2
+417,第三天,undermine,"impair, subvert, undercut",暗中破坏,3
+418,第三天,evenhanded,impartial,公平的,1
+419,第三天,neutrality,impartiality,中立,1
+420,第三天,fiery,impassioned,热烈的，暴躁的,1
+421,第三天,zealous,"impassioned, fervent, fiery, passionate",热情的，狂热的,4
+422,第三天,indigent,impecunious,贫穷的,1
+423,第三天,hamper,impede,阻碍,1
+424,第三天,indiscernible,imperceptible,难以理解的,1
+425,第三天,unyielding,implacable,不屈的,1
+426,第三天,hasty,"impulsive, rapid",匆忙的，草率的,2
+427,第三天,erroneous,inaccurate,错误的,1
+428,第三天,ominous,inauspicious,不祥的,1
+429,第三天,innate,inborn,天生的,1
+430,第三天,foundation,"inception, bedrock",创建，基础，根据,2
+431,第三天,acute,"incisive, severe",敏锐的，严峻的,2
+432,第三天,all-encompassing,inclusive,包罗万象的,1
+433,第三天,generic,inclusive,通用的,1
+434,第三天,inexplicable,incomprehensible,费解的,1
+435,第三天,discrepancy,incongruity,矛盾,1
+436,第三天,immaterial,inconsequential,不重要的,1
+437,第三天,trivial,"inconsequential, immaterial",不重要的,2
+438,第三天,mixed,inconsistent,混合的，矛盾的,1
+439,第三天,indubitable,incontrovertible,不容置疑的,1
+440,第三天,beholden,indebted…,欠人情的,1
+441,第三天,unseemly,indecorous,不得体的,1
+442,第三天,excoriate,"indict, crab",严厉指责,2
+443,第三天,impecunious,indigent,贫穷的,1
+444,第三天,circuitous,indirect,拐弯抹角的,1
+445,第三天,essential,"indispensable, foundational",完全必要的，基本的,2
+446,第三天,diligent,industrious,勤奋的,1
+447,第三天,incomprehensible,inexplicable,费解的,1
+448,第三天,surmise,infer,推测，猜测,1
+449,第三天,entailed by,inferable from,使需要，导致,1
+450,第三天,provocative,inflammatory,引发的，挑衅的,1
+451,第三天,intrinsic,inherent,本质的,1
+452,第三天,benign,"innocuous, anodyne",和善的,2
+453,第三天,experimental,innovative,实验的，创新的,1
+454,第三天,unfathomable,inscrutable,不能理解的,1
+455,第三天,uninformative,inscrutable,缺乏信息的,1
+456,第三天,negligible,"insignificant, inconsequential, trifling",微不足道的，不重要 的,3
+457,第三天,bland,insipid,乏味的，无动于衷的,1
+458,第三天,nonchalant,insouciant,冷漠的,1
+459,第三天,abet,instigate,支持，怂恿,1
+460,第三天,meager,"insufficient, paltry",缺乏的，瘦削的,2
+461,第三天,provincial,insular,狭隘的，省的,1
+462,第三天,readable,intelligible,清晰易懂的，可读性 强的,1
+463,第三天,fungible,interchangeable,可取代的,1
+464,第三天,interrelated,interdependent,互相联系的,1
+465,第三天,compelling,interesting,激发兴趣的，令人信 服的，强大的,1
+466,第三天,construe,interpret,诠释，分析,1
+467,第三天,interdependent,interrelated,互相依赖的,1
+468,第三天,scary,intimidating,令人害怕的,1
+469,第三天,stubborn,intractable,固执的，难除去的,1
+470,第三天,obdurate,"intransigent, fortitude",固执的,2
+471,第三天,convoluted,"intricate, tortuous",复杂难解的,2
+472,第三天,spontaneous,intuitive,自发的,1
+473,第三天,exasperation,irascibility,恼怒,1
+474,第三天,paradoxical,ironic,矛盾的,1
+475,第三天,extraneous,irrelevant,无关的,1
+476,第三天,vacillation,irresolution,犹豫不决的,1
+477,第三天,peripatetic,itinerant,巡回的,1
+478,第三天,impatient,keen,急切的,1
+479,第三天,complicated,knotty,复杂难懂的,1
+480,第三天,terse,"laconic, curt, taciturn, succinct",简短的,4
+481,第三天,taciturn,"laconic, terse, curt",沉默寡言的,3
+482,第三天,curt,"laconic, terse, taciturn",话少的，唐突无礼的,3
+483,第三天,denounce,lambast,谴责,1
+484,第三天,nonspecialist,layperson,非专业人士,1
+485,第三天,erudite,learned,博学的,1
+486,第三天,cede to,left to,让与,1
+487,第三天,slumberous,lethargic,昏睡的,1
+488,第三天,somnolent,lethargic,昏睡的，催眠的,1
+489,第三天,rejection,liberation from,拒绝，排斥,1
+490,第三天,bound,limit,界限,1
+491,第三天,confine,"limit, circumscribe",限制,2
+492,第三天,scant,limited,缺乏的,1
+493,第三天,pellucid,limpid,清晰的,1
+494,第三天,eulogize,lionize,赞美,1
+495,第三天,mutable,liquid,易变的,1
+496,第三天,tilt,list,倾斜，偏见,1
+497,第三天,perennial,"long-standing, constant",持久的,2
+498,第三天,garrulous,loquacious,喋喋不休的,1
+499,第三天,remunerative,lucrative,盈利的,1
+500,第三天,risible,ludicrous,可笑的,1
+501,第三天,gloomy,"lugubrious, cheerless",忧郁的,2
+502,第三天,respite,"lull, relief, break",喘息,3
+503,第三天,rampant,luxuriant,泛滥的，疯长的,1
+504,第三天,fraudulent,malfeasant,欺骗性的,1
+505,第三天,plastic,malleable,可塑的，做作的,1
+506,第三天,noisome,malodorous,令人讨厌的，恶臭的,1
+507,第三天,self-evident,manifest,不证自明的,1
+508,第三天,peripheral,"marginal, subsidiary",边缘的，补充的,2
+509,第三天,fringe,"marginal, peripheral",边缘,2
+510,第三天,belie,"mask, contradict… …",证明是错误的，掩 饰，与不符,2
+511,第三天,precocious,mature,早熟的,1
+512,第三天,nonconformist,maverick,不守成规者,1
+513,第三天,insufficient,meager,不充足的,1
+514,第三天,paltry,"meager, insufficient",很少的，无意义的,2
+515,第三天,condign,meet,适当的,1
+516,第三天,hypocrisy,"mendacity, insincerity",伪善,2
+517,第三天,showy,meretricious,虚有其表的，炫耀的,1
+518,第三天,painstaking,meticulous,煞费苦心的,1
+519,第三天,thorough,meticulous,周密的，彻底的,1
+520,第三天,exactitude,meticulousness,精确性,1
+521,第三天,trifling,minimal,微不足道的,1
+522,第三天,diminutive,minuscule,极小的,1
+523,第三天,trepidation,"misgiving, apprehension",不安,2
+524,第三天,abuse,misuse,虐待，误用，恶习,1
+525,第三天,abate,mitigate,减弱,1
+526,第三天,alleviate,mitigate,减轻,1
+527,第三天,curtail,mitigate,缩减,1
+528,第三天,inconsistent,"mixed, erratic",不一致的，矛盾的,2
+529,第三天,derision,mockery,嘲笑,1
+530,第三天,rebuke,mockery,指责,1
+531,第三天,exemplary,model,楷模的，典型的,1
+532,第三天,paradigm,model,模板，典范,1
+533,第三天,unostentatious,modest,不夸耀的,1
+534,第三天,unassuming,"modest, humble",谦逊的,2
+535,第三天,humility,modesty,谦逊,1
+536,第三天,temper,"modulate, mitigate, neutralize",缓和,3
+537,第三天,evanescent,momentary,短暂的,1
+538,第三天,fleeting,momentary,短暂的,1
+539,第三天,acerbic,"mordant, vitriolic, caustic, cutting, scathing",尖刻的,5
+540,第三天,confused,muddled,迷惑的,1
+541,第三天,ambiguous,mute,模棱两可的,1
+542,第三天,fraud,duplicity,欺诈,1
+543,第三天,hauteur,superciliousness GRE,傲慢,1
+544,第四天,budding,nascent,萌芽期的,1
+545,第四天,endemic,"native, domestic, indigenous",地方性的,3
+546,第四天,vague,nebulous,模糊的，不确定的,1
+547,第四天,forsake,neglect,抛弃,1
+548,第四天,dexterous,nimble,机敏的,1
+549,第四天,adroit,"nimble, dexterous, deft, acumen",精明的，灵巧的,4
+550,第四天,businesslike,no-nonsense,高效率的,1
+551,第四天,malodorous,noisome,难闻的,1
+552,第四天,maverick,nonconformist,特立独行的人,1
+553,第四天,unexceptional,nondescript,普通的,1
+554,第四天,layperson,nonspecialist,门外汉,1
+555,第四天,original,novel,原创的，新颖的,1
+556,第四天,unexampled,novel,前所未有的,1
+557,第四天,tyro,"novice, neophyte",新手,2
+558,第四天,occult,numinous,神秘的,1
+559,第四天,intransigent,"obdurate, resolute",不妥协的,2
+560,第四天,fairness,objectivity,公平,1
+561,第四天,anonymous,obscure,无名的，匿名的，无 个性的,1
+562,第四天,opaque,"obscure, inaccessible",不透明的，难懂的,2
+563,第四天,obfuscate,"obscure, mystify",混淆，使迷惑,2
+564,第四天,sycophantic,"obsequious, adulating",谄媚的,2
+565,第四天,fixated,obsessed,过分迷恋的,1
+566,第四天,fusty,"obsolete, outmoded",霉臭的，守旧的,2
+567,第四天,glean,obtain,搜集，获取,1
+568,第四天,conspicuous,"obtrusive, prominent, salient, remarkable",显眼的,4
+569,第四天,displace,obviate,取代，迫使离开,1
+570,第四天,sporadic,"occasional, fitful",零星的,2
+571,第四天,numinous,occult,神圣的，超自然的， 神秘的,1
+572,第四天,universal,"omnipresent, ubiquitous",广泛的，普遍适用的， 无处不在的,2
+573,第四天,ubiquitous,"omnipresent, universal",无处不在的,2
+574,第四天,burdensome,onerous,繁重的,1
+575,第四天,erstwhile,onetime,过去的,1
+576,第四天,inaccessible,"opaque, insurmountable",难以到达的，难以理 解的,2
+577,第四天,timely,opportune,适时的,1
+578,第四天,disdain,"opprobrium, contempt",鄙视,2
+579,第四天,sanguine,optimistic,乐观的,1
+580,第四天,stability,order,稳定,1
+581,第四天,coherent,orderly,连贯的，条理清楚的,1
+582,第四天,provenance,origin,起源,1
+583,第四天,unconventional,original,非传统的,1
+584,第四天,novel,"original, unexampled, unprecedented",新颖的,3
+585,第四天,generate,originate,产生,1
+586,第四天,waver,oscillate,摇摆,1
+587,第四天,expel,oust,开除，驱逐,1
+588,第四天,eclipse,outdo,衰退，使不重要，胜 过,1
+589,第四天,overshadow,"outlast, obscure",超越,2
+590,第四天,obsolete,"outmoded, fusty",废弃的，老式的,2
+591,第四天,belabor,overemphasize,过分强调，抨击,1
+592,第四天,dovish,pacific,和平主义的,1
+593,第四天,damp,palliate,使减弱,1
+594,第四天,cure-all,panacea,万灵药,1
+595,第四天,remedy,panacea,治疗药物，改进措施， 纠正，弥补,1
+596,第四天,ironic,paradoxical,讽刺的,1
+597,第四天,counterpart,"parallel, correlative",对应的人或物,2
+598,第四天,stingy,parsimonious,吝啬的，微小的,1
+599,第四天,minutiae,particular,细节,1
+600,第四天,inert,"passive, dormant",迟钝的，呆滞的,2
+601,第四天,apathy,passivity,冷漠,1
+602,第四天,bucolic,pastoral,乡村的,1
+603,第四天,hodgepodge,"patchwork, welter, pastiche",大杂烩,3
+604,第四天,vacuous,paucity,空洞的,1
+605,第四天,dearth,"paucity, modicum",缺乏,2
+606,第四天,economic,pecuniary,有利可图的,1
+607,第四天,limpid,pellucid,清晰的,1
+608,第四天,indigence,penury,贫穷,1
+609,第四天,faultless,perfect,无可挑剔的,1
+610,第四天,cursory,"perfunctory, casual, fleeting",草率的,3
+611,第四天,precarious,perilous,危险的，不稳固的,1
+612,第四天,itinerant,peripatetic,流动的，巡回的,1
+613,第四天,marginal,peripheral,不重要的，边缘的,1
+614,第四天,porous,permeable,多孔的，能渗透的,1
+615,第四天,confound,"perplex, flummox, resist1.2.",使迷惑挫败,3
+616,第四天,enigmatic,perplexing,神秘难懂的,1
+617,第四天,durability,persistence,持久,1
+618,第四天,commonplace,pervasive,常见，陈词滥调,1
+619,第四天,conciliatory,placatory,愿意和解的,1
+620,第四天,elegiac,plaintive,哀悼的,1
+621,第四天,malleable,plastic,可塑的，易变的,1
+622,第四天,conceivable,plausible,可想象的,1
+623,第四天,gratify,please,使满足，使高兴,1
+624,第四天,futile,pointless,无用的,1
+625,第四天,contemplate,ponder,深入思考,1
+626,第四天,permeable,porous,可渗透的,1
+627,第四天,presage,portend,预示,1
+628,第四天,didactic,preachy,说教的,1
+629,第四天,sanctimonious,"preachy, didactic",假装（比别人）圣洁 的,2
+630,第四天,impetuous,precipitate,鲁莽的,1
+631,第四天,rule out,preclude,排除,1
+632,第四天,prejudice,preconception,偏见，先入之见,1
+633,第四天,forerunner,precursor,先驱，预兆,1
+634,第四天,precede,"predate, antedate…",比先发生,2
+635,第四天,portend,"predict, presage",预言,2
+636,第四天,proclivity,"predilection, affinity",倾向，嗜好,2
+637,第四天,anticipate,"prefigure, foresee",预期，先于某人做某 事,2
+638,第四天,preconception,prejudice,先入之见,1
+639,第四天,prophetic,prescient,有预见的,1
+640,第四天,exacting,"prescriptive, rigorous, demanding",严格的,3
+641,第四天,safeguard,preserve,保卫,1
+642,第四天,exigent,pressing,迫切的,1
+643,第四天,exceptional,"preternatural, rare",不同寻常的，杰出的,2
+644,第四天,preclude,"prevent, rule out",排除，防止,2
+645,第四天,rudimentary,"primitive, sketchy, embryonic, sketchy, elemental",基本的，未完全发布 的,5
+646,第四天,unblemished,pristine,暂新的，清白的,1
+647,第四天,profess,proclaim,公开宣称，信奉,1
+648,第四天,predilection,"proclivity, preference",偏爱,2
+649,第四天,voracious,"prodigious, insatiable",贪吃的，贪得无厌的,2
+650,第四天,proclaim,profess,宣布，表明,1
+651,第四天,trenchant,"profound, incisive",有力的，有效的,2
+652,第四天,wealth,profusion,财富，大量,1
+653,第四天,abound,proliferate,充满,1
+654,第四天,verbose,"prolix, long-winded",啰嗦的,2
+655,第四天,prescient,prophetic,有预知能力的,1
+656,第四天,commensurate,proportionate,相称的,1
+657,第四天,versatile,"protean, fickle, volatile, flighty, erratic, capricious",多才多艺的，多功能 的,6
+658,第四天,parochial,provincial,狭隘的,1
+659,第四天,insular,"provincial, private",狭隘的,2
+660,第四天,inflammatory,provocative,煽动性的,1
+661,第四天,circumspect,"prudent, chary, cautious",谨慎的,3
+662,第四天,belligerent,pugnacious,好战的,1
+663,第四天,truculent,"pugnacious, bellicose, combative, aggressive",好斗的,4
+664,第四天,design,purposefulness,故意，设计,1
+665,第四天,elude,puzzle…,避开，不能被理解,1
+666,第四天,imbibe,quaff,饮酒，吸收，接受,1
+667,第四天,abeyance,quiescence,中止,1
+668,第四天,idealistic,quixotic,空想的,1
+669,第四天,banter,raillery,打趣,1
+670,第四天,luxuriant,rampant,茂盛的，丰富的,1
+671,第四天,haphazard,"random, helter-skelter",随意的,2
+672,第四天,diatribe,rant,抨击,1
+673,第四天,avaricious,rapacious,贪婪的,1
+674,第四天,reconciliation,rapprochement,和解,1
+675,第四天,intelligible,readable,可理解的,1
+676,第四天,verisimilitude,realism,逼真,1
+677,第四天,pragmatic,realistic,务实的,1
+678,第四天,repudiate,recant…,拒绝承认，与断绝 关系,1
+679,第四天,undogmatic,receptive,能容纳的，不教条的,1
+680,第四天,gauge,reckon,估计，判断，衡量仪 器,1
+681,第四天,shrink,recoil,退缩，回避，缩小， 减少,1
+682,第四天,rapprochement,reconciliation,和解,1
+683,第四天,esoteric,"recondite, arcane, abstruse",深奥难懂的,3
+684,第四天,rehash,recycle,老调重弹，炒冷饭,1
+685,第四天,liberation,rejection,解放，解脱,1
+686,第四天,kinfolk,relative,亲戚,1
+687,第四天,germane,"relevant, apposite",密切相关的,2
+688,第四天,vestige,relic,残留部分,1
+689,第四天,delight,relish,高兴，使高兴,1
+690,第四天,loath,"reluctant, unwilling, disinclined",不情愿的,3
+691,第四天,panacea,"remedy, cure-all",万能药,2
+692,第四天,strip away,remove,除去,1
+693,第四天,anathema,repellent,厌恶,1
+694,第四天,censure,reprehend,谴责,1
+695,第四天,deplorable,reprehensible,可悲的，应受谴责的,1
+696,第四天,recant,repudiate,宣布放弃,1
+697,第四天,homogeneity,"resemblance, uniform",同质,2
+698,第四天,tenacity,"resolve, endurance",顽强,2
+699,第四天,ring true,resonate,听来真实,1
+700,第四天,hallow,respect,极其崇敬,1
+701,第四天,deferential,respectful,恭敬的,1
+702,第四天,lull,respite,使平静，蒙蔽，间歇,1
+703,第四天,relief,respite,解脱,1
+704,第四天,skittish,"restive, fractious",易受惊的,2
+705,第四天,fractious,"restive, skittish",易怒的，难对付的,2
+706,第四天,tonic,restorative,恢复健康的,1
+707,第四天,rehabilitate,restore,恢复,1
+708,第四天,recrudescent,resurgent,复发的,1
+709,第四天,manifest,"reveal, self-evident, obvious",明显的，清楚显示,3
+710,第四天,emendation,revision,修订,1
+711,第四天,renaissance,revival,复兴,1
+712,第四天,eloquent,rhetoric,雄辩的,1
+713,第四天,conundrum,"riddle, puzzle, enigma",复杂难解的问题,3
+714,第四天,pervasive,rife,普遍的，弥漫的,1
+715,第四天,resonate,ring true,对某人有重要性，共 振，一致,1
+716,第四天,ludicrous,risible,荒唐可笑的,1
+717,第四天,elemental,rudimentary,基本的,1
+718,第四天,embryonic,rudimentary,萌芽期的,1
+719,第四天,apogee,pinnacle,顶点,1
+720,第四天,deploy,marshal GRE,安排，部署,1
+721,第五天,primitive,"rudimentary, ancient",原始的，初级的，简陋的,2
+722,第五天,sketchy,"rudimentary, superficial, undeveloped",粗略的，不完全的,3
+723,第五天,visible,salient,看得见的，明显的,1
+724,第五天,preachy,"sanctimonious, didactic",爱说教的,2
+725,第五天,endorse,"sanction, commend, support, authorize",支持,4
+726,第五天,factious,schism,宗派的，派系的,1
+727,第五天,admonish,scold,反对，批评，告诫,1
+728,第五天,capture,secure,俘获,1
+729,第五天,narcissism,self-flattery,自恋,1
+730,第五天,decrepitude,senescence,衰老，老朽,1
+731,第五天,unrelated,separate,无关的,1
+732,第五天,successive,sequential,连续的,1
+733,第五天,unerring,settled,万无一失的,1
+734,第五天,stifle,shackle,阻止,1
+735,第五天,superficial,shallow,肤浅的，表面的,1
+736,第五天,truncate,"shorten, foreshorten",截短,2
+737,第五天,artful,shrewd,巧妙的,1
+738,第五天,canny,"shrewd, deft",精明的,2
+739,第五天,acumen,shrewdness,敏锐,1
+740,第五天,caterwaul,shriek,发出让人不爽的噪音,1
+741,第五天,recoil,shrink,畏缩，后退,1
+742,第五天,deflect,shrug off,使转向,1
+743,第五天,betoken,signify,表示,1
+744,第五天,artless,simplistic,纯真的，朴素的,1
+745,第五天,disparage,slight,贬低,1
+746,第五天,snub,slight,冷落,1
+747,第五天,elusive,"slippery, evasive, cryptic",难抓住的，难理解的,3
+748,第五天,dilatory,"sluggish, remiss, laggard",拖延的,3
+749,第五天,aspersion,slur,诽谤,1
+750,第五天,hitch,snag,故障,1
+751,第五天,staid,sober,古板的，严肃的,1
+752,第五天,gregarious,sociable,爱交际的，群居的,1
+753,第五天,somber,solemn,严肃的，昏暗的,1
+754,第五天,camaraderie,solidarity,情谊，友情,1
+755,第五天,solemn,somber,严肃的,1
+756,第五天,lethargic,"somnolent, slumberous",无精打采的,2
+757,第五天,deflate,soothe,使减少,1
+758,第五天,sleazy,sordid,肮脏的，不诚实的，邪恶 的,1
+759,第五天,unassailable,soundairtight,，毋庸置疑的,1
+760,第五天,dramatic,spectacular,剧烈的，引人注目的,1
+761,第五天,conjecture,speculation,推测,1
+762,第五天,vigorous,spirited,精力充沛的,1
+763,第五天,intuitive,"spontaneous, instinctive",凭直觉的,2
+764,第五天,diffuse,"spread, disperse, wordy",分散的，传播，话多的,3
+765,第五天,foster,"spur, adopt",养育，促进,2
+766,第五天,artificial,spurious,虚假的，人造的,1
+767,第五天,counterfeit,spurious,虚假的,1
+768,第五天,flout,"spurn, defy, disregard",公然蔑视,3
+769,第五天,conform to,square with…,遵从，与一致,1
+770,第五天,sobering,staid,严肃的,1
+771,第五天,banal,stale,陈腐的，平凡的,1
+772,第五天,invariable,static,不变的，静止的,1
+773,第五天,forestall,"stave off, avert, prevent",预先阻止，提前行动,3
+774,第五天,check,stem,阻止,1
+775,第五天,shackle,stifle,束缚,1
+776,第五天,parsimonious,"stingy, illiberal",吝啬的,2
+777,第五天,hierarchical,stratified,等级制度的,1
+778,第五天,audacious,striking,大胆的,1
+779,第五天,robust,"strong, reliable",健壮的，强有力的,2
+780,第五天,neutralize,stymie,阻止,1
+781,第五天,hinder,"stymie, inhibit, block",妨碍,3
+782,第五天,obedience,submission,服从,1
+783,第五天,nuance,subtlety,细微差别,1
+784,第五天,undercut,"subvert, impair, undermine",削弱,3
+785,第五天,triumph,success,伟大胜利,1
+786,第五天,sequential,successive,连续的，顺序的,1
+787,第五天,yield,"succumb, engender, output",产生，屈服,3
+788,第五天,surly,sullen,阴郁的,1
+789,第五天,supplant,supersede,取代,1
+790,第五天,ancillary,supplementary,补充的,1
+791,第五天,plethora,"surfeit, glut",过量,2
+792,第五天,glut,"surfeit, plethora",过量,2
+793,第五天,sullen,"surly, grumpy",郁郁寡欢的,2
+794,第五天,dubious,"suspect, questionable",不确定的，可疑的,2
+795,第五天,defraud,swindle,欺骗,1
+796,第五天,obsequious,sycophantic,谄媚的,1
+797,第五天,figurative,symbolic,比喻的，象征的,1
+798,第五天,tantamount,synonymous,等同于,1
+799,第五天,fusion,synthesis,融合,1
+800,第五天,laconic,"taciturn, terse, curt",简洁的,3
+801,第五天,impolitic,tactless,不明智的,1
+802,第五天,synonymous,tantamount,同义的,1
+803,第五天,dreary,tedious,枯燥乏味的,1
+804,第五天,modulate,temper,调节,1
+805,第五天,dispassionate,"temperate, analytical",公正客观的，冷静客观的,2
+806,第五天,resolve,"tenacity, determination",解决，决定，决心,2
+807,第五天,slanted,tendentious,有倾向的,1
+808,第五天,exiguous,tenuous,稀少的,1
+809,第五天,halfhearted,"tepid, lukewarm",不热情的,2
+810,第五天,meticulous,"thorough, exact, painstaking",周密的，一丝不苟的,3
+811,第五天,frugal,thrifty,简朴的,1
+812,第五天,list,tilt,倾斜,1
+813,第五天,opportune,timely,适时的,1
+814,第五天,brook,tolerate,容忍,1
+815,第五天,restorative,tonic,恢复健康的,1
+816,第五天,emblematic,totemic,象征的,1
+817,第五天,ephemeral,"transitory, short-lived",短暂的,2
+818,第五天,understandable,transparent,容易理解的,1
+819,第五天,profound,trenchant,渊博的，深奥的，深刻的,1
+820,第五天,misgiving,"trepidation, qualm",疑虑，担忧,2
+821,第五天,encomium,tribute,赞美,1
+822,第五天,inconsequential,"trivial, immaterial, pointless",不重要的,3
+823,第五天,pugnacious,"truculent, belligerent",好斗的,2
+824,第五天,credulous,trusting,轻信的,1
+825,第五天,novice,tyro,新手,1
+826,第五天,omnipresent,"ubiquitous, universal",无处不在的,2
+827,第五天,unqualified,unalloyed,完全的，不受限制的，无 资格的,1
+828,第五天,sound,"unassailable, valid",健康的，正确的，可靠的,2
+829,第五天,modest,"unassuming, unostentatious",谦虚的，朴实无华的，适 度的，有限的,2
+830,第五天,inevitable,"unavoidable, preordained, ineluctable",必然的,3
+831,第五天,pristine,unblemished,原始的，暂新的,1
+832,第五天,unremitting,unceasing,不停的,1
+833,第五天,quirky,unconventional,奇怪的,1
+834,第五天,unorthodox,unconventional,非正统的,1
+835,第五天,irrefutable,undeniable,无法反驳的,1
+836,第五天,asymmetrical,uneven,不对称的,1
+837,第五天,nondescript,unexceptional,无个性的,1
+838,第五天,counterintuitive,unexpected,违反直觉的,1
+839,第五天,ignorance,unfamiliarity,无知,1
+840,第五天,outmoded,"unfashionable, obsolete, fusty",过时的,3
+841,第五天,unflagging,unfatigued,不知疲倦的,1
+842,第五天,adverse,unfavorable,不利的，逆的,1
+843,第五天,baseless,"unfounded, untenable",无根据的,2
+844,第五天,awkward,ungainly,笨拙的，不适合的，尴尬 的，棘手的,1
+845,第五天,blameless,unimpeachable,无可指责的,1
+846,第五天,skeptical,unimpressed,怀疑的,1
+847,第五天,inscrutable,"uninformative, impenetrable, abstruse",难以理解的,3
+848,第五天,singular,unique,单一的，非凡的，异常的,1
+849,第五天,unfounded,"unjustified, baseless, groundless, unwarranted",无根据的,4
+850,第五天,estrange,"unlinked, disaffect, alienate",使疏远,3
+851,第五天,decisive,unmistakable,果断的，毋庸置疑的,1
+852,第五天,composed,"unperturbed, collected, coolheaded",镇定的,3
+853,第五天,capricious,"unpredictable, impulsive, cavalier, versatile, volatile",变化无常的,5
+854,第五天,unremunerative,unprofitable,不挣钱的,1
+855,第五天,unalloyed,unqualified,纯粹的,1
+856,第五天,undeniable,"unquestionable, irrefutable",不可否认的,2
+857,第五天,unprepossessing,unremarkable,不吸引人的,1
+858,第五天,unceasing,unremitting,不停的,1
+859,第五天,untrammeled,unrestrained,没有限制的,1
+860,第五天,simpleminded,unsophisticated,心思简单的，淳朴的,1
+861,第五天,fluid,unstable,不稳定的,1
+862,第五天,divorced,"untethered, abstracted",分离的,2
+863,第五天,groundless,unwarranted,无根据的,1
+864,第五天,cumbersome,unwieldy,笨重的，复杂难做的,1
+865,第五天,reluctant,"unwilling, loath",不情愿的,2
+866,第五天,implacable,"unyielding, inexorable",无法安抚的,2
+867,第五天,convulsion,upheaval,动乱,1
+868,第五天,irresolution,vacillation,犹豫不决,1
+869,第五天,nebulous,vague,模糊的,1
+870,第五天,exalt,valorize,赞扬,1
+871,第五天,jejune,vapid,乏味的，幼稚的,1
+872,第五天,fluctuate,"vary, vacillate",波动，摇摆不定,2
+873,第五天,honor,venerate,荣誉，尊敬,1
+874,第五天,reverence,veneration,尊敬,1
+875,第五天,prolix,"verbose, long-winded",冗长的,2
+876,第五天,long-winded,"verbose, prolix",冗长的,2
+877,第五天,protean,versatile,变化多端的，多才多艺的,1
+878,第五天,fickle,"versatile, volatile, flighty, erratic, capricious",善变的,5
+879,第五天,relic,vestige,遗迹,1
+880,第五天,chagrin,vexation,失望,1
+881,第五天,exculpate,vindicate,开脱罪行,1
+882,第五天,contravene,violate,触犯,1
+883,第五天,salient,"visible, prominent, obtrusive, conspicuous",显著的，重要的,4
+884,第五天,mercurial,"volatile, inconstant",变化无常的,2
+885,第五天,prodigious,voracious,巨大的,1
+886,第五天,insatiable,"voracious, quenchless",不满足的,2
+887,第五天,decline,wane,衰落，拒绝,1
+888,第五天,ebb,"wane, decline",衰退,2
+889,第五天,errant,wayward,不定的，行为错误的,1
+890,第五天,destabilize,weaken,削弱,1
+891,第五天,profusion,wealth,大量,1
+892,第五天,prevalent,"widespread, extensive",流行的，普遍的,2
+893,第五天,engaging,winning,迷人的,1
+894,第五天,quotidian,workday,普通的，常见的，日常的,1
+895,第五天,succumb,yield,屈服，死亡,1
+896,第五天,engender,"yield, induce",导致,2
+897,第五天,extremist,zealot,极端分子,1
+898,第五天,ideologue,zealot,狂热支持某种理念的人,1
+899,第五天,indolence,sloth,懒惰,1
+900,第五天,refractory,recalcitrant,难以约束的,1
+901,第五天,enthrall,captivate,吸引,1
+902,第五天,supplemental,complementary,补充的,1
+903,第五天,ignoble,reprehensible,可耻的，应收谴责的的,1
+904,第五天,inapposite,misguided,不合适的，误导的,1
+905,第五天,peculiar,idiosyncratic,奇怪的,1
+内容由 AI 生成
