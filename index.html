@@ -606,7 +606,7 @@ function prepareEquivQuestion(c){
  const excluded=new Set(members.map(w=>w.toLowerCase()));
  const pool=[];
  cards.filter(x=>x.isEquivUnit&&x.equivKey!==c.equivKey).forEach(group=>(group.members||[]).forEach(w=>{const k=w.toLowerCase();if(!excluded.has(k)&&!pool.some(p=>p.toLowerCase()===k))pool.push(w)}));
- const distractors=shuffleArray(pool).slice(0,Math.max(0,6-correct.length));
+ const optionCount=Math.max(6,correct.length+2);const distractors=shuffleArray(pool).slice(0,Math.max(0,optionCount-correct.length));
  equivQuestionOptions=shuffleArray([...correct,...distractors]).map((word,i)=>({word,letter:String.fromCharCode(65+i),selected:false,isCorrect:correct.some(w=>w.toLowerCase()===word.toLowerCase())}));
  equivSubmitted=false;renderEquivOptions(false);
  $('equivSubmit').disabled=true;$('equivSubmit').textContent='提交答案';
