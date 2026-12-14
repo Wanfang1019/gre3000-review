@@ -35,7 +35,7 @@ irregularity,anomaly,异常
 obscure,opaque,晦涩难懂的；难以理解的
 adversarial,antagonistic,对立的
 inimical,antagonistic；deleterious,有害的不友好的
-predate,antedate；precede,早于
+predate,antedate；precede,早于；先于
 archaic,antediluvian；outdated,古老的；过时的
 foresee,anticipate,预见
 prefigure,anticipate,预示
@@ -65,7 +65,7 @@ ungainly,awkward,笨拙的；不灵巧的
 stale,banal,陈腐的；老套的
 raillery,banter,开玩笑；打趣
 untenable,baseless,站不住脚的
-indebted,beholden,感激的；受恩惠的
+indebted,beholden,受恩惠的；感激的；欠人情的
 mask,belie,掩饰；掩盖真实情况
 boon,benefit；windfall,好处，恩惠
 altruistic,benevolent,无私的
@@ -123,7 +123,7 @@ decry,condemn,谴责；公开抨击
 meet,condign,合适的；适当的
 circumscribe,confine；limit,限制
 hew to,conform to,遵守
-square with,conform to,与一致
+square with,conform to,与……一致；符合
 flummox,confound,使困惑
 perplex,confound；baffle,迷惑
 muddle,confuse,使混乱
@@ -247,7 +247,7 @@ underwrite,endorse,支持；担保（underwrite 另有承保/资助义）
 sanction,endorse；countenance,认可；批准（sanction 亦可表示制裁）
 induce,engender,引起
 hone,enhance,改进；提升（hone 侧重磨练/完善，enhance 侧重增强）
-inferable from,entailed by,能从推断的
+inferable from,entailed by,可由……推知；由……蕴含
 diverting,entertaining,有趣的；令人愉快的
 supplicate,entreat；solicit,恳求
 covet,envy,贪求
@@ -261,7 +261,7 @@ shun,eschew,避免
 arcane,Esoteric；recondite；abstruse,深奥的；晦涩难懂的
 requisite,essential,必需的
 indispensable,essential；crucial,不可或缺的
-lionize,eulogize,崇拜，把视为名人
+lionize,eulogize,赞誉；推崇（lionize 指将某人捧为名人）
 momentary,evanescent,短暂的；转瞬即逝的
 impartial,evenhanded；disinterested；fair；detachment,公正的；不偏不倚的（detachment 是名词，词性不同）
 patent,evident；manifest,明显的；显而易见的
@@ -386,13 +386,11 @@ immaterial,inconsequential,不重要的
 trivial,inconsequential；immaterial,不重要的
 mixed,inconsistent,混合的，矛盾的
 indubitable,incontrovertible,不容置疑的
-beholden,indebted,欠人情的
 unseemly,indecorous,不得体的
 excoriate,indict；crab,严厉指责
 circuitous,indirect,拐弯抹角的
 essential,indispensable；foundational,完全必要的，基本的
 surmise,infer,推测，猜测
-entailed by,inferable from,可由……推知；由……所蕴含
 provocative,inflammatory,引发的，挑衅的；煽动性的
 intrinsic,inherent,本质的
 benign,innocuous；anodyne,和善的
@@ -429,7 +427,6 @@ rejection,liberation from,拒绝，排斥
 bound,limit,界限；限制
 scant,limited,有限的；不足的
 pellucid,limpid,清晰的
-eulogize,lionize,赞誉；推崇
 mutable,liquid,易变的；流动的（liquid 作易变义较少见）
 tilt,list,倾斜；偏斜
 perennial,long-standing；constant,长期存在的；持久的
@@ -529,7 +526,6 @@ sanctimonious,preachy；didactic,说教的；自以为道德高尚的（sanctimo
 impetuous,precipitate,鲁莽的
 rule out,preclude,排除；阻止
 prejudice,preconception,偏见，先入之见；先入之见
-precede,predate；antedate,比先发生
 portend,predict；presage,预示；预言
 proclivity,predilection；affinity,倾向，嗜好
 anticipate,prefigure；foresee,预期，先于某人做某 事
@@ -561,7 +557,7 @@ haphazard,random；helter-skelter,随意的；杂乱无序的
 reconciliation,rapprochement,和解
 verisimilitude,realism,逼真；真实感
 pragmatic,realistic,务实的
-repudiate,recant,拒绝承认，与断绝 关系
+repudiate,recant,撤回或公开放弃（声明、信念）；否认或拒绝接受
 undogmatic,receptive,能容纳的，不教条的
 shrink,recoil,退缩；畏缩
 rehash,recycle,老调重弹，炒冷饭
@@ -574,7 +570,6 @@ panacea,remedy；cure-all,万能药
 strip away,remove,除去
 anathema,repellent,令人厌恶的事物；令人厌恶的
 censure,reprehend,谴责
-recant,repudiate,宣布放弃
 homogeneity,resemblance；uniform,同质性；一致性（resemblance 是相似性，不等同）
 tenacity,resolve；endurance,顽强
 ring true,resonate,听起来真实可信；引起共鸣
@@ -626,7 +621,6 @@ foster,spur；adopt,培养；促进（adopt 是采纳/收养，不是同义词�
 artificial,spurious,虚假的，人造的
 counterfeit,spurious,虚假的
 flout,spurn；defy；disregard,公然蔑视
-conform to,square with,遵从，与一致
 sobering,staid,严肃的
 invariable,static,不变的，静止的
 forestall,stave off；avert；prevent,预先阻止，提前行动
