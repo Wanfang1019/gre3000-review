@@ -17,7 +17,7 @@ proficient,adept,精通的
 disciple,adherent,信徒
 nimble,adroit；dexterous；skillful,敏捷的
 approbation,adulation；commendation,赞扬；赞许（adulation 常含过度奉承）
-antagonistic,adversarial,敌对的；有害的（inimical 常指有害/不利）
+antagonistic,adversarial；inimical,敌对的；对立的
 kindred,affiliated,有联系的；相近的
 opulent,affluent,富裕的
 exacerbate,aggravate,加剧；使恶化
@@ -26,7 +26,7 @@ beneficence,altruism,利他；善行
 benevolent,altruistic；magnanimous,仁慈的；无私慷慨的
 wondrous,amazing,奇妙的
 equivocal,ambiguous,模棱两可的
-comparable,analogous；resemblance,类似的；可比较的
+comparable,analogous,类似的；可比较的
 galvanize,animate；rouse,激励
 irregularity,anomaly,异常
 predate,antedate；precede,早于；先于
@@ -408,7 +408,7 @@ hypocrisy,insincerity,伪善
 showy,meretricious,浮华的；华而不实的
 thorough,meticulous,周密的，彻底的
 exactitude,meticulousness,精确性
-trifling,minimal；modicum,微不足道的；极少的
+trifling,minimal,微不足道的；极少的
 trepidation,misgiving；apprehension,担忧；不安；疑虑
 abate,mitigate,减弱
 alleviate,mitigate,减轻
@@ -419,11 +419,11 @@ exemplary,model,模范的；典型的
 paradigm,model,典范；范例；模式
 unassuming,modest；humble,谦逊的
 humility,modesty,谦逊；谦虚
-temper,modulate；mitigate；neutralize,调节；缓和；减轻（neutralize 另有抵消/中和义）
+temper,modulate；mitigate,调节；缓和；减轻（neutralize 另有抵消/中和义）
 fleeting,momentary,短暂的
 acerbic,mordant；vitriolic；caustic；cutting；scathing,尖刻的；刻薄辛辣的
 confused,muddled,迷惑的
-fraud,duplicity；mendacity,欺诈
+fraud,duplicity,欺诈
 hauteur,superciliousness,傲慢
 budding,nascent,萌芽期的
 endemic,native；domestic；indigenous,本土的；地方性的（endemic 还指某地特有/地方流行）
@@ -439,7 +439,7 @@ fairness,objectivity,公平
 anonymous,obscure,无名的，匿名的，无 个性的
 opaque,obscure；inaccessible,晦涩难懂的；难以理解的
 obfuscate,obscure；mystify,使模糊；使困惑
-sycophantic,obsequious；adulating；sycophant,谄媚的
+sycophantic,obsequious；adulating,谄媚的
 fusty,obsolete；outmoded,陈旧的；过时的（fusty 也可指霉味）
 conspicuous,obtrusive；prominent；salient；remarkable,显眼的；突出的
 sporadic,occasional；fitful,偶发的；零星的；断断续续的
@@ -449,7 +449,7 @@ timely,opportune,适时的
 disdain,opprobrium；contempt,鄙视
 sanguine,optimistic,乐观的
 stability,order,稳定
-provenance,origin；inception,起源
+provenance,origin,起源
 unconventional,original,非传统的
 novel,original；unexampled；unprecedented,新颖的
 generate,originate,产生
@@ -518,7 +518,7 @@ panacea,remedy；cure-all,万能药
 strip away,remove,除去
 anathema,repellent,令人厌恶的事物；令人厌恶的
 censure,reprehend,谴责
-homogeneity,uniform,同质性；一致性（resemblance 是相似性，不等同）
+homogeneity,uniform；resemblance,同质性；相似性；一致性
 tenacity,resolve；endurance,顽强
 ring true,resonate,听起来真实可信；引起共鸣
 hallow,respect,尊崇；敬重
@@ -576,7 +576,7 @@ obedience,submission,服从
 nuance,subtlety,细微差别
 triumph,success,成功；胜利
 yield,succumb,屈服；让步
-supplant,supersede；displace,取代
+supplant,supersede,取代
 ancillary,supplementary,辅助的；补充的
 sullen,surly；grumpy,郁郁寡欢的
 dubious,suspect；questionable,可疑的；值得怀疑的
@@ -650,5 +650,11 @@ supplemental,complementary,补充的；互为补充的
 ignoble,reprehensible,卑劣的；应受谴责的
 inapposite,misguided,不恰当的；错误的
 peculiar,idiosyncratic,独特的；古怪的
-inimical,antagonistic,敌对的；对立的
 inimical,deleterious,有害的；不利的
+modicum,dearth,少量；匮乏（两词不严格同义：modicum 是少量，dearth 是缺乏）
+adulation,sycophant,奉承；谄媚（词性不一致，sycophant 指谄媚者）
+inception,foundation,起点；基础（含义相关但并非严格同义）
+neutralize,stymie,抵消；阻止（含义相关但不等同）
+displace,obviate,取代；避免（含义不同，非严格同义）
+mendacity,hypocrisy,虚伪；不诚实（mendacity 是说谎，hypocrisy 是伪善）
+cursory,perfunctory；casual；fleeting,草率的；敷衍的（fleeting 是短暂的，不属于此义）
