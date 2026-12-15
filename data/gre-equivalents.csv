@@ -9,7 +9,7 @@ general,abstract,笼统的；概括性的；非具体的
 misuse,abuse,误用；滥用
 hail,acclaim,称赞
 consensus,accord,一致意见
-vitriolic,acerbic；opprobrium,尖酸刻薄的
+vitriolic,acerbic,尖酸刻薄的
 realize,achieve,实现
 concede,acknowledge,承认
 flexibility,adaptability；suppleness；malleability,灵活的；易于适应或改变的
@@ -17,7 +17,7 @@ proficient,adept,精通的
 disciple,adherent,信徒
 nimble,adroit；dexterous；skillful,敏捷的
 approbation,adulation；commendation,赞扬；赞许（adulation 常含过度奉承）
-antagonistic,adversarial；inimical,敌对的；有害的（inimical 常指有害/不利）
+antagonistic,adversarial,敌对的；有害的（inimical 常指有害/不利）
 kindred,affiliated,有联系的；相近的
 opulent,affluent,富裕的
 exacerbate,aggravate,加剧；使恶化
@@ -26,10 +26,9 @@ beneficence,altruism,利他；善行
 benevolent,altruistic；magnanimous,仁慈的；无私慷慨的
 wondrous,amazing,奇妙的
 equivocal,ambiguous,模棱两可的
-comparable,analogous,类似的；可比较的
+comparable,analogous；resemblance,类似的；可比较的
 galvanize,animate；rouse,激励
 irregularity,anomaly,异常
-inimical,antagonistic；deleterious,有害的不友好的
 predate,antedate；precede,早于；先于
 archaic,antediluvian；outdated,古老的；过时的
 foresee,anticipate,预见
@@ -37,7 +36,6 @@ prefigure,anticipate,预示
 palatable,appetizing,可口的；令人有食欲的
 extol,applaud,赞扬
 commendation,approbation,称赞
-adulation,sycophant,奉承；谄媚（词性不一致，sycophant 指谄媚者）
 pilfer,appropriate,偷窃
 laborious,arduous,费力的；艰巨的
 taxing,arduous,费劲的
@@ -141,7 +139,6 @@ palliate,damp,减轻；使减弱
 perilous,dangerous；precarious,危险的
 dim,darken,使变暗；使黯淡
 formidable,daunting,可怕的
-modicum,dearth,少量；匮乏（两词不严格同义：modicum 是少量，dearth 是缺乏）
 paucity,dearth,缺乏；不足
 deterioration,decay；decline,恶化
 prophylactic,inhibitory,预防的
@@ -287,7 +284,6 @@ daunting,formidable；sensational；forbidding,使人畏惧的
 adopt,foster,收养；培养（语义不等同）
 spur,foster,促进；激励
 bedrock,foundation,基础；根基
-inception,foundation,起点；基础（含义相关但并非严格同义）
 genial,friendly,友善的；和蔼的
 utilitarian,functional,实用的；功能性的
 interchangeable,fungible,可互换的；可替代的
@@ -323,7 +319,6 @@ patchwork,hodgepodge,拼凑物；大杂烩
 venerate,honor；respect,崇敬
 arrogant,hubristic,傲慢的；自大的
 exaggerate,hyperbole；overrate,夸大；言过其实（overrate 是高估）
-mendacity,hypocrisy,虚伪；不诚实（mendacity 是说谎，hypocrisy 是伪善）
 heterodox,iconoclastic,非正统的；反传统的
 revolutionary,iconoclastic,具有革命性的；反传统的
 quixotic,idealistic,空想的；不切实际的（idealistic 不一定含贬义）
@@ -346,7 +341,6 @@ hasty,impulsive；rapid,匆忙的，草率的
 erroneous,inaccurate,错误的
 ominous,inauspicious,不祥的
 innate,inborn,天生的
-foundation,inception；bedrock,创建，基础，根据
 acute,incisive；severe,尖锐的；严重的（不同语境义，非完全同义）
 all-encompassing,inclusive,包罗万象的
 generic,inclusive,通用的
@@ -410,11 +404,11 @@ fringe,marginal；peripheral,边缘
 belie,mask；contradict,证明是错误的，掩 饰，与不符
 precocious,mature,早熟的；发展较早的
 nonconformist,maverick,不守成规者；特立独行的人
-hypocrisy,mendacity；insincerity,伪善
+hypocrisy,insincerity,伪善
 showy,meretricious,浮华的；华而不实的
 thorough,meticulous,周密的，彻底的
 exactitude,meticulousness,精确性
-trifling,minimal,微不足道的；极少的
+trifling,minimal；modicum,微不足道的；极少的
 trepidation,misgiving；apprehension,担忧；不安；疑虑
 abate,mitigate,减弱
 alleviate,mitigate,减轻
@@ -429,7 +423,7 @@ temper,modulate；mitigate；neutralize,调节；缓和；减轻（neutralize �
 fleeting,momentary,短暂的
 acerbic,mordant；vitriolic；caustic；cutting；scathing,尖刻的；刻薄辛辣的
 confused,muddled,迷惑的
-fraud,duplicity,欺诈
+fraud,duplicity；mendacity,欺诈
 hauteur,superciliousness,傲慢
 budding,nascent,萌芽期的
 endemic,native；domestic；indigenous,本土的；地方性的（endemic 还指某地特有/地方流行）
@@ -445,10 +439,9 @@ fairness,objectivity,公平
 anonymous,obscure,无名的，匿名的，无 个性的
 opaque,obscure；inaccessible,晦涩难懂的；难以理解的
 obfuscate,obscure；mystify,使模糊；使困惑
-sycophantic,obsequious；adulating,谄媚的
+sycophantic,obsequious；adulating；sycophant,谄媚的
 fusty,obsolete；outmoded,陈旧的；过时的（fusty 也可指霉味）
 conspicuous,obtrusive；prominent；salient；remarkable,显眼的；突出的
-displace,obviate,取代；避免（含义不同，非严格同义）
 sporadic,occasional；fitful,偶发的；零星的；断断续续的
 universal,omnipresent；ubiquitous,无处不在的；普遍存在的（universal 也可指普遍适用）
 inaccessible,opaque,难以理解的；难以接近的（insurmountable 是难以克服的）
@@ -456,7 +449,7 @@ timely,opportune,适时的
 disdain,opprobrium；contempt,鄙视
 sanguine,optimistic,乐观的
 stability,order,稳定
-provenance,origin,起源
+provenance,origin；inception,起源
 unconventional,original,非传统的
 novel,original；unexampled；unprecedented,新颖的
 generate,originate,产生
@@ -471,7 +464,6 @@ apathy,passivity,冷漠；消极不作为
 hodgepodge,patchwork；welter；pastiche,杂烩；拼凑物；混杂的一堆
 indigence,penury,贫穷
 faultless,perfect,无可挑剔的
-cursory,perfunctory；casual；fleeting,草率的；敷衍的（fleeting 是短暂的，不属于此义）
 marginal,peripheral,不重要的，边缘的
 porous,permeable,可渗透的；多孔的
 confound,perplex；flummox；resist,使困惑；使不知所措（resist 是抵抗，不属于此义）
@@ -526,7 +518,7 @@ panacea,remedy；cure-all,万能药
 strip away,remove,除去
 anathema,repellent,令人厌恶的事物；令人厌恶的
 censure,reprehend,谴责
-homogeneity,resemblance；uniform,同质性；一致性（resemblance 是相似性，不等同）
+homogeneity,uniform,同质性；一致性（resemblance 是相似性，不等同）
 tenacity,resolve；endurance,顽强
 ring true,resonate,听起来真实可信；引起共鸣
 hallow,respect,尊崇；敬重
@@ -579,13 +571,12 @@ forestall,stave off；avert；prevent,预先阻止，提前行动
 parsimonious,stingy；illiberal,吝啬的
 audacious,striking,大胆的
 robust,strong；reliable,健壮的，强有力的
-neutralize,stymie,抵消；阻止（含义相关但不等同）
 hinder,stymie；inhibit；block,妨碍
 obedience,submission,服从
 nuance,subtlety,细微差别
 triumph,success,成功；胜利
 yield,succumb,屈服；让步
-supplant,supersede,取代
+supplant,supersede；displace,取代
 ancillary,supplementary,辅助的；补充的
 sullen,surly；grumpy,郁郁寡欢的
 dubious,suspect；questionable,可疑的；值得怀疑的
@@ -659,3 +650,5 @@ supplemental,complementary,补充的；互为补充的
 ignoble,reprehensible,卑劣的；应受谴责的
 inapposite,misguided,不恰当的；错误的
 peculiar,idiosyncratic,独特的；古怪的
+inimical,antagonistic,敌对的；对立的
+inimical,deleterious,有害的；不利的
