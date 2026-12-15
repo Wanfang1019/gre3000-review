@@ -33,8 +33,6 @@ extol,applaud,赞扬
 pilfer,appropriate,偷窃
 laborious,arduous；taxing,费力的；艰巨的；耗费精力的
 hubris,arrogance,傲慢自大的
-specious,artificial；forged；fabricated；spurious,虚假的
-spurious,artificial；implausible,虚假的
 simplicity,artlessness,朴素的；不矫饰的
 slur,aspersion,诽谤；中伤
 maintain,assert,断言
@@ -517,8 +515,6 @@ vigorous,spirited,精力充沛的
 intuitive,spontaneous；instinctive,凭直觉的
 diffuse,spread；disperse,扩散；分散（wordy 是冗长的，不属于此义）
 foster,spur；adopt,培养；促进（adopt 是采纳/收养，不是同义词）
-artificial,spurious,虚假的，人造的
-counterfeit,spurious,虚假的
 flout,spurn；defy；disregard,公然蔑视
 sobering,staid,严肃的
 invariable,static,不变的，静止的
@@ -607,3 +603,5 @@ neutralize,stymie,抵消；阻止（含义相关但不等同）
 displace,obviate,取代；避免（含义不同，非严格同义）
 mendacity,hypocrisy,虚伪；不诚实（mendacity 是说谎，hypocrisy 是伪善）
 cursory,perfunctory；casual；fleeting,草率的；敷衍的（fleeting 是短暂的，不属于此义）
+forged,fabricated；counterfeit；artificial；spurious,伪造的；假冒的；虚假的；非真实的
+specious,spurious；implausible,虚假的；不可信的；貌似合理但实际上站不住脚的
