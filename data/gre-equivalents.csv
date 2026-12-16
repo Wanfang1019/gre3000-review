@@ -72,11 +72,11 @@ whimsical,capricious,反复无常的；异想天开的
 impulsive,capricious；hasty,冲动的；轻率的（capricious 侧重反复无常）
 secure,capture；earn,获得
 vigilant,careful,谨慎的；警觉的
-chastise,castigate,严厉批评
+chastise,castigate；scold；reprehend,责备；训斥；斥责
 shriek,caterwaul,尖叫；发出让人不爽的噪音
 relinquish,cede；abandon；desert,放弃；让出
 dispatch,celerity,迅速；敏捷
-disapprobation,censure；reprehend,谴责
+disapprobation,censure,不赞成；谴责；非难
 espouse,champion；advocate；defend,拥护
 allure,charm,引诱
 stem,check,阻止
@@ -93,7 +93,7 @@ offset,compensate,补偿，抵消
 placidity,complacency,平静；满足（两词不严格同义）
 tractable,compliant,顺从的；易于管理的
 knotty,complicated,复杂的，棘手的；复杂难懂的
-decry,condemn,谴责；公开抨击
+decry,condemn；denounce；lambaste,谴责；公开抨击；严厉批评
 meet,condign,合适的；适当的
 circumscribe,confine；limit,限制
 hew to,conform to,遵守
@@ -141,7 +141,6 @@ authoritative,definitive；cogent,权威的
 soothe,deflate,缓和；使消退（语境义相近，非严格同义）
 disregard,defy；contempt,无视；蔑视（contempt 为名词，组内词性不一致）
 relish,delight in,享受
-lambaste,denounce,严厉批评
 witless,dense,愚蠢的
 reprehensible,deplorable,应受谴责的；恶劣的
 detract,deprecate,贬低；减损价值
@@ -344,7 +343,6 @@ vacillation,irresolution,犹豫不决的；犹豫不决
 peripatetic,itinerant,巡回的；流动的，巡回的
 impatient,keen,急切的；渴望的
 terse,laconic；curt；taciturn；succinct,简短的；寡言的（curt 另含唐突无礼）
-denounce,lambast,谴责
 nonspecialist,layperson,非专业人士；门外汉
 cede to,left to,让给；交由
 rejection,liberation from,拒绝，排斥
@@ -486,7 +484,7 @@ sketchy,rudimentary；superficial；undeveloped,粗略的，不完全的
 visible,salient,显眼的；明显可见的
 endorse,sanction；commend；support；authorize,批准；认可；支持（各词语义侧重点不同）
 factious,schism,派系纷争的；分裂（词性不同）
-admonish,scold,告诫；责备
+admonish,,告诫；劝诫
 narcissism,self-flattery,自恋
 unrelated,separate,无关的
 successive,sequential,连续的；依次发生的
