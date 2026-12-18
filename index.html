@@ -717,7 +717,7 @@ unit.word=members[0];unit.displayWord=members.join('  ↔  ');unit.equivPromptIn
 if(!units.size)throw new Error('独立等价词词库为空，已取消载入，原学习数据未更改。');
 for(const b of ['high1400','equiv','threeK'])if(!Number.isFinite(boardTicks[b]))boardTicks[b]=studyTick;
 try{localStorage.setItem('gre3000_legacy_archive_v1',JSON.stringify(cards));}catch(e){console.warn('旧词库归档失败',e)}
-cards=[...map.values()].filter(c=>c.isHighFreq===true||c.in3000===true).concat([...units.values()]);saveScheduler();persist();stats();$('toast').textContent='词库载入完成：普通词库 '+cards.filter(c=>!c.isEquivUnit).length+' 个单词；独立六选二 '+units.size+' 组。普通词与等价词组进度分开保存。';begin('active');
+cards=[...map.values()].filter(c=>c.isHighFreq===true||c.in3000===true).concat([...units.values()]);migrateEquivIntervalsIfNeeded();saveScheduler();persist();stats();$('toast').textContent='词库载入完成：普通词库 '+cards.filter(c=>!c.isEquivUnit).length+' 个单词；独立六选二 '+units.size+' 组。普通词与等价词组进度分开保存。';begin('active');
 }
 document.querySelectorAll("[data-overview-filter]").forEach(btn=>btn.addEventListener("click",()=>{
  const nextFilter=btn.dataset.overviewFilter;
@@ -822,7 +822,10 @@ if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v5_migrated')){
   localStorage.setItem(SCHEDULER_KEY+'__curve_v5_migrated','1');
 }
 // 仅对等价词组执行一次新间隔迁移；普通词库及其他学习数据保持不变。
-if(!localStorage.getItem(SCHEDULER_KEY+'__equiv_curve_v1_migrated')){
+function migrateEquivIntervalsIfNeeded(){
+  if(localStorage.getItem(SCHEDULER_KEY+'__equiv_curve_v1_migrated')==='1')return;
+  // 空白浏览器首次载入词库时不提前写迁移标记；待词库载入后再执行。
+  if(!cards.some(c=>c.isEquivUnit))return;
   const OLD_EQUIV_INTERVALS=[18,32,120,500,1000,2000];
   cards.forEach(c=>{
     if(!c.isEquivUnit||c.mastered||isNewCard(c))return;
