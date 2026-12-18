@@ -848,5 +848,6 @@ function migrateEquivIntervalsIfNeeded(){
   persist();saveScheduler();
   localStorage.setItem(SCHEDULER_KEY+'__equiv_curve_v1_migrated','1');
 }
+migrateEquivIntervalsIfNeeded();
 loadGame();stats();renderGame();$('word').textContent=cards.length?'选择上方板块开始学习':'正在检查新版词库…';if(localStorage.getItem('gre_vocab_dataset_version')!=='20261217'){loadLatestVocabulary(false);}
 </script></body></html>
