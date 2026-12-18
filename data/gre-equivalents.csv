@@ -213,7 +213,6 @@ requisite,essential,必需的
 indispensable,essential；crucial,不可或缺的
 lionize,eulogize,赞誉；推崇（lionize 指将某人捧为名人）
 momentary,evanescent,短暂的；转瞬即逝的
-impartial,evenhanded；disinterested；fair；detachment,公正的；不偏不倚的（detachment 是名词，词性不同）
 patent,evident；manifest,明显的；显而易见的
 demanding,exacting,苛求的
 prescriptive,exacting,规定性的；要求严格的（并非严格同义）
@@ -238,8 +237,6 @@ zealot,extremist；ideologue,狂热者；极端主义者（ideologue 是意识�
 forge,fabricate,锻造，伪造
 expedite,facilitate,加快；促进
 schism,factiousness,分裂
-objective,fair,客观的；公正的
-disinterested,fair；impartial,公正的；不偏不倚的（disinterested 在此义为无私/不偏）
 eminent,famous,著名的；杰出的
 shortcoming,fault,缺点
 enamor,favor；captivate；hooked on,使喜爱；使着迷（词性和用法不同）
@@ -294,7 +291,6 @@ dismiss,ignore；neglect,忽视；不予理会
 chimera,illusion,幻想；虚幻的事物
 quaff,imbibe,痛饮；饮酒，吸收，接受
 unbounded,immoderate；expansive,无限的
-neutrality,impartiality,中立
 zealous,impassioned；fervent；fiery；passionate,热情的，狂热的
 indigent,impecunious,贫穷的
 indiscernible,imperceptible,难以察觉的；不易辨认的
@@ -385,7 +381,6 @@ unexampled,novel；original；unprecedented,新颖的；前所未有的
 tyro,novice；neophyte,新手；初学者
 occult,numinous,神秘的；超自然的（numinous 还含神圣/敬畏感）
 intransigent,obdurate；resolute,固执的；不妥协的
-fairness,objectivity,公平
 anonymous,obscure,无名的，匿名的，无 个性的
 opaque,obscure；inaccessible,晦涩难懂的；难以理解的
 obfuscate,obscure；mystify,使模糊；使困惑
@@ -588,3 +583,5 @@ specious,spurious；implausible,虚假的；不可信的；貌似合理但实际
 mockery,derision；ridicule,嘲笑；嘲弄；奚落
 concession,compromise,妥协；让步
 learned,erudite；polymath；polymathic,博学的；有学问的；知识渊博的（polymath 是博学者）
+impartial,evenhanded；disinterested；fair；objective,公正的；不偏不倚的；客观的
+fairness,impartiality；objectivity；neutrality,公平；公正；客观；中立
