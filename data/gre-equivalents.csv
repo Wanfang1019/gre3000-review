@@ -196,7 +196,7 @@ revision,emendation,修订
 effusive,emotional,感情外露的；情绪表达强烈的
 captivate,enamor,迷住
 tribute,encomium,赞颂；颂词
-exhaustive,encyclopedic；comprehensive；sweeping；inclusive；all-encompassing,全面的；涵盖广泛的；详尽的；包罗万象的（encyclopedic 亦可引申为知识渊博的）
+exhaustive,encyclopedic；comprehensive,全面的；详尽的
 underwrite,endorse,支持；担保（underwrite 另有承保/资助义）
 sanction,endorse；countenance,认可；批准（sanction 亦可表示制裁）
 hone,enhance,改进；提升（hone 侧重磨练/完善，enhance 侧重增强）
@@ -266,6 +266,7 @@ pointless,futile,无意义的；徒劳的
 animate,galvanize；rouse；inspire,激励；鼓舞；使活跃
 loquacious,garrulous,健谈的；喋喋不休的
 reckon,gauge,估计；判断
+inclusive,generic；all-encompassing,包罗广泛的；涵盖全面的
 seed,germ,播种，萌芽
 obtain,glean,获得；搜集（尤指信息）
 abundance,glut,大量
@@ -304,6 +305,7 @@ erroneous,inaccurate,错误的
 ominous,inauspicious,不祥的
 innate,inborn,天生的
 acute,incisive；severe,尖锐的；严重的（不同语境义，非完全同义）
+all-encompassing,inclusive,包罗万象的
 generic,inclusive,通用的
 inexplicable,incomprehensible,费解的
 trivial,inconsequential；immaterial；negligible；insignificant；trifling；pointless,不重要的；微不足道的；无关紧要的
@@ -590,4 +592,5 @@ specious,spurious；implausible,虚假的；不可信的；貌似合理但实际
 mockery,derision；ridicule,嘲笑；嘲弄；奚落
 concession,compromise,妥协；让步
 learned,erudite；polymath；encyclopedic,博学的；有学问的；知识渊博的（polymath 是博学者）
-encyclopedic,polymathic,博学的；知识广博的（encyclopedic 亦有百科全书式、内容详尽之意）
+encyclopedic,exhaustive；polymathic,广博的，全面的
+comprehensive,exhaustive；sweeping；inclusive,全面的；涵盖广泛的（generic 是通用/一般的，不宜并列）
