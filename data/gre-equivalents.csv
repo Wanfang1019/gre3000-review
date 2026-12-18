@@ -27,7 +27,7 @@ wondrous,amazing,奇妙的
 equivocal,ambiguous,模棱两可的
 comparable,analogous,类似的；可比较的
 predate,antedate；precede,早于；先于
-archaic,antediluvian；outdated,古老的；过时的
+archaic,antediluvian；outdated；outmoded；unfashionable；obsolete；fusty,过时的；陈旧的；老派的
 palatable,appetizing,可口的；令人有食欲的
 extol,applaud,赞扬
 pilfer,appropriate,偷窃
@@ -43,7 +43,7 @@ abstemious,austere；moderate,有节制的
 reflexive,automatic,本能的，无意识的
 rapacious,avaricious,贪婪的
 ungainly,awkward,笨拙的；不灵巧的
-stale,banal,陈腐的；老套的
+stale,banal；formulaic；canned,陈腐的；老套的；公式化的
 raillery,banter,开玩笑；打趣
 indebted,beholden,受恩惠的；感激的；欠人情的
 mask,belie,掩饰；掩盖真实情况
@@ -65,7 +65,6 @@ deliberate,calculated,故意的
 heartless,callous,残酷的；冷酷无情的
 solidarity,camaraderie,团结；同志情谊
 mimic,replicate；imitate；emulate,模仿；仿效（emulate 另含努力赶超）
-formulaic,canned,公式化的；老套的
 shrewd,canny；artful；deft,精明的；机敏的
 arbitrary,capricious,随意的，武断的
 whimsical,capricious,反复无常的；异想天开的
@@ -117,7 +116,7 @@ deleterious,counterproductive；detrimental；devastating；pernicious,有害的
 clandestine,covert；surreptitious,秘密的
 enviable,coveted,令人羡慕的
 cunning,crafty,狡猾的
-beget,create,产生
+beget,create；generate；originate,产生；创造；引起
 disintegrate,crumble,瓦解；崩溃，破碎
 unwieldy,cumbersome,笨重的，难操作的；笨重的，复杂难做的
 palliate,damp,减轻；使减弱
@@ -173,8 +172,7 @@ extinguish,douse,熄灭，毁灭；熄灭
 pacific,dovish,和平主义的
 spectacular,dramatic,引人注目的；壮观的（dramatic 也可指剧烈的）
 elicit,draw out,引出
-tedious,dreary；boring,单调乏味的
-humdrum,dull,单调的，乏味的
+tedious,dreary；boring；humdrum；dull,单调的；乏味的；令人厌烦的
 keen,eager,渴望的
 affable,easygoing；cordial；genteel,和蔼可亲的
 outdo,eclipse,胜过；使相形见绌
@@ -276,7 +274,7 @@ patchwork,hodgepodge；welter；pastiche,拼凑物；杂烩
 venerate,honor；respect,崇敬
 arrogant,hubristic,傲慢的；自大的
 exaggerate,hyperbole；overrate,夸大；言过其实（overrate 是高估）
-heterodox,iconoclastic,非正统的；反传统的
+heterodox,iconoclastic；unorthodox；unconventional,非正统的；反传统的；不循常规的
 revolutionary,iconoclastic,具有革命性的；反传统的
 quixotic,idealistic,空想的；不切实际的（idealistic 不一定含贬义）
 distinct,idiosyncratic,独特的；有特异性的
@@ -294,7 +292,6 @@ innate,inborn,天生的
 acute,incisive；severe,尖锐的；严重的（不同语境义，非完全同义）
 inexplicable,incomprehensible,费解的
 trivial,inconsequential；immaterial；negligible；insignificant；trifling；pointless,不重要的；微不足道的；无关紧要的
-mixed,inconsistent,混合的，矛盾的
 indubitable,incontrovertible,不容置疑的
 unseemly,indecorous,不得体的
 excoriate,indict；crab,严厉指责
@@ -305,7 +302,7 @@ provocative,inflammatory,引发的，挑衅的；煽动性的
 intrinsic,inherent,本质的
 benign,innocuous；anodyne,和善的
 unfathomable,inscrutable,不能理解的
-uninformative,impenetrable；abstruse,深奥的；难以理解的
+opaque,obscure；inaccessible；inscrutable；impenetrable；abstruse,晦涩难懂的；难以理解的；深奥的
 nonchalant,insouciant,冷漠的
 abet,instigate,支持，怂恿
 meager,insufficient；paltry,不足的；微少的
@@ -373,7 +370,6 @@ tyro,novice；neophyte,新手；初学者
 occult,numinous,神秘的；超自然的（numinous 还含神圣/敬畏感）
 intransigent,obdurate；resolute,固执的；不妥协的
 anonymous,obscure,无名的，匿名的，无 个性的
-opaque,obscure；inaccessible,晦涩难懂的；难以理解的
 obfuscate,obscure；mystify,使模糊；使困惑
 sycophantic,obsequious；adulating,谄媚的
 sporadic,occasional；fitful,偶发的；零星的；断断续续的
@@ -384,7 +380,6 @@ sanguine,optimistic,乐观的
 stability,order,稳定
 provenance,origin,起源
 unconventional,original,非传统的
-generate,originate,产生
 waver,oscillate,摇摆
 belabor,overemphasize,过分强调，抨击
 remedy,panacea,治疗药物，改进措施， 纠正，弥补
@@ -421,7 +416,7 @@ verbose,prolix；long-winded,啰嗦的；冗长的
 commensurate,proportionate,相称的
 parochial,provincial,狭隘的；地方主义的
 insular,provincial；private,狭隘的；封闭的（private 不属于此义）
-truculent,pugnacious；bellicose；combative；aggressive,好斗的
+truculent,pugnacious；bellicose；combative；aggressive；belligerent,好斗的；好战的
 design,purposefulness,有目的的；刻意的
 elude,puzzle,避开，不能被理解
 abeyance,quiescence,中止
@@ -471,7 +466,7 @@ deflect,shrug off,避开；摆脱
 snub,slight,冷落
 elusive,slippery；evasive；cryptic,难抓住的，难理解的
 dilatory,sluggish；remiss；laggard,拖延的
-staid,sober,严肃的；稳重的
+staid,sober；sobering,严肃的；稳重的；令人警醒的
 somber,solemn,严肃的；阴郁的
 lethargic,somnolent；slumberous,无精打采的
 sleazy,sordid,肮脏的，不诚实的，邪恶 的
@@ -481,7 +476,6 @@ intuitive,spontaneous；instinctive,凭直觉的
 diffuse,spread；disperse,扩散；分散（wordy 是冗长的，不属于此义）
 foster,spur；adopt,培养；促进（adopt 是采纳/收养，不是同义词）
 flout,spurn；defy；disregard,公然蔑视
-sobering,staid,严肃的
 invariable,static,不变的，静止的
 forestall,stave off；avert；prevent,预先阻止，提前行动
 parsimonious,stingy；illiberal,吝啬的
@@ -508,7 +502,6 @@ meticulous,thorough；exact；painstaking,周密的，一丝不苟的
 frugal,thrifty,简朴的
 understandable,transparent,易于理解的；清楚明白的
 misgiving,trepidation；qualm,疑虑，担忧
-pugnacious,truculent；belligerent,好斗的
 credulous,trusting,轻信的
 unqualified,unalloyed,纯粹的；完全的（unqualified 另有无资格/不合格义）
 sound,unassailable；valid,可靠的；站得住脚的
@@ -516,18 +509,14 @@ modest,unassuming；unostentatious,谦逊的；不炫耀的
 inevitable,unavoidable；preordained；ineluctable,必然的
 unremitting,unceasing,不停的
 quirky,unconventional,古怪的；不循常规的
-unorthodox,unconventional,非正统的
 asymmetrical,uneven,不对称的；不均匀的
 counterintuitive,unexpected,出乎意料的；违背直觉的
 ignorance,unfamiliarity,无知
-outmoded,unfashionable；obsolete；fusty,过时的
 unflagging,unfatigued,不知疲倦的
 adverse,unfavorable,不利的；负面的
-baseless,unfounded；untenable,无根据的
+baseless,unfounded；untenable；unjustified；groundless；unwarranted,无根据的；缺乏依据的
 skeptical,unimpressed,持怀疑态度的；不为所动的
-inscrutable,impenetrable；abstruse,深奥的；难以理解的
 singular,unique,独特的；非凡的
-unfounded,unjustified；baseless；groundless；unwarranted,无根据的
 estrange,unlinked；disaffect；alienate,使疏远
 composed,unperturbed；collected；coolheaded,镇定的
 unremunerative,unprofitable,不挣钱的
