@@ -235,7 +235,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 </details>
 </section>
 <section class="panel"><b>复习算法与数据</b>
-<p class="note">复习算法：待掌握词连续答对后的复习间隔依次为 18 → 32 → 120 → 500 → 1000 → 2000 个其他词。第6次连续答对后，还必须距离上次复习至少24小时，且完成2000次其他单词判断，才会进入最后一轮复习；再次答对即达到第7次，毕业并转入熟练词板块，不再参与自动复习。待掌握词答错或选择“不记得”，连续答对次数归零，安排在其他6个词后重新复习。熟练词仅在主动复习板块出现；答错或选择“不记得”后降级回待掌握板块，重新从起点积累。复习间隔按其他单词的有效判断数量计算；最后一轮额外设有24小时最低时间间隔。</p>
+<p class="note">复习算法：普通词库待掌握词连续答对后的复习间隔依次为 18 → 32 → 120 → 500 → 1000 → 2000 个其他词；六选二等价词组采用冲刺间隔 27 → 48 → 540 → 2250 → 4500 → 9000 个其他词。等价词组连续答对第3次后明显拉长复习间隔，以便在集中学习阶段优先推进尚未接触的新组。第6次连续答对后，还必须距离上次复习至少24小时，且完成对应间隔的其他单词判断，才会进入最后一轮复习；再次答对即达到第7次，毕业并转入熟练词板块，不再参与自动复习。待掌握词答错或选择“不记得”，连续答对次数归零，安排在其他6个词后重新复习。熟练词仅在主动复习板块出现；答错或选择“不记得”后降级回待掌握板块，重新从起点积累。复习间隔按其他单词的有效判断数量计算；最后一轮额外设有24小时最低时间间隔。</p>
 <p class="note">词表来源：LER0ever/GRE-CN 仓库中的《再要你命3000》CSV。仓库说明该文本文件采用 BSD-3-Clause；词库释义沿用原文件，不代表对出版物版权状态的判断。请以个人学习为目的使用。</p>
 </section>
 </div>
@@ -386,6 +386,9 @@ function renderVocabularyOverview(){
 
 function renderExamDashboard(){const high=cards.filter(c=>!c.isEquivUnit&&c.isHighFreq===true).length,threeK=cards.filter(c=>!c.isEquivUnit&&c.in3000===true&&c.isHighFreq!==true).length,equiv=cards.filter(c=>c.isEquivUnit===true).length;$("examHighCount").textContent=high;$("examThreeKCount").textContent=threeK;$("examEquivCount").textContent=equiv;$("examDataStatus").textContent=(high||threeK||equiv)?"整理词表已载入":"等待载入整理词表";document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter===studyFilter));const labels={high1400:"GRE 高频 1400",equiv:"六选二等价词",threeK:"3000 补充词库"};$("examFilterHint").textContent="当前学习范围："+labels[studyFilter]+"。三个板块的学习进度独立保存。"}
 const NORMAL_INTERVALS=[18,32,120,500,1000,2000];
+// 六选二等价词组采用冲刺间隔；普通词库继续使用 NORMAL_INTERVALS。
+const EQUIV_INTERVALS=[27,48,540,2250,4500,9000];
+function intervalForCard(c,streak){const intervals=c?.isEquivUnit?EQUIV_INTERVALS:NORMAL_INTERVALS;return intervals[Math.min(Math.max(1,streak),intervals.length)-1]}
 const MASTERY_THRESHOLD=7;
 const FINAL_RECALL_MIN_DELAY=24*60*60*1000;
 function cardBoard(c){return c.isEquivUnit?"equiv":(c.isHighFreq===true?"high1400":(c.in3000===true?"threeK":studyFilter))}
@@ -668,9 +671,9 @@ function reveal(r){
   // 释义出现时立即重播当前单词；若该词音频尚未缓存，状态区会提示准备完成后再点播放。
   if(feedbackSetting('revealSpeak'))speakWord('normal');
 }
-function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;recordGraduation(current.word);}else{current.mastered=false;scheduleInterval(current,NORMAL_INTERVALS[stage-1]);}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · 1000 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?650:0)}
+function fastTrack(stage){if(transitionLocked||!current||studyMode!=='active'||![5,7].includes(stage))return;const wasNew=currentWasNew;seen++;advanceStudyTick();current.consecutiveCorrect=stage;current.stage=stage;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(stage>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;recordGraduation(current.word);}else{current.mastered=false;scheduleInterval(current,intervalForCard(current,stage));}recordActivity(wasNew);persist();stats();renderConsecutiveCorrect();$('answerFeedback').textContent=stage===5?'已定级为暂时熟悉 · '+(current.isEquivUnit?4500:1000)+' 个其他词后复习':'已毕业，转入熟练词板块';$('answerFeedback').className='show correct';clearTimeout(fastTrack.feedbackTimer);fastTrack.feedbackTimer=setTimeout(()=>$('answerFeedback').classList.remove('show'),2200);$('fastTrackChoices').classList.add('hidden');$('fastTrackToggle').setAttribute('aria-expanded','false');if(stage>=MASTERY_THRESHOLD)celebrateGraduation();else playUiSound('correct');advanceToNext(stage>=MASTERY_THRESHOLD?650:0)}
 function demoteMasteredCard(c){c.mastered=false;c.stage=0;c.consecutiveCorrect=0;c.dueAtCount=null;delete c.dueAtTime;c.dueOrder=0;c.recoveryMode=false;c.recoveryStage=0;c.retryPending=false;c.lapses=(c.lapses||0)+1;}
-function judge(ok,autoAdvance=true){if(transitionLocked)return;seen++;let wasNew=currentWasNew,graduatedNow=false;showAnswerFeedback(ok);advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;graduatedNow=true;recordGraduation(current.word);}else{current.mastered=false;const finalCheck=current.consecutiveCorrect===6;scheduleInterval(current,NORMAL_INTERVALS[Math.min(current.consecutiveCorrect,NORMAL_INTERVALS.length)-1],finalCheck?FINAL_RECALL_MIN_DELAY:0);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}renderConsecutiveCorrect();if(graduatedNow)celebrateGraduation();else playUiSound(ok?'correct':'incorrect');addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();if(autoAdvance)advanceToNext(graduatedNow?650:0)}
+function judge(ok,autoAdvance=true){if(transitionLocked)return;seen++;let wasNew=currentWasNew,graduatedNow=false;showAnswerFeedback(ok);advanceStudyTick();if(studyMode==='mastered'){if(ok){right++;current.right=(current.right||0)+1;}else{demoteMasteredCard(current);scheduleInterval(current,6);}}else if(ok){right++;current.right=(current.right||0)+1;current.consecutiveCorrect=(current.consecutiveCorrect||0)+1;current.stage=Math.min(NORMAL_INTERVALS.length,current.consecutiveCorrect);current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;if(current.consecutiveCorrect>=MASTERY_THRESHOLD){current.mastered=true;current.dueAtCount=null;current.dueOrder=0;delete current.dueAtTime;graduatedNow=true;recordGraduation(current.word);}else{current.mastered=false;const finalCheck=current.consecutiveCorrect===6;scheduleInterval(current,intervalForCard(current,current.consecutiveCorrect),finalCheck?FINAL_RECALL_MIN_DELAY:0);}}else{current.mastered=false;current.stage=0;current.consecutiveCorrect=0;current.recoveryMode=false;current.recoveryStage=0;current.retryPending=false;current.lapses=(current.lapses||0)+1;scheduleInterval(current,6);}renderConsecutiveCorrect();if(graduatedNow)celebrateGraduation();else playUiSound(ok?'correct':'incorrect');addXP(ok?10:2);recordActivity(wasNew);persist();stats();renderGame();if(autoAdvance)advanceToNext(graduatedNow?650:0)}
 $('fastTrackToggle').onclick=()=>{
   const choices=$('fastTrackChoices');
   const opening=choices.classList.contains('hidden');
@@ -817,6 +820,30 @@ if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v5_migrated')){
     persist();saveScheduler();
   }
   localStorage.setItem(SCHEDULER_KEY+'__curve_v5_migrated','1');
+}
+// 仅对等价词组执行一次新间隔迁移；普通词库及其他学习数据保持不变。
+if(!localStorage.getItem(SCHEDULER_KEY+'__equiv_curve_v1_migrated')){
+  const OLD_EQUIV_INTERVALS=[18,32,120,500,1000,2000];
+  cards.forEach(c=>{
+    if(!c.isEquivUnit||c.mastered||isNewCard(c))return;
+    const streak=Math.max(0,Number(c.consecutiveCorrect)||0);
+    if(streak===0)return; // 错题恢复仍保持6个其他判断后的复习。
+    const idx=Math.min(streak,OLD_EQUIV_INTERVALS.length)-1;
+    const oldInterval=OLD_EQUIV_INTERVALS[idx];
+    const newInterval=EQUIV_INTERVALS[idx];
+    const tick=cardTick(c);
+    const oldDue=Number(c.dueAtCount);
+    if(Number.isFinite(oldDue)&&oldDue<=tick){
+      c.dueAtCount=oldDue; // 已到期的复习不推迟。
+    }else if(Number.isFinite(oldDue)){
+      const remaining=Math.max(1,oldDue-tick);
+      c.dueAtCount=tick+Math.max(1,Math.ceil(remaining*newInterval/oldInterval));
+    }else{
+      c.dueAtCount=tick+newInterval;
+    }
+  });
+  persist();saveScheduler();
+  localStorage.setItem(SCHEDULER_KEY+'__equiv_curve_v1_migrated','1');
 }
 loadGame();stats();renderGame();$('word').textContent=cards.length?'选择上方板块开始学习':'正在检查新版词库…';if(localStorage.getItem('gre_vocab_dataset_version')!=='20261217'){loadLatestVocabulary(false);}
 </script></body></html>
