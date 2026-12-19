@@ -51,7 +51,7 @@ mask,belie,掩饰；掩盖真实情况
 boon,benefit；windfall,好处，恩惠
 signify,betoken,表明；表示
 unimpeachable,blameless,无可指责的；无可非议的
-insipid,bland,乏味的；平淡无味的
+insipid,bland；vapid；jejune,乏味的；平淡无趣的；空洞的（jejune 还可表示浅薄、幼稚）
 appropriate,borrow,擅自占用；挪用（语境义）
 splendor,brilliance,辉煌；光彩
 tolerate,brook,容许；容忍
@@ -206,8 +206,6 @@ overstate,exaggerate；hyperbole；overrate；exaggeration,夸大；言过其实
 valorize,exalt,赞扬；抬高
 intemperate,excessive,过度的；无节制的
 sole,exclusive,唯一的；排他的
-crab,excoriate,严厉批评；痛斥（crab 作抱怨较少见）
-indict,excoriate,控告；严厉谴责
 wield,exert,行使；运用；施加
 pressing,exigent；critical,紧迫的；急迫的（critical 亦可指关键的）
 tenuous,exiguous,稀少的；微弱的（tenuous 也指脆弱/牵强）
@@ -281,7 +279,7 @@ inexplicable,incomprehensible,费解的
 trivial,inconsequential；immaterial；negligible；insignificant；trifling；pointless；minimal,不重要的；微不足道的；无关紧要的（pointless 另有无意义、徒劳之义）
 indubitable,incontrovertible,不容置疑的
 unseemly,indecorous,不得体的
-excoriate,indict；crab,严厉指责
+excoriate,indict；crab,严厉指责；谴责；抨击（indict 另有正式控告之义；crab 侧重抱怨、批评）
 circuitous,indirect,拐弯抹角的
 surmise,infer,推测，猜测
 provocative,inflammatory,引发的，挑衅的；煽动性的
@@ -351,7 +349,6 @@ disdain,opprobrium；contempt,鄙视
 sanguine,optimistic,乐观的
 stability,order,稳定
 provenance,origin,起源
-waver,oscillate,摇摆
 belabor,overemphasize,过分强调，抨击
 remedy,panacea,治疗药物，改进措施， 纠正，弥补
 counterpart,parallel；correlative,对应的人或物
@@ -412,7 +409,6 @@ tonic,restorative,有恢复作用的；滋补的
 rehabilitate,restore,恢复
 recrudescent,resurgent,复发的
 renaissance,revival,复兴
-pervasive,rife,普遍的，弥漫的
 apogee,pinnacle,顶点
 deploy,marshal,安排，部署
 factious,schism,派系纷争的；分裂（词性不同）
@@ -431,7 +427,6 @@ staid,sober；sobering,严肃的；稳重的；令人警醒的
 somber,solemn,严肃的；阴郁的
 lethargic,somnolent；slumberous,无精打采的
 sleazy,sordid,肮脏的，不诚实的，邪恶 的
-unassailable,soundairtight,，毋庸置疑的
 vigorous,spirited,精力充沛的
 intuitive,spontaneous；instinctive,凭直觉的
 diffuse,spread；disperse,扩散；分散（wordy 是冗长的，不属于此义）
@@ -460,7 +455,7 @@ frugal,thrifty,简朴的
 understandable,transparent,易于理解的；清楚明白的
 credulous,trusting,轻信的
 unqualified,unalloyed,纯粹的；完全的（unqualified 另有无资格/不合格义）
-sound,unassailable；valid,可靠的；站得住脚的
+sound,unassailable；valid；airtight,可靠的；站得住脚的；无懈可击的
 inevitable,unavoidable；preordained；ineluctable,必然的
 unremitting,unceasing,不停的
 quirky,unconventional,古怪的；不循常规的
@@ -481,14 +476,13 @@ simpleminded,unsophisticated,头脑简单的；不世故的
 fluid,unstable,不稳定的
 divorced,untethered；abstracted,分离的
 implacable,unyielding；inexorable,坚定不移的；难以平息或改变的
-jejune,vapid,乏味的；空洞的
-fluctuate,vary；vacillate,波动，摇摆不定
+fluctuate,vary；vacillate；waver；oscillate,波动；变化；摇摆不定（vacillate 和 waver 也可强调犹豫不决）
 reverence,veneration,尊敬
 protean,versatile,多变的；多才多艺的（protean 强调变化多端）
 chagrin,vexation,懊恼；恼怒
 exculpate,vindicate,开脱罪行
 destabilize,weaken,削弱
-prevalent,widespread；extensive,广泛的；普遍存在的
+prevalent,pervasive；widespread；rife；extensive,普遍存在的；广泛流行的；遍布的（extensive 更强调范围广）
 engaging,winning,迷人的；讨人喜欢的
 quotidian,workday,日常的；平凡的
 indolence,sloth,懒惰
