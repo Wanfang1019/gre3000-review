@@ -77,7 +77,7 @@ shriek,caterwaul,尖叫；发出让人不爽的噪音
 relinquish,cede；abandon；desert,放弃；让出
 dispatch,celerity,迅速；敏捷
 disapprobation,censure,不赞成；谴责；非难
-espouse,champion；advocate；defend,拥护
+espouse,champion；advocate；defend；support,支持；拥护；倡导；维护
 captivate,enthrall；enamor；allure；charm,迷住；使着迷；吸引；使倾心
 stem,check,阻止
 prudent,circumspect；provident；chary；cautious,审慎的；谨慎的
@@ -133,7 +133,6 @@ unmistakable,decisive,明确无疑的；决定性的（仅部分语境重合）
 senescence,decrepitude,衰老，老朽
 calumny,defamation,诽谤
 blemish,defect,玷污缺点，污点
-champion,defend；espouse；support,支持
 proponent,defender；champion,支持者
 authoritative,definitive；cogent,权威的
 soothe,deflate,缓和；使消退（语境义相近，非严格同义）
@@ -163,7 +162,7 @@ dump,disgorge,排出
 crestfallen,disgruntled,沮丧的；不满的
 slight,disparage；discount,贬低
 analytical,dispassionate,善于分析的；冷静客观的（侧重点不同）
-duplicity,dissemblance,欺骗
+duplicity,dissemblance；fraud,欺诈；欺骗；口是心非
 attenuate,dissipate；mute,减弱，变稀
 untether,divorce,脱离
 dogmatic,doctrinaire；rigid,武断的，教条主义的
@@ -183,7 +182,6 @@ flagrant,egregious,极其恶劣的；公然的
 chic,elegant,时髦的
 plaintive,elegiac,哀伤的；悲切的
 put to rest,eliminate,平息；消除（疑虑、传闻等）
-evasive,elusive；equivocal,闪烁其词的；难以捉摸或回避的
 totemic,emblematic,象征性的；具有代表性的
 revision,emendation,修订
 effusive,emotional,感情外露的；情绪表达强烈的
@@ -199,7 +197,7 @@ parity,equality,平等，相等
 wayward,errant；unpredictable,偏离常规的；任性的（unpredictable 仅表示难以预测）
 onetime,erstwhile,过去的
 shun,eschew,避免
-arcane,Esoteric；recondite；abstruse；opaque；obscure；inaccessible；inscrutable；impenetrable,深奥的；晦涩难懂的；难以理解的
+arcane,esoteric；recondite；abstruse；opaque；obscure；inaccessible；inscrutable；impenetrable；unfathomable,深奥的；晦涩难懂的；难以理解的
 essential,requisite；indispensable；crucial；foundational,必需的；不可或缺的；基本的
 lionize,eulogize,赞誉；推崇（lionize 指将某人捧为名人）
 patent,evident；manifest；reveal；self-evident；obvious,明显的；显而易见的；显露的；表明的
@@ -222,28 +220,25 @@ eliminate,extirpate；annihilate；destroy,排除；根除；消灭；毁灭
 profligate,extravagant；prodigal,挥霍的；浪费的
 zealot,extremist；ideologue,狂热者；极端主义者（ideologue 是意识形态理论家）
 forge,fabricate,锻造，伪造
-expedite,facilitate,加快；促进
+expedite,facilitate；further；spur；foster,促进；推动；加快进展
 schism,factiousness,分裂
 eminent,famous,著名的；杰出的
 shortcoming,fault,缺点
 favor,hooked on,偏爱；喜爱；热衷于
 debacle,fiasco,彻底失败
 volatile,capricious；fickle；flighty；erratic；unpredictable；mercurial；inconstant,变化无常的；反复无定的；难以预测的
-apposite,fitting；germane,恰当的；切题的
 obsessed,fixated,着迷的；过度迷恋的
 wanting,flawed,有缺陷的；不足的
 supple,flexible,柔韧的；灵活的
 spurn,flout,拒绝；蔑视（含义相关但不完全相同）
 precursor,forerunner,先驱；先兆
 adopt,foster,收养；培养（语义不等同）
-spur,foster,促进；激励
 bedrock,foundation,基础；根基
 genial,friendly,友善的；和蔼的
 utilitarian,functional,实用的；功能性的
 interchangeable,fungible,可互换的；可替代的
 dynamic,mutable,动态的；易变的
 levelheaded,sober,头脑冷静的
-facilitate,further,促进；推动
 synthesis,fusion,综合；融合
 pointless,futile,无意义的；徒劳的
 animate,galvanize；rouse；inspire,激励；鼓舞；使活跃
@@ -270,7 +265,7 @@ venerate,honor；respect,崇敬
 heterodox,iconoclastic；unorthodox；unconventional,非正统的；反传统的；不循常规的
 revolutionary,iconoclastic,具有革命性的；反传统的
 quixotic,idealistic,空想的；不切实际的（idealistic 不一定含贬义）
-distinct,idiosyncratic,独特的；有特异性的
+distinct,peculiar；idiosyncratic,独特的；有特异性的；与众不同的
 dismiss,ignore；neglect,忽视；不予理会
 chimera,illusion,幻想；虚幻的事物
 quaff,imbibe,痛饮；饮酒，吸收，接受
@@ -292,7 +287,6 @@ surmise,infer,推测，猜测
 provocative,inflammatory,引发的，挑衅的；煽动性的
 intrinsic,inherent,本质的
 benign,innocuous；anodyne,和善的
-unfathomable,inscrutable,不能理解的
 nonchalant,insouciant,冷漠的
 abet,instigate,支持，怂恿
 provincial,insular；parochial；private,狭隘的；地方主义的；封闭的
@@ -339,7 +333,6 @@ exemplary,model,模范的；典型的
 paradigm,model,典范；范例；模式
 acerbic,mordant；vitriolic；caustic；cutting；scathing,尖刻的；刻薄辛辣的
 confused,muddled,迷惑的
-fraud,duplicity,欺诈
 endemic,native；domestic；indigenous,本土的；地方性的（endemic 还指某地特有/地方流行）
 vague,nebulous,模糊的；不明确的
 forsake,neglect,抛弃
@@ -405,7 +398,7 @@ undogmatic,receptive,能容纳的，不教条的
 shrink,recoil,退缩；畏缩
 rehash,recycle,老调重弹，炒冷饭
 kinfolk,relative,亲戚
-germane,relevant；apposite,密切相关的
+germane,relevant；apposite；fitting,密切相关的；切题的；恰当的
 vestige,relic,遗迹；残留物
 delight,relish,喜爱；享受
 loath,reluctant；unwilling；disinclined,不情愿的
@@ -413,7 +406,7 @@ panacea,remedy；cure-all,万能药
 strip away,remove,除去
 anathema,repellent,令人厌恶的事物；令人厌恶的
 homogeneity,uniform；resemblance,同质性；相似性；一致性
-tenacity,resolve；endurance,顽强
+tenacity,resolve；endurance；determination,坚韧；顽强；坚定不移；决心
 ring true,resonate,听起来真实可信；引起共鸣
 hallow,respect,尊崇；敬重
 deferential,respectful,恭敬的
@@ -437,7 +430,7 @@ truncate,shorten；foreshorten,截短
 acumen,shrewdness,敏锐；精明
 deflect,shrug off,避开；摆脱
 snub,slight,冷落
-elusive,slippery；evasive；cryptic,难抓住的，难理解的
+elusive,slippery；evasive；cryptic,难以捉摸的；难以捕捉或理解的；闪烁其词的
 dilatory,sluggish；remiss；laggard,拖延的
 staid,sober；sobering,严肃的；稳重的；令人警醒的
 somber,solemn,严肃的；阴郁的
@@ -447,7 +440,6 @@ unassailable,soundairtight,，毋庸置疑的
 vigorous,spirited,精力充沛的
 intuitive,spontaneous；instinctive,凭直觉的
 diffuse,spread；disperse,扩散；分散（wordy 是冗长的，不属于此义）
-foster,spur；adopt,培养；促进（adopt 是采纳/收养，不是同义词）
 flout,spurn；defy；disregard,公然蔑视
 invariable,static,不变的，静止的
 parsimonious,stingy；illiberal,吝啬的
@@ -466,7 +458,6 @@ figurative,symbolic,比喻性的；象征性的
 tantamount,synonymous,等同的；具有相同含义的
 impolitic,tactless,不得体的；欠考虑的
 dispassionate,temperate；analytical,冷静的；理性的；客观的
-resolve,tenacity；determination,决心；坚定不移（resolve 也可作解决）
 slanted,tendentious,有倾向的
 halfhearted,tepid；lukewarm,不热情的
 meticulous,thorough；exact；painstaking,周密的，一丝不苟的
