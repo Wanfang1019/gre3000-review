@@ -15,7 +15,7 @@ concede,acknowledge,承认
 flexibility,adaptability；suppleness；malleability,灵活的；易于适应或改变的
 proficient,adept,精通的
 disciple,adherent,信徒
-nimble,adroit；dexterous；skillful；deft；acumen,敏捷的；灵巧的；熟练的
+nimble,adroit；dexterous；skillful；deft,敏捷的；灵巧的；熟练的
 approbation,adulation；commendation,赞扬；赞许（adulation 常含过度奉承）
 antagonistic,adversarial；inimical,敌对的；对立的
 kindred,affiliated,有联系的；相近的
@@ -33,7 +33,7 @@ palatable,appetizing,可口的；令人有食欲的
 extol,applaud,赞扬
 pilfer,appropriate,偷窃
 laborious,arduous；taxing,费力的；艰巨的；耗费精力的
-hubris,arrogance；hubristic；superciliousness,傲慢；自大；狂妄；居高临下
+hubris,arrogant；hauteur；arrogance；hubristic；superciliousness,傲慢；自大；狂妄；居高临下
 simplicity,artlessness,朴素的；不矫饰的
 slur,aspersion,诽谤；中伤
 maintain,assert,断言
@@ -72,7 +72,7 @@ whimsical,capricious,反复无常的；异想天开的
 impulsive,capricious；hasty,冲动的；轻率的（capricious 侧重反复无常）
 secure,capture；earn,获得
 vigilant,careful,谨慎的；警觉的
-chastise,castigate；scold；reprehend,责备；训斥；斥责；告诫（admonish 更偏告诫、警告）
+chastise,admonish；castigate；scold；reprehend,责备；训斥；斥责；告诫（admonish 更偏告诫、警告）
 shriek,caterwaul,尖叫；发出让人不爽的噪音
 relinquish,cede；abandon；desert,放弃；让出
 dispatch,celerity,迅速；敏捷
@@ -189,7 +189,7 @@ revision,emendation,修订
 effusive,emotional,感情外露的；情绪表达强烈的
 tribute,encomium,赞颂；颂词
 exhaustive,encyclopedic；comprehensive；sweeping；inclusive；all-encompassing,全面的；广泛涵盖的；详尽无遗的
-endorse,countenance；sanction；commend；support；authorize,支持；认可；批准；担保（underwrite 另有承保、资助义；sanction 亦可表示制裁）
+endorse,underwrite；sanction；countenance；commend；support；authorize,支持；认可；批准；担保（underwrite 另有承保、资助义；sanction 亦可表示制裁）
 hone,enhance,改进；提升（hone 侧重磨练/完善，enhance 侧重增强）
 inferable from,entailed by,可由……推知；由……蕴含
 diverting,entertaining,有趣的；令人愉快的
@@ -200,7 +200,7 @@ wayward,errant；unpredictable,偏离常规的；任性的（unpredictable 仅�
 onetime,erstwhile,过去的
 shun,eschew,避免
 arcane,Esoteric；recondite；abstruse；opaque；obscure；inaccessible；inscrutable；impenetrable,深奥的；晦涩难懂的；难以理解的
-essential,crucial；indispensable；foundational,必需的；不可或缺的；基本的
+essential,requisite；indispensable；crucial；foundational,必需的；不可或缺的；基本的
 lionize,eulogize,赞誉；推崇（lionize 指将某人捧为名人）
 patent,evident；manifest；reveal；self-evident；obvious,明显的；显而易见的；显露的；表明的
 prescriptive,exacting,规定性的；要求严格的（并非严格同义）
@@ -325,7 +325,7 @@ respite,lull；relief；break,喘息
 fraudulent,malfeasant,欺诈的；渎职的（词性/语义略有差异）
 plastic,malleable,可塑的；易于塑形的
 noisome,malodorous,恶臭的；令人厌恶的
-peripheral,marginal；subsidiary,边缘的；次要的；辅助的
+peripheral,fringe；marginal；subsidiary,边缘的；次要的；辅助的
 belie,mask；contradict,证明是错误的，掩 饰，与不符
 precocious,mature,早熟的；发展较早的
 nonconformist,maverick,不守成规者；特立独行的人
@@ -382,12 +382,12 @@ prophetic,prescient,有预见力的；预言性的
 exacting,prescriptive；rigorous；demanding,要求严格的；苛刻的（prescriptive 侧重规定性的）
 safeguard,preserve,保卫
 exceptional,preternatural；rare,不同寻常的，杰出的
-preclude,prevent；rule out；stave off；avert,排除；防止；预先阻止
+preclude,prevent；rule out；forestall；stave off；avert,排除；防止；预先阻止
 rudimentary,primitive；sketchy；embryonic；elemental,基础的；初步的；尚未完善的
 unblemished,pristine,无瑕的；未受损的（pristine 另指原始未开发的）
 profess,proclaim,公开宣称，信奉；宣布，表明
 predilection,proclivity；preference,偏爱
-voracious,prodigious；insatiable；quenchless,贪婪的；贪得无厌的；无法满足的
+voracious,insatiable；quenchless,贪婪的；贪得无厌的；无法满足的
 trenchant,profound；incisive,有力的，有效的
 wealth,profusion,大量；丰富
 verbose,prolix；long-winded,啰嗦的；冗长的
