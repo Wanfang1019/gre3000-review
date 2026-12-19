@@ -351,7 +351,6 @@ disdain,opprobrium；contempt,鄙视
 sanguine,optimistic,乐观的
 stability,order,稳定
 provenance,origin,起源
-unconventional,original,非传统的
 waver,oscillate,摇摆
 belabor,overemphasize,过分强调，抨击
 remedy,panacea,治疗药物，改进措施， 纠正，弥补
@@ -376,7 +375,7 @@ exacting,prescriptive；rigorous；demanding,要求严格的；苛刻的（presc
 safeguard,preserve,保卫
 exceptional,preternatural；rare,不同寻常的，杰出的
 preclude,prevent；rule out；forestall；stave off；avert,排除；防止；预先阻止
-rudimentary,primitive；sketchy；embryonic；elemental,基础的；初步的；尚未完善的
+rudimentary,primitive；sketchy；embryonic；elemental；ancient；superficial；undeveloped,基础的；初步的；原始的；粗略的；不完整的；尚未发展的（ancient 强调年代久远；superficial 强调表面、肤浅）
 unblemished,pristine,无瑕的；未受损的（pristine 另指原始未开发的）
 profess,proclaim,公开宣称，信奉；宣布，表明
 predilection,proclivity；preference,偏爱
@@ -418,8 +417,6 @@ renaissance,revival,复兴
 pervasive,rife,普遍的，弥漫的
 apogee,pinnacle,顶点
 deploy,marshal,安排，部署
-primitive,rudimentary；ancient,原始的；初级的（ancient 主要表示年代久远）
-sketchy,rudimentary；superficial；undeveloped,粗略的，不完全的
 factious,schism,派系纷争的；分裂（词性不同）
 narcissism,self-flattery,自恋
 unrelated,separate,无关的
@@ -500,7 +497,6 @@ indolence,sloth,懒惰
 refractory,recalcitrant,难以管束的；不服从的
 supplemental,complementary,补充的；互为补充的
 inapposite,misguided,不恰当的；错误的
-peculiar,idiosyncratic,独特的；古怪的
 modicum,dearth,少量；匮乏（两词不严格同义：modicum 是少量，dearth 是缺乏）
 adulation,sycophant,奉承；谄媚（词性不一致，sycophant 指谄媚者）
 inception,foundation,起点；基础（含义相关但并非严格同义）
