@@ -137,7 +137,7 @@ proponent,defender；champion,支持者
 authoritative,definitive；cogent,权威的
 soothe,deflate,缓和；使消退（语境义相近，非严格同义）
 disregard,defy；contempt,无视；蔑视（contempt 为名词，组内词性不一致）
-relish,delight in,享受
+relish,delight；delight in,喜爱；享受；从……中获得乐趣
 witless,dense,愚蠢的
 reprehensible,deplorable；ignoble,卑劣的；应受谴责的；令人不齿的
 detract,deprecate,贬低；减损价值
@@ -368,7 +368,7 @@ sanctimonious,preachy；didactic,说教的；自以为道德高尚的（sanctimo
 impetuous,precipitate,鲁莽的
 prejudice,preconception,偏见，先入之见；先入之见
 portend,predict；presage,预示；预言
-proclivity,predilection；affinity,倾向，嗜好
+proclivity,predilection；preference；affinity,倾向；偏好；嗜好（affinity 在此指天然偏好或亲和倾向）
 anticipate,prefigure；foresee,预期，先于某人做某 事
 prophetic,prescient,有预见力的；预言性的
 exacting,prescriptive；rigorous；demanding,要求严格的；苛刻的（prescriptive 侧重规定性的）
@@ -378,7 +378,6 @@ preclude,prevent；rule out；forestall；stave off；avert,排除；防止；�
 rudimentary,primitive；sketchy；embryonic；elemental；ancient；superficial；undeveloped,基础的；初步的；原始的；粗略的；不完整的；尚未发展的（ancient 强调年代久远；superficial 强调表面、肤浅）
 unblemished,pristine,无瑕的；未受损的（pristine 另指原始未开发的）
 profess,proclaim,公开宣称，信奉；宣布，表明
-predilection,proclivity；preference,偏爱
 voracious,insatiable；quenchless,贪婪的；贪得无厌的；无法满足的
 trenchant,profound；incisive,有力的，有效的
 wealth,profusion,大量；丰富
@@ -399,7 +398,6 @@ rehash,recycle,老调重弹，炒冷饭
 kinfolk,relative,亲戚
 germane,relevant；apposite；fitting,密切相关的；切题的；恰当的
 vestige,relic,遗迹；残留物
-delight,relish,喜爱；享受
 loath,reluctant；unwilling；disinclined,不情愿的
 panacea,remedy；cure-all,万能药
 strip away,remove,除去
