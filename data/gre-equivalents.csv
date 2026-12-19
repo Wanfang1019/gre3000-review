@@ -69,7 +69,7 @@ mimic,replicate；imitate；emulate,模仿；仿效（emulate 另含努力赶超
 shrewd,canny；artful；deft,精明的；机敏的
 arbitrary,capricious,随意的，武断的
 whimsical,capricious,反复无常的；异想天开的
-impulsive,capricious；hasty,冲动的；轻率的（capricious 侧重反复无常）
+impulsive,hasty；capricious；rapid,冲动的；匆忙的；轻率的（capricious 强调反复无常；rapid 强调迅速）
 secure,capture；earn,获得
 vigilant,careful,谨慎的；警觉的
 chastise,admonish；castigate；scold；reprehend,责备；训斥；斥责；告诫（admonish 更偏告诫、警告）
@@ -198,7 +198,6 @@ arcane,esoteric；recondite；abstruse；opaque；obscure；inaccessible；inscr
 essential,requisite；indispensable；crucial；foundational,必需的；不可或缺的；基本的
 lionize,eulogize,赞誉；推崇（lionize 指将某人捧为名人）
 patent,evident；manifest；reveal；self-evident；obvious,明显的；显而易见的；显露的；表明的
-prescriptive,exacting,规定性的；要求严格的（并非严格同义）
 overstate,exaggerate；hyperbole；overrate；exaggeration,夸大；言过其实；高估；夸张的说法
 valorize,exalt,赞扬；抬高
 intemperate,excessive,过度的；无节制的
