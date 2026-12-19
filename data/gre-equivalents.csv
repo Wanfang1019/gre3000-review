@@ -113,18 +113,18 @@ violate,contravene,违反；触犯
 riddle,conundrum；enigma；puzzle,谜；复杂难解的问题
 tortuous,convoluted；intricate,曲折复杂的；冗长难懂的
 upheaval,convulsion,剧变；动乱
-deleterious,counterproductive；detrimental；devastating；pernicious,有害的；造成不良后果的
+deleterious,counterproductive；detrimental；devastating；pernicious；inimical,有害的；不利的；造成不良后果的
 clandestine,covert；surreptitious,秘密的
 enviable,coveted,令人羡慕的
 cunning,crafty,狡猾的
-beget,create；generate；originate,产生；创造；引起
+beget,create；generate；originate；engender；yield；induce,产生；引起；导致；创造
 disintegrate,crumble,瓦解；崩溃，破碎
 unwieldy,cumbersome,笨重的，难操作的；笨重的，复杂难做的
 palliate,damp,减轻；使减弱
 perilous,dangerous；precarious,危险的
 dim,darken,使变暗；使黯淡
 formidable,daunting；forbidding,令人畏惧的；难以应对的
-paucity,dearth,缺乏；不足
+paucity,dearth；scarce；deficient；meager；insufficient；paltry；scant；limited,缺乏；不足；稀少；微少
 deterioration,decay；decline；wane；ebb,衰退；减少；恶化
 prophylactic,inhibitory,预防的
 overwhelming,irresistible,压倒性的，难抵抗的
@@ -135,13 +135,12 @@ calumny,defamation,诽谤
 blemish,defect,玷污缺点，污点
 champion,defend；espouse；support,支持
 proponent,defender；champion,支持者
-scarce,deficient,缺乏的；不足的
 authoritative,definitive；cogent,权威的
 soothe,deflate,缓和；使消退（语境义相近，非严格同义）
 disregard,defy；contempt,无视；蔑视（contempt 为名词，组内词性不一致）
 relish,delight in,享受
 witless,dense,愚蠢的
-reprehensible,deplorable,应受谴责的；恶劣的
+reprehensible,deplorable；ignoble,卑劣的；应受谴责的；令人不齿的
 detract,deprecate,贬低；减损价值
 discern,detect；discover,觉察，分辨
 govern,determine,决定；支配
@@ -202,13 +201,13 @@ parity,equality,平等，相等
 wayward,errant；unpredictable,偏离常规的；任性的（unpredictable 仅表示难以预测）
 onetime,erstwhile,过去的
 shun,eschew,避免
-arcane,Esoteric；recondite；abstruse,深奥的；晦涩难懂的
+arcane,Esoteric；recondite；abstruse；opaque；obscure；inaccessible；inscrutable；impenetrable,深奥的；晦涩难懂的；难以理解的
 requisite,essential,必需的
 indispensable,essential；crucial,不可或缺的
 lionize,eulogize,赞誉；推崇（lionize 指将某人捧为名人）
-patent,evident；manifest,明显的；显而易见的
+patent,evident；manifest；reveal；self-evident；obvious,明显的；显而易见的；显露的；表明的
 prescriptive,exacting,规定性的；要求严格的（并非严格同义）
-overstate,exaggerate,夸大；言过其实
+overstate,exaggerate；hyperbole；overrate,夸大；言过其实；高估；夸张的说法
 hyperbole,exaggeration,夸张；夸大的说法
 valorize,exalt,赞扬；抬高
 intemperate,excessive,过度的；无节制的
@@ -261,7 +260,7 @@ surfeit,glut；plethora,过量
 imperceptible,gradual,难以察觉的；逐渐发生的（并非严格同义）
 sociable,gregarious,爱交际的；合群的
 devious,guile；indirect,狡诈的；迂回的（indirect 仅指间接）
-impede,hamper,阻碍；妨碍
+impede,hamper；inhibit；hinder；bridle；suppress；constrain；stymie；block,阻碍；妨碍；抑制；约束
 impair,hamstring；undermine；vitiate；compromise；undercut；subvert,损害；削弱；破坏
 innocuous,harmless；inoffensive,无害的；不会冒犯人的
 buoy,help,使振奋
@@ -269,12 +268,10 @@ diversity,heterogeneity,多样性；异质性
 disparate,heterogeneous；diverse；dissimilar；variant,不同的
 pedantic,hidebound,迂腐的；拘泥于细节或旧规的
 stratified,hierarchical,分层的；等级化的
-inhibit,hinder；bridle；suppress；constrain,抑制；阻碍；约束
 snag,hitch,障碍；故障
 patchwork,hodgepodge；welter；pastiche,拼凑物；杂烩
 venerate,honor；respect,崇敬
 arrogant,hubristic,傲慢的；自大的
-exaggerate,hyperbole；overrate,夸大；言过其实（overrate 是高估）
 heterodox,iconoclastic；unorthodox；unconventional,非正统的；反传统的；不循常规的
 revolutionary,iconoclastic,具有革命性的；反传统的
 quixotic,idealistic,空想的；不切实际的（idealistic 不一定含贬义）
@@ -284,7 +281,7 @@ chimera,illusion,幻想；虚幻的事物
 quaff,imbibe,痛饮；饮酒，吸收，接受
 unbounded,immoderate；expansive,无限的
 zealous,impassioned；fervent；fiery；passionate,热情的，狂热的
-indigent,impecunious,贫穷的
+indigent,impecunious；indigence；penury,贫穷的；贫困；贫困状态
 indiscernible,imperceptible,难以察觉的；不易辨认的
 hasty,impulsive；rapid,匆忙的，草率的
 erroneous,inaccurate,错误的
@@ -303,11 +300,9 @@ provocative,inflammatory,引发的，挑衅的；煽动性的
 intrinsic,inherent,本质的
 benign,innocuous；anodyne,和善的
 unfathomable,inscrutable,不能理解的
-opaque,obscure；inaccessible；inscrutable；impenetrable；abstruse,晦涩难懂的；难以理解的；深奥的
 nonchalant,insouciant,冷漠的
 abet,instigate,支持，怂恿
-meager,insufficient；paltry,不足的；微少的
-provincial,insular,狭隘的，省的
+provincial,insular；parochial；private,狭隘的；地方主义的；封闭的
 readable,intelligible,易读的；易理解的
 interrelated,interdependent,相互关联的；相互依赖的（含义相关但不等同）
 compelling,interesting,引人入胜的；有吸引力的
@@ -326,7 +321,6 @@ nonspecialist,layperson,非专业人士；门外汉
 cede to,left to,让给；交由
 rejection,liberation from,拒绝，排斥
 bound,limit,界限；限制
-scant,limited,有限的；不足的
 pellucid,limpid,清晰的
 mutable,liquid,易变的；流动的（liquid 作易变义较少见）
 tilt,list,倾斜；偏斜
@@ -347,7 +341,7 @@ hypocrisy,insincerity,伪善
 showy,meretricious,浮华的；华而不实的
 exactitude,meticulousness,精确性
 trifling,minimal,微不足道的；极少的
-trepidation,misgiving；apprehension,担忧；不安；疑虑
+trepidation,misgiving；apprehension；qualm,担忧；不安；疑虑；顾虑
 inconsistent,mixed；erratic,不一致的，矛盾的
 rebuke,mockery,责备；嘲讽（含义相关但不等同）
 exemplary,model,模范的；典型的
@@ -383,7 +377,6 @@ counterpart,parallel；correlative,对应的人或物
 minutiae,particular,细节；琐碎之处
 inert,passive；dormant,休眠的；不活跃的
 apathy,passivity,冷漠；消极不作为
-indigence,penury,贫穷
 faultless,perfect,无可挑剔的
 porous,permeable,可渗透的；多孔的
 enigmatic,perplexing,神秘难懂的
@@ -410,8 +403,6 @@ trenchant,profound；incisive,有力的，有效的
 wealth,profusion,大量；丰富
 verbose,prolix；long-winded,啰嗦的；冗长的
 commensurate,proportionate,相称的
-parochial,provincial,狭隘的；地方主义的
-insular,provincial；private,狭隘的；封闭的（private 不属于此义）
 truculent,pugnacious；bellicose；combative；aggressive；belligerent,好斗的；好战的
 design,purposefulness,有目的的；刻意的
 elude,puzzle,避开，不能被理解
@@ -441,7 +432,6 @@ skittish,restive；fractious,躁动不安的；难以驾驭的
 tonic,restorative,有恢复作用的；滋补的
 rehabilitate,restore,恢复
 recrudescent,resurgent,复发的
-manifest,reveal；self-evident；obvious,明显的；显而易见的（reveal 为动词，词性不同）
 renaissance,revival,复兴
 pervasive,rife,普遍的，弥漫的
 apogee,pinnacle,顶点
@@ -477,7 +467,6 @@ forestall,stave off；avert；prevent,预先阻止，提前行动
 parsimonious,stingy；illiberal,吝啬的
 audacious,striking,大胆的
 robust,strong；reliable,健壮的，强有力的
-hinder,stymie；inhibit；block,妨碍
 obedience,submission,服从
 nuance,subtlety,细微差别
 triumph,success,成功；胜利
@@ -497,7 +486,6 @@ halfhearted,tepid；lukewarm,不热情的
 meticulous,thorough；exact；painstaking,周密的，一丝不苟的
 frugal,thrifty,简朴的
 understandable,transparent,易于理解的；清楚明白的
-misgiving,trepidation；qualm,疑虑，担忧
 credulous,trusting,轻信的
 unqualified,unalloyed,纯粹的；完全的（unqualified 另有无资格/不合格义）
 sound,unassailable；valid,可靠的；站得住脚的
@@ -532,14 +520,11 @@ destabilize,weaken,削弱
 prevalent,widespread；extensive,广泛的；普遍存在的
 engaging,winning,迷人的；讨人喜欢的
 quotidian,workday,日常的；平凡的
-engender,yield；induce,产生；引起；导致
 indolence,sloth,懒惰
 refractory,recalcitrant,难以管束的；不服从的
 supplemental,complementary,补充的；互为补充的
-ignoble,reprehensible,卑劣的；应受谴责的
 inapposite,misguided,不恰当的；错误的
 peculiar,idiosyncratic,独特的；古怪的
-inimical,deleterious,有害的；不利的
 modicum,dearth,少量；匮乏（两词不严格同义：modicum 是少量，dearth 是缺乏）
 adulation,sycophant,奉承；谄媚（词性不一致，sycophant 指谄媚者）
 inception,foundation,起点；基础（含义相关但并非严格同义）
