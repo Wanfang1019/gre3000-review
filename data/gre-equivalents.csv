@@ -87,7 +87,7 @@ archetypical,classic,典型的
 orderly,coherent,连贯的；有条理的
 immense,colossal,巨大的
 meld,combine,混合
-equivalent,commensurate,相同的，等价的
+equivalent,commensurate；proportionate,相当的；相称的；等价的（proportionate 强调成比例）
 unremarkable,commonplace,普通的
 offset,compensate,补偿，抵消
 placidity,complacency,平静；满足（两词不严格同义）
@@ -95,7 +95,7 @@ tractable,compliant,顺从的；易于管理的
 knotty,complicated,复杂的，棘手的；复杂难懂的
 decry,condemn；denounce；lambaste,谴责；公开抨击；严厉批评
 meet,condign,合适的；适当的
-circumscribe,confine；limit,限制
+circumscribe,confine；limit；bound,限制；界定范围；边界（bound 作名词时指界限）
 hew to,conform to,遵守
 square with,conform to,与……一致；符合
 perplex,confound；baffle；flummox,使困惑；使迷惑；使不知所措
@@ -136,7 +136,7 @@ blemish,defect,玷污缺点，污点
 proponent,defender；champion,支持者
 authoritative,definitive；cogent,权威的
 soothe,deflate,缓和；使消退（语境义相近，非严格同义）
-disregard,defy；contempt,无视；蔑视（contempt 为名词，组内词性不一致）
+flout,spurn；defy；disregard；contempt,公然违抗；蔑视；不予理会；拒绝（contempt 为名词，表示蔑视）
 relish,delight；delight in,喜爱；享受；从……中获得乐趣
 witless,dense,愚蠢的
 reprehensible,deplorable；ignoble,卑劣的；应受谴责的；令人不齿的
@@ -215,7 +215,7 @@ profligate,extravagant；prodigal,挥霍的；浪费的
 zealot,extremist；ideologue,狂热者；极端主义者（ideologue 是意识形态理论家）
 forge,fabricate,锻造，伪造
 expedite,facilitate；further；spur；foster,促进；推动；加快进展
-schism,factiousness,分裂
+schism,factiousness；factious,分裂；派系纷争的（factious 为形容词，factiousness 为名词）
 eminent,famous,著名的；杰出的
 shortcoming,fault,缺点
 favor,hooked on,偏爱；喜爱；热衷于
@@ -255,8 +255,7 @@ stratified,hierarchical,分层的；等级化的
 snag,hitch,障碍；故障
 patchwork,hodgepodge；welter；pastiche,拼凑物；杂烩
 venerate,honor；respect,崇敬
-heterodox,iconoclastic；unorthodox；unconventional,非正统的；反传统的；不循常规的
-revolutionary,iconoclastic,具有革命性的；反传统的
+heterodox,iconoclastic；unorthodox；unconventional；revolutionary,非正统的；反传统的；不循常规的（revolutionary 另强调革命性、彻底变革）
 quixotic,idealistic,空想的；不切实际的（idealistic 不一定含贬义）
 distinct,peculiar；idiosyncratic,独特的；有特异性的；与众不同的
 dismiss,ignore；neglect,忽视；不予理会
@@ -265,7 +264,6 @@ quaff,imbibe,痛饮；饮酒，吸收，接受
 unbounded,immoderate；expansive,无限的
 zealous,impassioned；fervent；fiery；passionate,热情的，狂热的
 indigent,impecunious；indigence；penury,贫穷的；贫困；贫困状态
-hasty,impulsive；rapid,匆忙的，草率的
 erroneous,inaccurate,错误的
 ominous,inauspicious,不祥的
 innate,inborn,天生的
@@ -299,7 +297,6 @@ terse,laconic；curt；taciturn；succinct,简短的；寡言的（curt 另含�
 nonspecialist,layperson,非专业人士；门外汉
 cede to,left to,让给；交由
 rejection,liberation from,拒绝，排斥
-bound,limit,界限；限制
 pellucid,limpid,清晰的
 mutable,liquid,易变的；流动的（liquid 作易变义较少见）
 tilt,list,倾斜；偏斜
@@ -321,8 +318,7 @@ exactitude,meticulousness,精确性
 trepidation,misgiving；apprehension；qualm,担忧；不安；疑虑；顾虑
 inconsistent,mixed；erratic,不一致的，矛盾的
 rebuke,mockery,责备；嘲讽（含义相关但不等同）
-exemplary,model,模范的；典型的
-paradigm,model,典范；范例；模式
+exemplary,model；paradigm,典范的；模范的；范例；模式（exemplary 为形容词，paradigm 为名词）
 acerbic,mordant；vitriolic；caustic；cutting；scathing,尖刻的；刻薄辛辣的
 confused,muddled,迷惑的
 endemic,native；domestic；indigenous,本土的；地方性的（endemic 还指某地特有/地方流行）
@@ -372,7 +368,6 @@ voracious,insatiable；quenchless,贪婪的；贪得无厌的；无法满足的
 trenchant,profound；incisive,有力的，有效的
 wealth,profusion,大量；丰富
 verbose,prolix；long-winded,啰嗦的；冗长的
-commensurate,proportionate,相称的
 truculent,pugnacious；bellicose；combative；aggressive；belligerent,好斗的；好战的
 design,purposefulness,有目的的；刻意的
 elude,puzzle,避开，不能被理解
@@ -403,7 +398,6 @@ recrudescent,resurgent,复发的
 renaissance,revival,复兴
 apogee,pinnacle,顶点
 deploy,marshal,安排，部署
-factious,schism,派系纷争的；分裂（词性不同）
 narcissism,self-flattery,自恋
 unrelated,separate,无关的
 successive,sequential,连续的；依次发生的
@@ -422,7 +416,6 @@ sleazy,sordid,肮脏的，不诚实的，邪恶 的
 vigorous,spirited,精力充沛的
 intuitive,spontaneous；instinctive,凭直觉的；自发的；本能驱动的
 diffuse,spread；disperse,扩散；分散（wordy 是冗长的，不属于此义）
-flout,spurn；defy；disregard,公然蔑视；拒绝；不予理会
 invariable,static,不变的，静止的
 parsimonious,stingy；illiberal,吝啬的
 audacious,striking,大胆的
@@ -492,7 +485,6 @@ specious,spurious；implausible,虚假的；不可信的；貌似合理但实际
 mockery,derision；ridicule,嘲笑；嘲弄；奚落
 concession,compromise,妥协；让步
 learned,erudite；polymath；polymathic,博学的；有学问的；知识渊博的（polymath 是博学者）
-impartial,evenhanded；disinterested；fair；objective,公正的；不偏不倚的；客观的
-fairness,impartiality；objectivity；neutrality,公平；公正；客观；中立
+impartial,fair；evenhanded；disinterested；objective；fairness；impartiality；objectivity；neutrality,公正的；公平的；不偏不倚的；客观的（fairness、impartiality、objectivity、neutrality 为名词）
 momentary,fleeting；ephemeral；evanescent；transitory；short-lived,短暂的；转瞬即逝的；非永久的
 cursory,perfunctory；casual,草率的；敷衍的；不认真的
