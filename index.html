@@ -138,6 +138,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
   <div class="actions" style="align-items:center">
     <input id="githubToken" type="password" autocomplete="off" placeholder="粘贴 Fine-grained Token" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #d8deea;border-radius:10px">
     <button id="saveGithubTokenBtn">连接 / 保存 Token</button>
+    <button id="githubDiagnoseBtn">诊断连接</button>
     <button id="githubUploadBtn" class="primary">上传到 GitHub</button>
     <button id="githubRestoreBtn">从 GitHub 恢复</button>
   </div>
@@ -802,6 +803,19 @@ async function githubRequest(url,options,token){const response=await fetch(url,{
 function encodeGithubContent(value){const bytes=new TextEncoder().encode(value);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
 function decodeGithubContent(value){const binary=atob(value.replace(/\s/g,''));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
 $('saveGithubTokenBtn').onclick=()=>{const token=githubTokenInput.value.trim();if(!token){alert('请先粘贴 GitHub Token。');return}sessionStorage.setItem(GITHUB_TOKEN_KEY,token);githubSyncStatus.textContent='Token 已保存在当前浏览器会话中。可以上传或恢复进度。'};
+$('githubDiagnoseBtn').onclick=async()=>{const btn=$('githubDiagnoseBtn');try{const token=currentGithubToken();btn.disabled=true;githubSyncStatus.textContent='正在检查 GitHub 身份认证…';
+const check=async(url)=>{const r=await fetch(url,{headers:githubHeaders(token)});let data={};try{data=await r.json()}catch{}return {ok:r.ok,status:r.status,message:data.message||'',data};};
+const who=await check('https://api.github.com/user');
+if(!who.ok)throw new Error('身份认证失败：HTTP '+who.status+(who.message?'（'+who.message+'）':'')+'。GitHub 没有接受当前浏览器实际使用的 Token。');
+githubSyncStatus.textContent='身份认证通过，正在检查私有仓库…';
+const repoCheck=await check('https://api.github.com/repos/Wanfang1019/gre3000-progress');
+if(!repoCheck.ok)throw new Error('身份认证通过，但无法访问目标仓库：HTTP '+repoCheck.status+(repoCheck.message?'（'+repoCheck.message+'）':'')+'。请检查仓库授权范围。');
+githubSyncStatus.textContent='仓库可访问，正在检查学习进度文件读取权限…';
+const fileCheck=await check(GITHUB_SYNC_URL);
+if(!fileCheck.ok)throw new Error('仓库可访问，但读取 learning-progress.json 失败：HTTP '+fileCheck.status+(fileCheck.message?'（'+fileCheck.message+'）':'')+'。请检查 Contents 读取权限及文件路径。');
+githubSyncStatus.textContent='诊断通过：Token 身份认证成功，目标私有仓库可访问，learning-progress.json 可读取。问题若仍发生在上传阶段，需要进一步检查 PUT 写入请求。';
+alert('GitHub 连接诊断通过：身份认证、仓库访问和进度文件读取均正常。');
+}catch(err){githubSyncStatus.textContent='诊断结果：'+err.message;alert('GitHub 诊断结果：'+err.message)}finally{btn.disabled=false}};
 $('githubUploadBtn').onclick=async()=>{const btn=$('githubUploadBtn');try{const token=currentGithubToken();btn.disabled=true;githubSyncStatus.textContent='正在上传学习进度…';let sha=null;const existing=await fetch(GITHUB_SYNC_URL,{headers:githubHeaders(token)});if(existing.ok){const file=await existing.json();sha=file.sha}else if(existing.status!==404){let msg='';try{msg=(await existing.json()).message||''}catch{}throw new Error('无法读取私有仓库（'+existing.status+'）'+(msg?'：'+msg:''))}const body={message:'Update GRE learning progress',content:encodeGithubContent(JSON.stringify(createLearningBackup(),null,2))};if(sha)body.sha=sha;await githubRequest(GITHUB_SYNC_URL,{method:'PUT',body:JSON.stringify(body)},token);githubSyncStatus.textContent='上传成功。学习进度已保存到私有仓库 gre3000-progress。';alert('学习进度已成功上传到 GitHub。')}catch(err){githubSyncStatus.textContent='上传失败：'+err.message;alert(err.message)}finally{btn.disabled=false}};
 $('githubRestoreBtn').onclick=async()=>{const btn=$('githubRestoreBtn');try{const token=currentGithubToken();btn.disabled=true;githubSyncStatus.textContent='正在从 GitHub 读取学习进度…';const meta=await githubRequest(GITHUB_SYNC_URL,{method:'GET'},token);let encoded=meta.content||'';if(!encoded.trim()){if(!meta.sha)throw new Error('云端文件没有可读取的内容。');const blob=await githubRequest('https://api.github.com/repos/Wanfang1019/gre3000-progress/git/blobs/'+meta.sha,{method:'GET'},token);if(blob.encoding!=='base64'||!blob.content)throw new Error('GitHub 未返回完整备份内容，请稍后重试。');encoded=blob.content}const backup=validateLearningBackup(JSON.parse(decodeGithubContent(encoded)));if(!confirm('从 GitHub 恢复会覆盖这台设备当前的学习进度。建议先导出本机备份。确定继续吗？'))return;applyLearningBackup(backup);alert('云端学习进度恢复成功，页面即将刷新。');location.reload()}catch(err){githubSyncStatus.textContent='恢复失败：'+err.message;alert(err.message)}finally{btn.disabled=false}};
 try{cards=JSON.parse(localStorage.getItem('gre3000_v2')||'[]')}catch{cards=[]}if(!cards.length){try{let old=JSON.parse(localStorage.getItem('gre3000_cards_v1')||'[]');cards=old.map(c=>({...c,gloss:'',stage:c.level||0,right:0}))}catch{}}let meaningPatched=false;cards.forEach(c=>{if(c.word?.toLowerCase()==='circumlocution'&&c.meaning!=='迂回表达；拐弯抹角；绕圈子的说法'){c.meaning='迂回表达；拐弯抹角；绕圈子的说法';meaningPatched=true}});if(meaningPatched)persist();loadScheduler();if(!localStorage.getItem(SCHEDULER_KEY+'__migrated')){cards.forEach(resetCardProgress);persist();studyTick=0;reviewSequence=0;saveScheduler();localStorage.setItem(SCHEDULER_KEY+'__migrated','1')}if(!localStorage.getItem(SCHEDULER_KEY+'__curve_v2_migrated')){
